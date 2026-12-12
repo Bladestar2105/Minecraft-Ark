@@ -75,6 +75,17 @@
       "bedrock_clients": [],
       "physical_consoles": []
     },
-    "policy": "Retained the previous native reference runtime to compare like-for-like. Newer upstream builds were not installed or tested."
+    "policy": "Retained Paper build 258 for the original December reference and checked its save against stable 26.3 build 273. The 26.4 Paper builds checked were alpha.",
+    "updated_stack": {
+      "paper": "26.3/273",
+      "paper_api": "26.3.build.273-stable",
+      "bettermodel": "3.8.0",
+      "packetevents": "2.15.0",
+      "geyser": "2.12.2-b1333",
+      "geyser_model_engine": "1.0.10+task-publication",
+      "geyser_model_engine_extension": "1.0.10",
+      "report": "reports/packages-20261212.json",
+      "production_changes": false
+    }
   }
 }

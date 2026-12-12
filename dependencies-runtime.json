@@ -70,11 +70,10 @@
   },
   {
     "project": "bluemap",
-    "name": "bluemap-5.29-paper.jar",
-    "version_id": "uHQIrUdf",
-    "version": "5.29-paper",
-    "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/uHQIrUdf/bluemap-5.29-paper.jar",
-    "sha512": "e936198eaf7ea83429e1d08b8e2a5447dd359c0252e3410cb3cc101860c933abcc055462a11b034a4dd77b699da54017412ac73728860fd8b68a672c32d9926c",
+    "name": "bluemap-5.31-paper.jar",
+    "version": "5.31-paper",
+    "url": "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v5.31/bluemap-5.31-paper.jar",
+    "sha512": "ddec861d90aabb375e88d5a646670d1a6a4c823e9c47ead5b973b9b62f4a4401bd23953c410f62c448e0beaf458cb839a268f88f11e17787bb400ca97a3d23f5",
     "kind": "plugin"
   },
   {
@@ -98,9 +97,9 @@
   {
     "project": "geyser",
     "name": "Geyser-Spigot.jar",
-    "version": "2.12.1-b1298",
-    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1298/downloads/spigot",
-    "sha256": "4e5740267f8f7e1c0b5d56213e047cfdba57a93c322ace63c05286a5d486c66c",
+    "version": "2.12.2-b1333",
+    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/spigot",
+    "sha256": "619df9192645e3a79f4f5444495f3feb8800224085c101e1f423e7ee7ce30dc7",
     "kind": "plugin"
   },
   {
@@ -125,37 +124,37 @@
   },
   {
     "project": "skinsrestorer",
-    "name": "SkinsRestorer-15.12.6.jar",
-    "version": "15.12.6",
-    "url": "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.6/SkinsRestorer.jar",
-    "sha256": "a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c",
+    "name": "SkinsRestorer-15.12.7.jar",
+    "version": "15.12.7",
+    "url": "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar",
+    "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
     "kind": "plugin"
   },
   {
     "project": "bettermodel",
-    "name": "bettermodel-3.6.0-paper.jar",
-    "version": "3.6.0",
-    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.6.0/bettermodel-3.6.0-paper.jar",
-    "sha256": "66b2acc679ffcb81d9d7de686092d3e1daa38dc154da4cdaa9aaabc048a06aba",
+    "name": "bettermodel-3.8.0-paper.jar",
+    "version": "3.8.0",
+    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.8.0/bettermodel-3.8.0-paper.jar",
+    "sha256": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
     "kind": "plugin"
   },
   {
     "project": "geyser-model-engine",
-    "name": "GeyserModelEngine-1.0.9.jar",
-    "version": "1.0.9+task-publication",
-    "url": "https://github.com/GeyserExtensionists/GeyserModelEngine/releases/download/latest/GeyserModelEngine-1.0.9.jar",
-    "sha256": "ec18241f9a6be0cd1dfa05664cbfb27fac8c075a641973131d22e83ae1db61d8",
+    "name": "GeyserModelEngine-1.0.10.jar",
+    "version": "1.0.10+task-publication",
+    "url": "https://github.com/GeyserExtensionists/GeyserModelEngine/releases/download/latest/GeyserModelEngine-1.0.10.jar",
+    "sha256": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
     "kind": "plugin",
-    "source_sha256": "ce4295d05517c6bcdc1d5bc0c6e51b2daf4d07a45bc834e239c1d6019df035cc",
+    "source_sha256": "3526a2a20a708f3daef563aea5667e96e0c469b31e55128af52778fd87aff621",
     "patch": "geyser-model-engine-task-publication",
-    "bundled_path": "runtime-dependencies/GeyserModelEngine-1.0.9.jar"
+    "bundled_path": "runtime-dependencies/GeyserModelEngine-1.0.10.jar"
   },
   {
     "project": "geyser-model-engine-extension",
-    "name": "GeyserModelEngineExtension-1.0.9.jar",
-    "version": "1.0.9",
-    "url": "https://github.com/GeyserExtensionists/GeyserModelEngine/releases/download/latest/GeyserModelEngineExtension-1.0.9.jar",
-    "sha256": "71671ee8c475f194f7caf13bc1cc4d3b4d10dc4fd9df042a31ee7b29fe7a7cb5",
+    "name": "GeyserModelEngineExtension-1.0.10.jar",
+    "version": "1.0.10",
+    "url": "https://github.com/GeyserExtensionists/GeyserModelEngine/releases/download/latest/GeyserModelEngineExtension-1.0.10.jar",
+    "sha256": "f697821ca4e7d8a56e080339c28b3a121bc30acb04127b5cc7517bc79d15ba26",
     "kind": "geyser-extension"
   },
   {
@@ -179,10 +178,10 @@
   },
   {
     "project": "packetevents",
-    "name": "packetevents-spigot-2.14.0.jar",
-    "version": "2.14.0",
-    "url": "https://github.com/retrooper/packetevents/releases/download/v2.14.0/packetevents-spigot-2.14.0.jar",
-    "sha256": "060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7",
+    "name": "packetevents-spigot-2.15.0.jar",
+    "version": "2.15.0",
+    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.0/packetevents-spigot-2.15.0.jar",
+    "sha256": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
     "kind": "plugin"
   },
   {
@@ -195,10 +194,10 @@
   },
   {
     "project": "nbtapi",
-    "name": "item-nbt-api-plugin-2.16.1.jar",
-    "version": "2.16.1",
-    "url": "https://repo.codemc.io/repository/maven-public/de/tr7zw/item-nbt-api-plugin/2.16.1/item-nbt-api-plugin-2.16.1.jar",
-    "sha256": "c571502e768640c7cff10c49b3eef904ccf3fd95bd81803913abfe43cfc09746",
+    "name": "item-nbt-api-plugin-2.16.2.jar",
+    "version": "2.16.2",
+    "url": "https://repo.codemc.io/repository/maven-public/de/tr7zw/item-nbt-api-plugin/2.16.2/item-nbt-api-plugin-2.16.2.jar",
+    "sha256": "5808e514107bc6c0b62a71f1bfa0a605e5467c7983c70bae2f41ff31b17e4ef4",
     "kind": "plugin"
   }
 ]

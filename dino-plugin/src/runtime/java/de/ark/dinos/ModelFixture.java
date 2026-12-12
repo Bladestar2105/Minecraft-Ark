@@ -162,7 +162,7 @@ public final class ModelFixture extends JavaPlugin implements Listener {
         detailSamples.put(name,new java.util.concurrent.CopyOnWriteArrayList<>());
         var tracker=BetterModel.registry(mob.getUniqueId()).orElseThrow().tracker("ark_"+name);
         var samples=new java.util.concurrent.atomic.AtomicInteger();
-        tracker.tick(1,(current,bundler)->{
+        tracker.tick(1,bundlers->{
             int sample=samples.getAndIncrement();
             if(sample<=60)for(String joint:new String[]{"neck","head","jaw"})try{
                 var bone=tracker.bone(joint);var row=detailFrame(bone);var position=bone.worldPosition();var rotation=bone.worldRotation();
@@ -362,7 +362,7 @@ public final class ModelFixture extends JavaPlugin implements Listener {
                     var tracker=BetterModel.registry(mob.getUniqueId()).orElseThrow().tracker("ark_"+name);
                     var samples=new java.util.concurrent.atomic.AtomicInteger();
                     // Inspect complete engine frames, never half of a parent/child update on Bukkit's thread.
-                    tracker.tick(1,(current,bundler)->{
+                    tracker.tick(1,bundlers->{
                         int sample=samples.getAndIncrement();
                         if(sample<=30)try{sampleDetails(name,actor,sample);}catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
                     });return true;

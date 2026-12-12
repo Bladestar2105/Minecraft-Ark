@@ -365,11 +365,11 @@ class DistributionTests(unittest.TestCase):
             derived = root / ".deps/bridge.jar"
             derived.parent.mkdir()
             derived.write_bytes(b"verified derived bridge fixture")
-            item = {"kind": "plugin", "project": "geyser-model-engine", "name": "GeyserModelEngine-1.0.9.jar",
+            item = {"kind": "plugin", "project": "geyser-model-engine", "name": "GeyserModelEngine-1.0.10.jar",
                     "url": "https://example.org/upstream.jar", "source_sha256": "0" * 64,
                     "sha256": hashlib.sha256(derived.read_bytes()).hexdigest(),
                     "patch": "geyser-model-engine-task-publication",
-                    "bundled_path": "runtime-dependencies/GeyserModelEngine-1.0.9.jar"}
+                    "bundled_path": "runtime-dependencies/GeyserModelEngine-1.0.10.jar"}
             (root / "dependencies-runtime.json").write_text(json.dumps([item]))
             names = sorted(json.loads((root / "distribution-files.json").read_text()) + ["dependencies-runtime.json"]
                            + ["world-design/long_days/" + name for name in DAY_FILES])

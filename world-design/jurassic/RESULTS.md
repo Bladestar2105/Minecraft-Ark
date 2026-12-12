@@ -1,10 +1,39 @@
 # Native site survey and rendered Java views · 12 December 2026
 
 This revision builds on PR #17 at `4ce28ea91365b7d6a466b7ab0c9bf9d79f81f796`.
-It leaves the deployed world, inventories, production dependencies and fixed
-world release unchanged. The November measurements below describe the older
+It leaves the deployed server, inventories and fixed world release unchanged.
+The source dependency pins were refreshed. The November measurements below describe the older
 generator. Use the December files together. A November save fails version and
 hash validation with the new generator.
+
+## Package refresh after the reference run
+
+[The new package report](reports/packages-20261212.json) records the current
+artifacts separately from the original terrain and camera measurements.
+The saved world and generator are unchanged. Paper 26.3 build 273 reopened
+the combined save with its original UUID. ArkDinos was rebuilt for BetterModel
+3.8.0, PacketEvents 2.15.0, Geyser 2.12.2-b1333 and GeyserModelEngine 1.0.10.
+Use the matching Java pack with the new ArkDinos JAR. Both ArkDinos builds
+report 1.2.2, so verify their SHA-256 values before use. The generated Java
+pack used for the rendered test and the protocol fixture differ in ZIP metadata.
+All extracted filenames and contents match. The Bedrock downloads are the
+post-restart files from the native Geyser test.
+
+The previous upstream release stopped serving both 1.0.9 assets. Fetching
+1.0.10 into an empty cache reproduced the original early-viewer failure in
+the unpatched bridge. With the updated transformer, exactly one initial
+actor packet reached the test viewer. The native model checks covered nine
+registrations, the Gallimimus seat and run, four actual passenger rebuilds
+and growth after restart. A separate translator test covered eight rideable
+species. The chase passed all 22 checks again. Neither protocol test included
+a physical Bedrock client.
+
+The 36-image world gallery below documents the first run on build 258.
+The individual species gallery and stationary pack comparison use build 273.
+Live server upgrades require a backup and a coordinated replacement of
+versioned plugins, Geyser extensions and client packs. Do not retain duplicate
+old plugin JARs. Existing world datapacks keep the names enabled by the
+original save. No automatic migration or production installation was run.
 
 ## Scope of the December build
 

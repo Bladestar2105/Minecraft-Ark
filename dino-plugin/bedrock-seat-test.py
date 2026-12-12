@@ -14,9 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path(os.environ.get('DINO_SEAT_OUTPUT', ROOT / 'output/dino-visual-quality-20261108'))
 OUTPUT.mkdir(parents=True, exist_ok=True)
 JDK = Path(os.environ.get('JAVA_HOME', ROOT / 'dino-plugin/.tools/jdk-25.0.5+8/Contents/Home')) / 'bin'
-GEYSER = ROOT / 'dino-plugin/.deps/geyser-spigot-2.12.1-b1298.jar'
-assert hashlib.sha256(GEYSER.read_bytes()).hexdigest() == '4e5740267f8f7e1c0b5d56213e047cfdba57a93c322ace63c05286a5d486c66c'
-paths = [GEYSER, *sorted(p for p in (ROOT / 'dino-plugin/.deps').glob('*.jar') if not p.name.endswith('-sources.jar'))]
+deps = ROOT / 'dino-plugin/.deps'
+build = json.loads((ROOT / 'dependencies-build.json').read_text())
+geyser = next(item for item in build if item['name'].startswith('geyser-spigot-'))
+GEYSER = deps / geyser['name']
+assert hashlib.sha256(GEYSER.read_bytes()).hexdigest() == geyser['sha256']
+paths = [GEYSER, *(deps / item['name'] for item in build if item != geyser)]
 cache = Path(os.environ.get('DINO_MODEL_TEST_LIBS', Path.home() / '.gradle/caches/modules-2/files-2.1'))
 for pattern in ('**/mockito-core-*.jar', '**/byte-buddy-*.jar', '**/objenesis-*.jar'):
     matches = sorted(p for p in cache.glob(pattern) if not p.name.endswith(('-sources.jar', '-javadoc.jar')))

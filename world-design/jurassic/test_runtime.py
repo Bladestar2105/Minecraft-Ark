@@ -11,6 +11,17 @@ import unittest
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_server_version_uses_startup_banner_not_async_update_check(self):
+        runtime = self.runtime()
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'console.log'
+            log.write_text('Checking version, please wait...\n')
+            with self.assertRaises(AssertionError):
+                runtime.paper_version(log)
+            version = 'This server is running Paper version 26.3-273 (API 26.3.build.273-stable)'
+            log.write_text('[INFO] ' + version + '\nChecking version, please wait...\n')
+            self.assertEqual(runtime.paper_version(log), version)
+
     def runtime(self):
         path = Path(__file__).with_name("runtime.py")
         self.assertTrue(path.is_file(), "The native runtime harness is missing")

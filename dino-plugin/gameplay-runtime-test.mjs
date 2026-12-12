@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Disposable loopback Paper246 fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
@@ -133,9 +134,7 @@ try {
   report.jarSha256 = crypto.createHash('sha256').update(await readFile(`${build}/ArkDinos-1.2.2.jar`)).digest('hex');
   await copyFile(`${build}/ArkDinos-1.2.2.jar`, `${directory}/plugins/ArkDinos.jar`);
   if(modelStack){
-    for(const name of ['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar','GeyserModelEngine-1.0.9.jar','geyser-spigot.jar','floodgate-spigot.jar','geyserutils-spigot-1.0-SNAPSHOT.jar']) await copyFile(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`);
-    await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`,`${directory}/plugins/geyser-spigot.jar`);
-    for(const name of ['BetterModel','GeyserModelEngine','Geyser-Spigot','floodgate']) await cp(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`,{recursive:true});
+    await installModelStack(stackCache, directory, report);
     const generatedPack=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;
     await rm(generatedPack,{recursive:true,force:true});await rm(`${generatedPack}.zip`,{force:true});
     const config=`${directory}/plugins/Geyser-Spigot/config.yml`;await writeFile(config,(await readFile(config,'utf8')).replace(/^port: .*/m,`port: ${await freePort()}`));
@@ -148,7 +147,7 @@ try {
   if(scopeMode){await mkdir(`${directory}/plugins/ArkDinos`,{recursive:true});await writeFile(`${directory}/plugins/ArkDinos/config.yml`,'survival-worlds:\n  - ark\n  - ark_model_test\nprototype-worlds:\n  - ark_model_test\nwild-spawning:\n  enabled: false\n');}
   else {await mkdir(`${directory}/plugins/ArkDinos`,{recursive:true});await writeFile(`${directory}/plugins/ArkDinos/config.yml`,'survival-worlds:\n  - ark\nwild-spawning:\n  enabled: false\n');}
   await mkdir(`${directory}/fixture-classes`);
-  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp', `${plugin}.deps/*`, '-d', `${directory}/fixture-classes`, `${plugin}src/gameplay/java/de/ark/dinos/GameplayFixture.java`]);
+  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp', fixtureClasspath(), '-d', `${directory}/fixture-classes`, `${plugin}src/gameplay/java/de/ark/dinos/GameplayFixture.java`]);
   execFileSync(`${javaHome}/bin/jar`, ['--create', '--file', `${directory}/plugins/RidingFixture.jar`, '-C', `${directory}/fixture-classes`, '.', '-C', `${plugin}src/gameplay/resources`, '.']);
   await writeFile(`${directory}/eula.txt`, 'eula=true\n');
   await writeFile(`${directory}/server.properties`, `server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nallow-flight=true\nlevel-name=ark\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\n`);

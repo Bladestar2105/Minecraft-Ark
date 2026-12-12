@@ -1,5 +1,11 @@
 # Jurassic archipelago: acceptance protocol
 
+The [package refresh](reports/packages-20261212.json) adds single-model
+observations on Java 26.3 with Paper build 273. A Creative viewer saw each
+of the nine species separately in a modified copy of the test world.
+The aquatic test used a constructed pool. The other eight used a flat patch
+of grass. Camera distances vary. These views do not time the animation cycle.
+
 The December [rendered Java observations](reports/java-client-20261212.json)
 are limited to isolated local runs. The client used the built-in renderer and
 screenshot capture with automated camera moves. Terrain-only and model-enabled
@@ -12,7 +18,7 @@ NOT RUN indicates a missing test. No row implies device sign-off.
 | --- | --- | --- | --- | --- |
 | Join empty vanilla test region | OBSERVED · flat lobby | NOT RUN | NOT RUN | NOT RUN |
 | Load final pack with no nearby custom entities | OBSERVED · local Java pack | NOT RUN | NOT RUN | NOT RUN |
-| One stationary custom model | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| One stationary custom model | OBSERVED · single land models, separate aquatic view | NOT RUN | NOT RUN | NOT RUN |
 | Each animation in isolation | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | One egg, then multiple nests | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | Gallimimus herd and optional Rex scene | OBSERVED · cleanup warnings | NOT RUN | NOT RUN | NOT RUN |

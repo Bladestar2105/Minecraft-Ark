@@ -5,7 +5,6 @@ from collections import defaultdict
 import json
 import os
 from pathlib import Path
-import re
 import secrets
 import subprocess
 import tarfile
@@ -101,7 +100,7 @@ def generate_areas(directory, java, rcon, areas, sites, expected, timeout):
         while b"Done (" not in log.read_bytes():
             check()
             time.sleep(.25)
-        version = re.findall(r"This server is running Paper version[^\n]+", log.read_text(errors="replace"))[-1]
+        version = runtime.paper_version(log)
         initial = runtime.parse_status(rcon.command("jurassic open"))
         world = directory / "fixture/dimensions/minecraft" / expected["world"]
         if (any(initial.get(k) != v for k, v in expected.items())

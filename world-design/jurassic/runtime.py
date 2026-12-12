@@ -144,6 +144,13 @@ def checked_leaf_state(entry):
     return entry
 
 
+def paper_version(log):
+    versions = re.findall(r"This server is running Paper version[^\n]+", log.read_text(errors="replace"))
+    if not versions:
+        raise AssertionError("Paper startup did not report its actual server/API version")
+    return versions[-1]
+
+
 def free_port():
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -281,10 +288,7 @@ def main(argv=None):
         report["java_version"] = version.stdout + version.stderr
         start()
         report["version_command"] = command("version")
-        native_versions = re.findall(r"This server is running Paper version[^\n]+", (directory / "console.log").read_text())
-        if not native_versions:
-            raise AssertionError("Paper startup did not report its actual server/API version")
-        report["server_version"] = native_versions[-1]
+        report["server_version"] = paper_version(directory / "console.log")
         command("jurassic open")
         initial = status()
         if initial["seed"] != 19930611:

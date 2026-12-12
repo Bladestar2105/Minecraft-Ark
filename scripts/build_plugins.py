@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from fetch_world import safe_path
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLED_BRIDGE = "runtime-dependencies/GeyserModelEngine-1.0.9.jar"
+BUNDLED_BRIDGE = "runtime-dependencies/GeyserModelEngine-1.0.10.jar"
 PATCHES = {
     "geyser-model-engine-task-publication":
         ("dino-plugin/upstream-patches/GeyserModelEngineTaskPublicationFix.java", BUNDLED_BRIDGE),

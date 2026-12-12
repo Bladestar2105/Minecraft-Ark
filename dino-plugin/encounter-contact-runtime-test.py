@@ -22,7 +22,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter-contact"
 BASE = ROOT / "dino-plugin/src/encounter"
-EXPECTED = "f08fd024c91c49e7235df4676aeaa79545cb8ef3831d0ce0bb06f562bdb40212"
+EXPECTED = "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
 
 
 def sha(path):
@@ -141,7 +141,7 @@ def main():
                                    "-Dterminal.jline=false", "-Dterminal.ansi=false", "-jar", "paper.jar", "--nogui"],
                                   cwd=directory, stdin=subprocess.PIPE, stdout=log, stderr=log)
         wait(lambda: b"Done (" in (directory / "console.log").read_bytes(), 120)
-        report["server_version"] = command("version")
+        report["server_version"] = runtime.paper_version(directory / "console.log")
         loaded = json.loads(command("encountercontact load"))
         check("Fresh flat fixture owns bounded tickets; scene owns none", 0 < loaded["plugin_tickets"].get("EncounterContactFixture", 0) < 160
               and not loaded["plugin_tickets"].get("ArkDinos", 0) and loaded["forced_chunks"] == 0

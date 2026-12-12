@@ -136,12 +136,18 @@ export default async function run({check,command,alice,clients,Client,eventually
   alice=new Client('ModelRider');bob=new Client('ModelGuest');clients.push(alice,bob);await eventually(()=>alice.joined&&bob.joined,'Both clients must reconnect after real restart',30000);
   await command('tp @a 0 4 3');await command('forceload add -16 -16 80 32');await delay(500);ids=fields(await command(`dm ids ${alice.name}`));register(alice);register(bob);
   const after={};for(const name of species) {
-   const tag=`model_game_${name}`;await eventually(async()=>{after[name]=await inspect(tag);return after[name].active==='1'&&after[name].stale==='0';},`${name} must restore its actual model after restart`);
+   const tag=`model_game_${name}`;
+   const factor={...factors,velociraptor:1,pteranodon:1,dilophosaurus:1.15,gallimimus:1,mosasaurus:1}[name];
+   // The adapter publishes a new scale every .001 of growth. At 2.1× adult
+   // size a valid T. rex can be .0021 behind just before its next update.
+   await eventually(async()=>{
+    const state=after[name]=await inspect(tag);
+    if(state.active!=='1'||state.stale!=='0')return false;
+    const growth=name==='mosasaurus'?1:.45+.55*Math.min(1,Math.max(0,1-(Number(state.adultAt)-Number(state.time))/900000));
+    return Math.abs(Number(state.render)-factor*growth)<.002;
+   },`${name} must restore one active model and advance growth by the real reboot duration`);
    assert.equal(after[name].uuid,before[name].uuid);assert.equal(after[name].adultAt,before[name].adultAt);assert.equal(after[name].extra,'none');
     assert.equal(after[name].sightTrace,'false',`${name} restored its old animation sight cutoff`);
-   const factor={...factors,velociraptor:1,pteranodon:1,dilophosaurus:1.15,gallimimus:1,mosasaurus:1}[name];
-   const growth=name==='mosasaurus'?1:.45+.55*Math.min(1,Math.max(0,1-(Number(after[name].adultAt)-Number(after[name].time))/900000));
-   assert.ok(Math.abs(Number(after[name].render)-factor*growth)<.002,`${name} must advance growth by the real reboot duration`);
   }
   const registrations=(await command('dm registrations')).trim().split(';');assert.deepEqual(registrations.slice(0,species.length),species.map(name=>`${name}:true:true`));assert.equal(fields(registrations.slice(species.length).join(';')).eggs,'8');assert.equal(fields(registrations.slice(species.length).join(';')).bedrockEggs,'8');
   const packAudit=audit(),bedrockPackAudit=auditBedrock();

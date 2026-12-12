@@ -1,10 +1,26 @@
 # Modellprüfung vom 12. Dezember 2026
 
-**Empfehlung für den ersten Test** Auf reinen Dino-Servern lohnt sich das
+## Aktueller Paketstand
+
+Im [Wiederholungstest](packages-20261212.json) mit Paper 26.3 Build 273 und
+BetterModel 3.8.0 sank die ZIP-Größe von 1.953.422 auf 1.028.787 Bytes.
+Das sind **47,33 % weniger**. Von 4.046 Dateien blieben 1.560. Alle 1.560
+entsprechen nach der unten erklärten Umbenennung exakt ihren Gegenstücken.
+Beide Varianten zeigten die Herde im Java-Client. Beide meldeten beim
+Entfernen neun Passagieraktualisierungen für unbekannte Fahrzeuge. Die
+Verringerung betrifft die Paketgröße. Ein Leistungsgewinn ist nicht belegt.
+Das neue Standardpaket enthält weiterhin beide optionalen Module.
+
+Die folgenden Werte dokumentieren den früheren Vergleich mit BetterModel
+3.6.0. Die Geometrie und die Animationsquellen sind in beiden Läufen gleich.
+
+## Vergleich vor dem Paketupdate
+
+Auf reinen Dino-Servern lohnt sich das
 kleinere Java-Paket. Die Variante spart 924.636 Bytes pro Download und lässt
 die neun Tiere und acht Nestmodelle vollständig erhalten. Die Verwendung von
 Spieleranimationen und Rüstungsmodellen muss für den Zielserver vor einer
-Umstellung geklärt sein. Das ausgelieferte Paket bleibt auf der bisherigen
+Umstellung geklärt sein. Die Standardvariante bleibt auf der bisherigen
 Konfiguration. Es gibt keine Messung eines FPS-Gewinns.
 
 ## Vergleich zweier realer Java-Paketbauten
@@ -24,7 +40,7 @@ gemeinsam umgeschaltet. Der Versuch isoliert ihren gemeinsamen Effekt.
 | Würfel der Tiere und Nester | 2.290 | 2.290 |
 
 Beide Builds bestanden `dino-models/verify_java_pack.py`. A stimmt in allen
-Dateinamen und entpackten Inhalten mit dem ausgelieferten Paket überein.
+Dateinamen und entpackten Inhalten mit dem Java-Paket der 36 Aufnahmen überein.
 Für diesen Vergleich wurden in B die generierten Pfade `bettermodel/models/b/`
 und `bettermodel/items/b/` sowie die JSON-Verweise `bettermodel:b/` auf die
 jeweiligen c-Pfade von A abgebildet. Danach stimmten alle 1.569 Dateien

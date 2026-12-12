@@ -24,6 +24,7 @@ import kr.toxicity.model.api.event.PluginEndReloadEvent;
 import kr.toxicity.model.api.event.PluginStartReloadEvent;
 import kr.toxicity.model.api.animation.AnimationIterator;
 import kr.toxicity.model.api.animation.AnimationProgress;
+import kr.toxicity.model.api.animation.keyframe.KeyframeRuntimeContext;
 import kr.toxicity.model.api.animation.AnimationKeyframe;
 import kr.toxicity.model.api.animation.TimedStorage;
 import kr.toxicity.model.api.data.blueprint.BlueprintAnimation;
@@ -614,7 +615,8 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
             if (pose != null) {
                 var scales = new HashMap<BoneName, Vector3f>();
                 for (var entry : pose.animator().entrySet()) {
-                    var movement = entry.getValue().keyframe().get(0).animate(new BoneMovement(), new BoneMovement());
+                    var movement = entry.getValue().keyframe().get(0).animate(
+                            model.tracker.keyframeContext(), new BoneMovement(), new BoneMovement());
                     scales.put(entry.getKey(), new Vector3f(movement.scale()));
                 }
                 model.detailScales = Map.copyOf(scales);
@@ -688,11 +690,11 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
         @Override public float time() { return source.time(); }
         @Override public boolean skipInterpolation() { return source.skipInterpolation(); }
         @Override public boolean globalRotation() { return source.globalRotation(); }
-        @Override public BoneMovement animate(BoneMovement movement, BoneMovement dest) {
-            source.animate(movement, dest);
+        @Override public BoneMovement animate(KeyframeRuntimeContext context, BoneMovement movement, BoneMovement dest) {
+            var result = source.animate(context, movement, dest);
             var scale = model.detailScales.get(bone);
-            if (scale != null) dest.scale().mul(scale);
-            return dest;
+            if (scale != null) result.scale().mul(scale);
+            return result;
         }
     }
 

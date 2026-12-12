@@ -21,7 +21,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter"
-DEFAULT_PLUGIN_SHA256 = "f08fd024c91c49e7235df4676aeaa79545cb8ef3831d0ce0bb06f562bdb40212"
+DEFAULT_PLUGIN_SHA256 = "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
 
 
 def main():
@@ -173,7 +173,7 @@ def main():
                                    "-Dterminal.jline=false", "-Dterminal.ansi=false", "-jar", "paper.jar", "--nogui"],
                                   cwd=directory, stdin=subprocess.PIPE, stdout=log, stderr=log)
         wait(lambda: b"Done (" in (directory / "console.log").read_bytes(), 120)
-        report["server_version"] = command("version")
+        report["server_version"] = runtime.paper_version(directory / "console.log")
         if args.jurassic_plugin:
             native = runtime.parse_status(command("jurassic open"))
             binding = json.loads((directory / "fixture/dimensions/minecraft/jurassic_archipelago/ark-jurassic.json").read_text())

@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-12",
+  "fixture": "Isolated Paper server with controlled Java protocol viewers. Separate rendered Java runs with a local pack.",
+  "paper": "This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)",
+  "paper_sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+  "java": "openjdk version \"25.0.5\" 2026-10-20 LTS\nOpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode, sharing)\n",
+  "model_versions": {
+    "betterModel": "3.8.0",
+    "bridge": "1.0.10+task-publication",
+    "geyser": "2.12.2-b1333",
+    "packetEvents": "2.15.0",
+    "extension": "1.0.10"
+  },
+  "plugins": {
+    "bettermodel-3.8.0-paper.jar": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
+    "packetevents-spigot-2.15.0.jar": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+    "Geyser-Spigot.jar": "619df9192645e3a79f4f5444495f3feb8800224085c101e1f423e7ee7ce30dc7",
+    "floodgate-spigot-2.2.5-b141.jar": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e",
+    "geyserutils-spigot-1.0-SNAPSHOT.jar": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542",
+    "GeyserModelEngine-1.0.10.jar": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+    "GeyserModelEngineExtension-1.0.10.jar": "f697821ca4e7d8a56e080339c28b3a121bc30acb04127b5cc7517bc79d15ba26",
+    "geyserutils-geyser-1.0-SNAPSHOT.jar": "3d764418b47dfbaba0fb20bd3d3fa471b02e77a4a32c73d147a6e366bfe1214a"
+  },
+  "ark_dinos_sha256": "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda",
+  "generator_sha256": "239c2398c46447f6637d3ca2ec5bca1d58b1d0d0add50e3b26fafc9f9f7b7283",
+  "model_gameplay": {
+    "passed": [
+      "Installed candidate and real Geyser registries expose all nine models and both resource packs",
+      "Actual Gallimimus uses its own model, calibrated single rider and running animation",
+      "Actual trex driver and passenger keep their native vehicles through real model rebuild",
+      "Actual triceratops driver and passenger keep their native vehicles through real model rebuild",
+      "Actual stegosaurus driver and passenger keep their native vehicles through real model rebuild",
+      "Actual brachiosaurus driver and passenger keep their native vehicles through real model rebuild",
+      "Actual candidate growth and all nine model registrations survive a clean server restart"
+    ],
+    "raw_report_sha256": "2ade000fab6d1017db09ceb6ec5d1a640ce555cf39f016a07f7f40124fc52098"
+  },
+  "packs_after_restart": {
+    "java": {
+      "path": "plugins/BetterModel/build.zip",
+      "bytes": 1953422,
+      "sha256": "ce71ccb19b76623552d4747d9d7d7fb68297d50bf16a64667e11976d528ab284",
+      "canonical_content_sha256": "b74cf26edeec9494bb72b030544c84aedef1a7b24583df898f79de85fbb26616",
+      "canonical_algorithm": "SHA256 of sorted UTF-8 filename + NUL + uncompressed SHA256 hex + LF; directories excluded",
+      "delivery_zip_sha256": "81342e9029a2fdf4c1f7fb94ca33785940ca83126605bdcb7e6e7302579b0df2",
+      "delivery_file": "ArkDinos.zip"
+    },
+    "bedrock": {
+      "path": "plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack.zip",
+      "bytes": 1053402,
+      "sha256": "cad4fcae2936fc992cb8ff95bf61e164be3433268408af7e9b7fb2c4f215be1c",
+      "canonical_content_sha256": "a97f1e7e74fdbb737fa5e2981c3d053976919679d4af49e8ef1269df532c7f3c",
+      "canonical_algorithm": "SHA256 of sorted UTF-8 filename + NUL + uncompressed SHA256 hex + LF; directories excluded",
+      "header": {
+        "description": "GeyserModelEngine For Geyser",
+        "min_engine_version": [
+          1,
+          21,
+          100
+        ],
+        "name": "GeyserModelEngine",
+        "uuid": "be99fcb8-4886-4452-b57b-0676889a71b9",
+        "version": [
+          0,
+          0,
+          1
+        ]
+      },
+      "delivery_zip_sha256": "cad4fcae2936fc992cb8ff95bf61e164be3433268408af7e9b7fb2c4f215be1c",
+      "delivery_file": "dinos-bedrock-pack.mcpack"
+    },
+    "bedrockEggs": {
+      "path": "plugins/Geyser-Spigot/packs/ark-dino-eggs.mcpack",
+      "bytes": 11276,
+      "sha256": "06b106d234fb70dde7c7a87476df2a4780c65c1d13aaec9f613504616511dd16",
+      "canonical_content_sha256": "f76ea6c282c3238d8a35f6fa3cfab2d85a2ef66dc526776c37498cbfd2bb0b67",
+      "canonical_algorithm": "SHA256 of sorted UTF-8 filename + NUL + uncompressed SHA256 hex + LF; directories excluded",
+      "header": {
+        "description": "Nine original species egg sprites",
+        "min_engine_version": [
+          1,
+          21,
+          0
+        ],
+        "name": "ARK Dinosaur Eggs",
+        "uuid": "4b6d5dd8-9250-48cf-bc87-48251cfaf744",
+        "version": [
+          1,
+          3,
+          0
+        ]
+      },
+      "delivery_zip_sha256": "06b106d234fb70dde7c7a87476df2a4780c65c1d13aaec9f613504616511dd16",
+      "delivery_file": "dino-eggs-bedrock.mcpack"
+    }
+  },
+  "pack_restart": {
+    "java": {
+      "same_zip": true,
+      "same_canonical_content": true,
+      "changed_content_entries": [],
+      "only_zip_timestamps_changed": false,
+      "same_header_uuid": null,
+      "same_header_version": null
+    },
+    "bedrock": {
+      "same_zip": false,
+      "same_canonical_content": true,
+      "changed_content_entries": [],
+      "only_zip_timestamps_changed": true,
+      "same_header_uuid": true,
+      "same_header_version": true
+    },
+    "bedrockEggs": {
+      "same_zip": true,
+      "same_canonical_content": true,
+      "changed_content_entries": [],
+      "only_zip_timestamps_changed": false,
+      "same_header_uuid": true,
+      "same_header_version": true
+    }
+  },
+  "bridge_publication": {
+    "upstream": {
+      "passed": false,
+      "bridge_sha256": "3526a2a20a708f3daef563aea5667e96e0c469b31e55128af52778fd87aff621",
+      "raw_report_sha256": "ef391a6a1759434ea81f914cc7de7c6235cbbf5f8d4c0245faed2c384a31fc59",
+      "early_viewer": true,
+      "actor_packets": 0
+    },
+    "patched": {
+      "passed": true,
+      "bridge_sha256": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+      "raw_report_sha256": "2f7c83e45a97f9623389725c0d6b85731a946a34d68bea8653d36809a0143a5f",
+      "early_viewer": false,
+      "actor_packets": 1
+    }
+  },
+  "java_client": {
+    "standard": {
+      "client": "Minecraft Java 26.3",
+      "test": "stationary observer, 8 Gallimimus + Rex, first frame after start",
+      "pack_sha256": "81342e9029a2fdf4c1f7fb94ca33785940ca83126605bdcb7e6e7302579b0df2",
+      "canonical_content_sha256": "b74cf26edeec9494bb72b030544c84aedef1a7b24583df898f79de85fbb26616",
+      "zip_bytes": 1953422,
+      "entries": 4046,
+      "passenger_warnings": 9,
+      "first_frame_sha256": "2a96072021145a0a86da5652d01bbf84e0229766b03b500fd746122ae503d8a9",
+      "cleanup_confirmed": true
+    },
+    "without_player_modules": {
+      "client": "Minecraft Java 26.3",
+      "test": "stationary observer, 8 Gallimimus + Rex, first frame after start",
+      "pack_sha256": "856041cd981fd254137788c1c91b4cbfa23c1ca765c1fa6fea38fec35036eb9f",
+      "canonical_content_sha256": "6f1d99f595fc98bfb25a5e730a13d47cf1cd77d960e56865a510b0693db4c2c3",
+      "zip_bytes": 1028787,
+      "entries": 1560,
+      "passenger_warnings": 9,
+      "first_frame_sha256": "c5756b44d553b45878702a40348b9ad2001f64569a8a53e2a40fd58f89c9960e",
+      "cleanup_confirmed": true
+    }
+  },
+  "limits": [
+    "No production update. No live Bedrock or physical Switch client.",
+    "Bedrock seats use a protocol translator probe. Native mounts and persistence used protocol viewers.",
+    "No client pack cache matrix or comparative performance claim. The isolated Java client profile had no online services."
+  ],
+  "translator_seats": [
+    "PASS marker guest 29 emitted offset=(0,1.02001,0), RIDER link, invisible marker and dismount reset",
+    "PASS marker guest 30 emitted offset=(0,1.02001,0), RIDER link, invisible marker and dismount reset",
+    "PASS marker removal restores native 1.27001 offset; remount reapplies calibration",
+    "PASS trex local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS triceratops local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS stegosaurus local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS brachiosaurus local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS velociraptor local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS pteranodon local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS dilophosaurus local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS gallimimus local/remote RIDER metadata, dismount, reload, unload and remount",
+    "PASS seat integration close"
+  ],
+  "chase": {
+    "raw_report_sha256": "4e29683515229150e42df4ffa41512f878fb01308759ba75f25bbfb681cedac3",
+    "checks_passed": 22,
+    "world": "c739bf7c-e344-4f2e-a409-4d77a6b028d4",
+    "gallimimus_fleeing": 8,
+    "rex_displacement": 133.269,
+    "min_pair_distance": 35.305,
+    "server_exit_code": 0,
+    "final_check": "Native chase leaves no actor IDs or herd trackers"
+  },
+  "controlled_contact": {
+    "raw_report_sha256": "834200f790411ed3ad44c9d25db90fc1439cdde48f0650e75a4a090ef4c9a40c",
+    "server_exit_code": 0,
+    "checks_passed": [
+      "Fresh flat fixture owns bounded tickets; scene owns none",
+      "Actual protocol777 viewer is Survival",
+      "Real scene starts using shared 12/12 budget",
+      "Stationary contact arranged only during GRAZING",
+      "External cancellation preserves health on genuine scheduled contacts",
+      "Production scheduler strike causes real health loss",
+      "Permission covers only in-flight exact pair",
+      "Owned prey survives two scheduled periods without scene attack",
+      "Direct negative probes cannot reuse the scene authorization",
+      "Cleanup retains adopted animal and removes only temporary actors",
+      "Fixture releases every chunk ticket"
+    ]
+  }
+}

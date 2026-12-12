@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
@@ -123,10 +124,7 @@ try {
   await copyFile(process.env.DINO_GRIEFPREVENTION_JAR??`${cache}/plugins/GriefPrevention.jar`,`${directory}/plugins/GriefPrevention.jar`);
   report.griefPreventionSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/GriefPrevention.jar`)).digest('hex');
   if(modelStack) {
-    for(const name of ['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar','geyser-spigot.jar','floodgate-spigot.jar','geyserutils-spigot-1.0-SNAPSHOT.jar'])await copyFile(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`);
-    await copyFile(process.env.DINO_GME_JAR??`${stackCache}/plugins/GeyserModelEngine-1.0.9.jar`,`${directory}/plugins/GeyserModelEngine-1.0.9.jar`);
-    await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`,`${directory}/plugins/geyser-spigot.jar`);
-    for(const name of ['BetterModel','GeyserModelEngine','Geyser-Spigot','floodgate'])await cp(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`,{recursive:true});
+    await installModelStack(stackCache, directory, report);
     const generated=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;
     await rm(generated,{recursive:true,force:true});await rm(`${generated}.zip`,{force:true});
     await mkdir(`${directory}/plugins/BetterModel/models`,{recursive:true});
@@ -140,7 +138,7 @@ try {
   await writeFile(`${directory}/plugins/ArkDinos/config.yml`,'survival-worlds:\n  - ark\n  - ark_legacy\nprototype-worlds:\n  - ark\nwild-spawning:\n  enabled: false\n');
   await writeFile(`${directory}/plugins/WorldGuard/worlds/ark/regions.yml`,JSON.stringify({regions:{pvp_zone:{type:'cuboid',min:{x:12,y:-64,z:0},max:{x:14,y:319,z:1},priority:10,owners:{},members:{},flags:{pvp:'deny',build:'allow',interact:'allow',use:'allow',ride:'allow'}},__global__:{type:'global',priority:0,owners:{},members:{},flags:{'mob-damage':'allow','damage-animals':'allow',pvp:'deny'}}}}));
   await mkdir(`${directory}/fixture-classes`);
-  execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',`${plugin}.deps/*`,'-d',`${directory}/fixture-classes`,...['CombatFixture','CombatModelProbe'].map(name=>`${plugin}src/combat/java/de/ark/dinos/${name}.java`)]);
+  execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',fixtureClasspath(),'-d',`${directory}/fixture-classes`,...['CombatFixture','CombatModelProbe'].map(name=>`${plugin}src/combat/java/de/ark/dinos/${name}.java`)]);
   execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/CombatFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/combat/resources`,'.']);
   await writeFile(`${directory}/eula.txt`,'eula=true\n');
   await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=ark\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\nallow-flight=true\n`);
