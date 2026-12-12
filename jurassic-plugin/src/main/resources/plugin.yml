@@ -7,7 +7,7 @@ description: Explicit, resumable Jurassic test-world generation.
 commands:
   jurassic:
     permission: ark.jurassic.admin
-    usage: /jurassic open|generate reference|generate all|pause|resume|status|probe x z
+    usage: /jurassic open|generate reference|generate all|generate area minX minZ maxX maxZ|pause|resume|status|probe x z|block x y z
 permissions:
   ark.jurassic.admin:
     default: op

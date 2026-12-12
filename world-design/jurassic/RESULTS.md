@@ -1,4 +1,111 @@
-# Native reference delivery — 22 November 2026
+# Native site survey and rendered Java views · 12 December 2026
+
+This revision builds on PR #17 at `4ce28ea91365b7d6a466b7ab0c9bf9d79f81f796`.
+It leaves the deployed world, inventories, production dependencies and fixed
+world release unchanged. The November measurements below describe the older
+generator. Use the December files together. A November save fails version and
+hash validation with the new generator.
+
+## Scope of the December build
+
+The [world manifest](world-manifest.json) counts generated rectangles separately
+from acceptance. The continuous reference spans X 7168–9215 and Z 2048–4095.
+The separate survey starts from its stopped save, reopens the same UUID and
+adds the full catalogue rectangles, including three rooms inside the visitor
+center. Each site rectangle includes both edges around the registered center.
+Area jobs expand outward to chunk boundaries. Duplicate chunks count once.
+
+| Area | Features available for inspection |
+| --- | --- |
+| Nublar valley | Grassy hill, sheltered fallen tree with horizontal bark, wooded ridges, unobstructed start positions and a trail around the herd |
+| Nublar park | Arrival cascade and landing pad, Brachiosaurus and Triceratops clearings, open gate, tour road, visitor center with lit rotunda, skeleton, kitchen, control and hatchery, breached fence, raptor pen, utility plant, forest junction and East Dock |
+| Sorna | Landing, herbivore meadow, wet forest, trailer and collection camps, nests, long grass, worker village, falls, airstrip, wreck, laboratory, elevated wire aviary, river, workboat, crane and beach |
+| Matanceros and Muerta | Sheltered bay and pier on one island, mangroves, tidal channel and raised monitoring station on the other |
+| Tacaño and Peña | Basin causeway and power station, cliff-top landing pad and wind indicator |
+
+These are original builds for `classic_adventure`. [The source ledger](references.md)
+identifies the design additions and screen references. A built location does
+not imply scripted encounters, new species or film-fidelity approval. Camera
+positions, shorelines and the distances between locations are gameplay choices.
+The 2015 profile remains disabled.
+
+### Generation and recovery
+
+[The reference run](reports/reference-native-20261212.json) used Paper 26.3/258
+and Temurin 25.0.5+8. A 3 GiB heap ceiling and 16 concurrent chunk requests
+per batch were used in the isolated fixture. The default batch remains four.
+API build heights were −64 through 319. The 16,384 FULL chunks took 166.33 s
+including restart and checkpoint fault injection. When the saved cursor was
+advanced from 48 to 1,024, the prefix audit rewound it to 48. A clean restart
+also preserved a legitimately paused cursor. The test did not simulate power loss.
+
+For 52 active in-flight samples the median reported MSPT was 1.61, maximum
+32.10 and lowest one-minute TPS 19.95. Peak sampled process RSS was 1,385,392
+KiB. The saved dimension used 92,592,581 bytes including its partial boundary
+chunks. Scaling this inland run linearly gives about 11.8 hours and 22.1 GiB
+for 4,194,304 chunks. Ocean, buildings, concurrent activity and region overhead
+will vary. No full-square job or production tuning was attempted.
+
+[The survey](reports/sites-20261212.json) lists the job rectangles and actual
+block signatures. Its 33 jobs bring the union to 41,289 FULL chunks. The
+[independent restore](reports/restore-20261212.json) reopened the same UUID
+and verified the saved columns without starting a generation job. The
+606 sampled columns from the gate to the paved forecourt have two blocks of
+headroom and a maximum one-block step. The five-block-wide waterway checks
+sample terrain depth and exclude boardwalks. They do not prove an entire
+inter-island voyage. Water and elevated walkways can lie above the recorded
+terrain grade, especially at the aviary. Use spectator mode to inspect an
+unfamiliar site before moving a player there. The final build closes the
+18-block gap in the approach and suppresses ground plants on reshaped sites.
+At X −4508, Z −6550 the saved ravine has water at Y 180 and air above it.
+
+An initial terrain test found a dry barrier across the southern Muerta
+channel and a shallow bend near the Sorna crane. The regenerated save keeps
+these channels open. In a separate copy a rendered Java player boarded a
+vanilla oak boat at X −3867.5, Z 10800.5. Automated forward input moved the
+boat past Z 10909 and the player coasted to Z 10913.90. This verifies the
+short Muerta exit. No second rider or open-sea crossing was tested.
+
+### Chase and rendered observations
+
+[The separate native chase](reports/valley-chase-20261212.json) ran for 440
+ticks with eight Gallimimus, a Rex and a single protocol 777 Survival viewer
+on fresh v2 terrain. All nine animals used native paths. All eight prey moved
+away repeatedly, three were sampled grazing. The closest recorded predator–prey
+separation was 35.325 blocks. No contact is inferred. Median reported MSPT was
+4.284, with up to 841 loaded chunks. No scene actors, herd trackers or forced
+or plugin-held chunks remained. The viewer loaded the chunks without test
+tickets. See the [Java observations](reports/java-client-20261212.json) and
+[device matrix](acceptance.md) for the separate rendered runs.
+
+For the views, isolated copies used a loopback-only Paper server, the local
+Java 26.3 client, no installed client mods and a test driver that requests the
+client screenshot function. Coordinates were set by server commands. The
+first five terrain frames use the landmark cameras, without model plugins. Herd and
+Rex frames use additional positions and a locally selected Java resource pack.
+The server allowed natural loading beyond the saved patches. Those transient
+chunks, test players and animals are excluded from the delivered archives.
+
+The moving herd and Rex sessions logged 12 and 13 passenger updates for
+unknown vehicles respectively. A stationary control logged nine at removal,
+with no rider involved. Rendering continued. The responsible packet sequence
+remains unconfirmed. Keep this finding separate from the earlier GeyserUtils
+property issue. No Bedrock client or physical console was used.
+
+The [model audit](reports/model-budget-20261212.md) covers all nine species,
+all eight placed eggs and both pack formats. The proposed changes to textures,
+geometry and keyframes are experiments. The delivered models remain unchanged.
+
+### Remaining acceptance
+
+Pending work includes film comparison, interior and path playthroughs, travel
+between all islands, inventory/portal/respawn validation in a production-like
+stack, rider and passenger coverage, nest stress tests, pack cache comparisons
+and Bedrock/Switch testing. No complete island or device has been signed off.
+
+---
+
+# Historical reference delivery · 22 November 2026
 
 This is a reviewable **intermediate delivery**. The complete six-island world,
 the finished Gallimimus film landscape and milestone B's visual acceptance are

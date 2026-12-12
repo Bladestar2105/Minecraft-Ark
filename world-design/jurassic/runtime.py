@@ -137,7 +137,7 @@ def checked_leaf_state(entry):
         properties = entry.get("Properties", entry.get("properties", {}))
     else:
         raise ValueError("Invalid native block palette entry")
-    if name not in ("minecraft:jungle_leaves", "minecraft:spruce_leaves"):
+    if not name.endswith("_leaves"):
         return None
     if properties.get("persistent") != "true":
         raise ValueError("Generated foliage is not persistent: " + str(entry))
@@ -148,6 +148,24 @@ def free_port():
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         return listener.getsockname()[1]
+
+
+def prepare_fixture(directory, cache, jar, plugin, port, rcon_port, password):
+    for name in ("libraries", "versions", "cache"):
+        shutil.copytree(cache / name, directory / name)
+    shutil.copyfile(jar, directory / "paper.jar")
+    (directory / "plugins").mkdir()
+    shutil.copyfile(plugin, directory / "plugins/ArkJurassic.jar")
+    (directory / "config").mkdir()
+    (directory / "config/paper-world-defaults.yml").write_text("chunks:\n  delay-chunk-unloads-by: 0s\n")
+    (directory / "eula.txt").write_text("eula=true\n")
+    (directory / "server.properties").write_text(
+        f"server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nlevel-name=fixture\n"
+        'level-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
+        '{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],'
+        '"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=2\nsimulation-distance=2\n'
+        f"spawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port={rcon_port}\nrcon.password={password}\n"
+        "enforce-secure-profile=false\nallow-flight=true\n")
 
 
 def main(argv=None):
@@ -236,7 +254,7 @@ def main(argv=None):
         offset = log_path.stat().st_size if log_path.exists() else 0
         log = log_path.open("ab")
         server = subprocess.Popen([str(java), "-Xms256M", "-Xmx" + args.heap,
-                                   "-Duser.language=en", "-Duser.country=US",
+                                   "-Dark.jurassic.batch=16", "-Duser.language=en", "-Duser.country=US",
                                    "-Dterminal.jline=false", "-Dterminal.ansi=false",
                                    "-jar", "paper.jar", "--nogui"], cwd=directory,
                                   stdin=subprocess.PIPE, stdout=log, stderr=log)
@@ -258,21 +276,7 @@ def main(argv=None):
         log = None
 
     try:
-        for name in ("libraries", "versions", "cache"):
-            shutil.copytree(cache / name, directory / name)
-        shutil.copyfile(jar, directory / "paper.jar")
-        (directory / "plugins").mkdir()
-        shutil.copyfile(plugin, directory / "plugins/ArkJurassic.jar")
-        (directory / "config").mkdir()
-        (directory / "config/paper-world-defaults.yml").write_text("chunks:\n  delay-chunk-unloads-by: 0s\n")
-        (directory / "eula.txt").write_text("eula=true\n")
-        (directory / "server.properties").write_text(
-            f"server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nlevel-name=fixture\n"
-            'level-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
-            '{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],'
-            '"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=2\nsimulation-distance=2\n'
-            f"spawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port={rcon_port}\nrcon.password={password}\n"
-            "enforce-secure-profile=false\nallow-flight=true\n")
+        prepare_fixture(directory, cache, jar, plugin, port, rcon_port, password)
         version = subprocess.run([str(java), "-version"], capture_output=True, text=True, check=True)
         report["java_version"] = version.stdout + version.stderr
         start()
@@ -357,7 +361,10 @@ def main(argv=None):
         report["final"] = final
         check("All 16,384 reference chunks finish through bounded generation after resume")
         probes = []
-        for x, z in ((8060, 3000), (8120, 3072), (8192, 3072), (8260, 3072), (8220, 3130), (7790, 2790)):
+        sites = json.loads(Path(__file__).with_name("landmarks.json").read_text())["landmarks"]
+        cameras = next(s["cameras"] for s in sites if s["id"] == "nublar_gallimimus")
+        feet = {(x, z): y for x, y, z in (camera["position"] for camera in cameras)}
+        for x, z in [(8192, 3072), *feet]:
             probe = json.loads(command(f"jurassic probe {x} {z}"))
             if not initial["min_height"] <= probe["height"] < initial["max_height"]:
                 raise AssertionError(("Probe outside native build height", probe))
@@ -366,16 +373,20 @@ def main(argv=None):
             probes.append(probe)
         report["probes"] = probes
         center = next(probe for probe in probes if (probe["x"], probe["z"]) == (8192, 3072))
-        if center["ground"] != "GRAVEL" or center["above"] != "AIR":
-            raise AssertionError(("Gallimimus access trail is not its expected gravel/air", center))
-        for at in ((8060, 3000), (8220, 3130)):
-            field = next(probe for probe in probes if (probe["x"], probe["z"]) == at)
-            if field["ground"] != "GRASS_BLOCK" or field["above"] not in ("AIR", "SHORT_GRASS"):
-                raise AssertionError(("Gallimimus field is not safe open grassland", field))
-        log_ground = json.loads(command("jurassic probe 8082 3036"))
-        log_block = json.loads(command(f"jurassic block 8082 {log_ground['height'] + 3} 3036"))
-        if "dark_oak_log" not in log_block["block_data"]:
-            raise AssertionError(("Fallen trunk is absent at its native scene position", log_ground, log_block))
+        if center["ground"] != "GRASS_BLOCK" or center["above"] != "AIR":
+            raise AssertionError(("World spawn requires grass and headroom", center))
+        for probe in probes[1:]:
+            x, z = probe["x"], probe["z"]
+            if (probe["ground"] != "GRASS_BLOCK" or probe["above"] not in ("AIR", "SHORT_GRASS", "OXEYE_DAISY")
+                    or probe["height"] + 1 != feet[x, z]):
+                raise AssertionError(("Unsafe camera or incorrect foot height", probe))
+            head = json.loads(command(f"jurassic block {x} {feet[x,z]+1} {z}"))
+            if head["block_data"] != "minecraft:air":
+                raise AssertionError(("Obstructed camera", head))
+        log_ground = json.loads(command("jurassic probe 8186 3062"))
+        log_block = json.loads(command(f"jurassic block 8186 {log_ground['height'] + 3} 3062"))
+        if "dark_oak_log[axis=x]" not in log_block["block_data"]:
+            raise AssertionError(("Horizontal trunk is missing", log_ground, log_block))
         report["fallen_trunk_probe"] = log_block
         check("Native terrain probes return in-range heights and actual block/biome data")
         stop()

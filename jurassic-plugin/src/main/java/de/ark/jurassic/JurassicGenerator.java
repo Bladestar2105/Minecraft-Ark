@@ -2,7 +2,10 @@ package de.ark.jurassic;
 
 import java.util.List;
 import java.util.Random;
+import org.bukkit.Axis;
 import org.bukkit.HeightMap;
+import org.bukkit.block.data.Bisected;
+import org.bukkit.block.data.Orientable;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -15,11 +18,26 @@ import org.bukkit.generator.WorldInfo;
 
 final class JurassicGenerator extends ChunkGenerator {
     final Terrain terrain = new Terrain();
-    private BlockData jungleLeaves,spruceLeaves;
+    private BlockData jungleLeaves,spruceLeaves,mangroveLeaves,oakLeaves,trunk,tallBase,tallTip;
+
+    private static Leaves foliage(Material material) {
+        Leaves leaves=(Leaves) material.createBlockData();
+        leaves.setPersistent(true);
+        return leaves;
+    }
     void initialize() {
-        Leaves jungle=(Leaves)Material.JUNGLE_LEAVES.createBlockData();jungle.setPersistent(true);
-        Leaves spruce=(Leaves)Material.SPRUCE_LEAVES.createBlockData();spruce.setPersistent(true);
-        jungleLeaves=jungle;spruceLeaves=spruce;
+        jungleLeaves=foliage(Material.JUNGLE_LEAVES);
+        spruceLeaves=foliage(Material.SPRUCE_LEAVES);
+        oakLeaves=foliage(Material.OAK_LEAVES);
+        mangroveLeaves=foliage(Material.MANGROVE_LEAVES);
+        Orientable log=(Orientable) Material.DARK_OAK_LOG.createBlockData();
+        log.setAxis(Axis.X);
+        trunk=log;
+        Bisected grass=(Bisected) Material.TALL_GRASS.createBlockData();
+        grass.setHalf(Bisected.Half.BOTTOM);
+        tallBase=grass.clone();
+        grass.setHalf(Bisected.Half.TOP);
+        tallTip=grass;
     }
     int surface(int x,int z,int min,int max) {
         return Math.clamp(terrain.height(x,z),min+2,max-32);
@@ -41,40 +59,95 @@ final class JurassicGenerator extends ChunkGenerator {
         Painter p=new Painter(cx,cz,data);
         for(int z=0;z<16;z++) for(int x=0;x<16;x++) {
             int wx=cx*16+x,wz=cz*16+z,h=p.height(terrain,wx,wz);
-            if(terrain.road(wx,wz)) p.block(wx,Math.max(h,TerrainData.SEA+1),wz,
-                    h<=TerrainData.SEA?Material.DARK_OAK_PLANKS:Material.GRAVEL);
-            else if(h<=TerrainData.SEA+4) continue;
-            else if(Terrain.random(wx,wz,21)<.16) p.block(wx,h+1,wz,
-                    terrain.field(wx,wz)?Material.SHORT_GRASS:Material.FERN);
-        }
-        // Trees are anchored in absolute cells and clipped to this chunk. Adjacent
-        // chunks independently reconstruct the same canopy, regardless of order.
-        for(int gz=Math.floorDiv(cz*16-8,20);gz<=Math.floorDiv(cz*16+23,20);gz++)
-            for(int gx=Math.floorDiv(cx*16-8,20);gx<=Math.floorDiv(cx*16+23,20);gx++) {
-                int x=gx*20+4+(int)(Terrain.random(gx,gz,31)*12),z=gz*20+4+(int)(Terrain.random(gx,gz,32)*12);
-                Terrain.Island island=terrain.island(x,z);
-                if(island==null || terrain.field(x,z) || terrain.road(x,z) || terrain.height(x,z)<68) continue;
-                boolean clear=true;
-                for(Terrain.Site s:TerrainData.SITES) if(Terrain.builtKind(s.kind())
-                        && Math.abs(x-s.x())<s.width()/2+9 && Math.abs(z-s.z())<s.depth()/2+9) clear=false;
-                if(!clear || Terrain.random(gx,gz,33)<.18) continue;
-                int h=p.height(terrain,x,z),length=10+(int)(Terrain.random(gx,gz,34)*13);
-                boolean sorna=island.id().equals("sorna");
-                Material log=sorna?Material.SPRUCE_LOG:Material.JUNGLE_LOG;
-                BlockData leaves=sorna?spruceLeaves:jungleLeaves;
-                for(int y=h+1;y<=h+length;y++) p.block(x,y,z,log);
-                for(int dy=-3;dy<=2;dy++) for(int dz=-5;dz<=5;dz++) for(int dx=-5;dx<=5;dx++)
-                    if(dx*dx+dz*dz+dy*dy*3<26) p.block(x+dx,h+length+dy,z+dz,leaves);
+            double density=Terrain.random(wx,wz,21);
+            if(terrain.road(wx,wz)) {
+                p.block(wx,Math.max(h,TerrainData.SEA+1),wz,h<=TerrainData.SEA ? Material.DARK_OAK_PLANKS :
+                        density<.28 ? Material.COARSE_DIRT : density<.4 ? Material.ROOTED_DIRT : Material.GRAVEL);
+            } else if(h>TerrainData.SEA+4 && !Terrain.actorPad(wx,wz) && !terrain.reserved(wx,wz,0)
+                    && (Math.abs(wx-8192)>2 || Math.abs(wz-3072)>2)) {
+                boolean field=terrain.field(wx,wz);
+                double patch=Terrain.noise(wx,wz,11,22);
+                if(field && Math.abs(wx+5000)<550 && Math.abs(wz+4000)<275 && density<.56+.42*patch) {
+                    p.block(wx,h+1,wz,tallBase);
+                    p.block(wx,h+2,wz,tallTip);
+                } else if(density<.09+patch*.47) {
+                    Material cover=field ? Material.SHORT_GRASS : Material.FERN;
+                    if(field && patch>.76 && density<.05) cover=Material.OXEYE_DAISY;
+                    p.block(wx,h+1,wz,cover);
+                }
             }
-        // The fallen trunk has a traversable shelter and irregular exposed roots.
-        for(int x=8060;x<8105;x++) for(int dy=-2;dy<=2;dy++) for(int dz=-2;dz<=2;dz++)
-            if(dy*dy+dz*dz<=5) p.block(x,p.height(terrain,8082,3036)+3+dy,3036+dz,Material.DARK_OAK_LOG);
-        for(int i=0;i<7;i++) p.block(8059-i,p.height(terrain,8082,3036)+1+i/2,3036+(i%2==0?i:-i),Material.DARK_OAK_WOOD);
+        }
+        // Absolute cells reconstruct the whole crown in every intersecting chunk.
+        for(int gz=Math.floorDiv(cz*16-9,13);gz<=Math.floorDiv(cz*16+24,13);gz++)
+            for(int gx=Math.floorDiv(cx*16-9,13);gx<=Math.floorDiv(cx*16+24,13);gx++)
+                tree(p,gx,gz);
+        if(Math.abs(cx*16+8-8185)<42 && Math.abs(cz*16+8-3062)<22) fallenTree(p);
         for(Terrain.Site site:TerrainData.SITES) {
             if(Math.abs(cx*16+8-site.x())>site.width()/2+24 || Math.abs(cz*16+8-site.z())>site.depth()/2+24) continue;
             Structures.paint(p,terrain,site);
         }
     }
+    private void tree(Painter p,int gx,int gz) {
+        int x=gx*13+2+(int)(Terrain.random(gx,gz,31)*9);
+        int z=gz*13+2+(int)(Terrain.random(gx,gz,32)*9);
+        if(terrain.field(x,z) || terrain.road(x,z)
+                || (Math.abs(x-8000)<14 && Math.abs(z-4300)<54)) return;
+        Terrain.Island island=terrain.island(x,z);
+        if(island==null || Terrain.random(gx,gz,33)<.07+.24*Terrain.noise(x,z,76,37)) return;
+        if(terrain.reserved(x,z,8)) return;
+        int h=p.height(terrain,x,z);
+        boolean mangrove=island.style().equals("mangrove");
+        if(h<(mangrove?TerrainData.SEA+1:TerrainData.SEA+5)) return;
+        boolean conifer=island.id().equals("sorna") || island.style().equals("cliffs");
+        boolean oak=island.style().equals("valleys");
+        int length=(conifer?19:mangrove?6:10)+(int)(Terrain.random(gx,gz,34)*(mangrove?6:14));
+        Material log=conifer?Material.SPRUCE_LOG:mangrove?Material.MANGROVE_LOG:oak?Material.OAK_LOG:Material.JUNGLE_LOG;
+        BlockData leaves=conifer?spruceLeaves:mangrove?mangroveLeaves:oak?oakLeaves:jungleLeaves;
+        int top=Math.min(h+length,p.data.getMaxHeight()-5);
+        if(mangrove || length>=20) {
+            for(int side:new int[]{-1,1}) for(int d=1;d<=2;d++) {
+                Material root=mangrove?Material.MANGROVE_ROOTS:log;
+                if(!terrain.road(x+d*side,z)) p.box(x+d*side,h-2,z,x+d*side,h+5-2*d,z,root);
+                if(!terrain.road(x,z+d*side)) p.box(x,h-2,z+d*side,x,h+5-2*d,z+d*side,root);
+            }
+        }
+        if(conifer) {
+            for(int y=0;y<4;y++) crown(p,x,top-y*3,z,2+y,leaves);
+        } else {
+            crown(p,x,top,z,5,leaves);
+            for(int side:new int[]{-1,1}) {
+                int branch=top-3-(int)(3*Terrain.random(gx,gz,40+side));
+                crown(p,x+3*side,branch+1,z+2*side,4,leaves);
+                p.box(x+Math.min(3*side,0),branch,z,x+Math.max(3*side,0),branch,z,log);
+            }
+        }
+        p.box(x,h+1,z,x,top,z,log);
+    }
+
+    private static void crown(Painter p,int x,int y,int z,int r,BlockData leaves) {
+        for(int dz=-r;dz<=r;dz++) for(int dx=-r;dx<=r;dx++) for(int dy=-2;dy<=2;dy++)
+            if(dx*dx+dz*dz+dy*dy*3<=r*r) p.block(x+dx,y+dy,z+dz,leaves);
+    }
+
+    private void fallenTree(Painter p) {
+        int floor=p.height(terrain,8186,3062);
+        // A raised root end leaves a walkable gap and a low sight line to the treeline.
+        for(int x=8166;x<=8205;x++) {
+            int y=floor+(x<8179?6:x<8183?5:x<8186?4:x<8198?3:2);
+            int z=x<8180?3061:x<8195?3062:3063;
+            int radius=x<8198?2:1;
+            for(int dz=-radius;dz<=radius;dz++) for(int dy=-radius;dy<=radius;dy++)
+                if(dy*dy+dz*dz<=radius*radius+1) p.block(x,y+dy,z+dz,trunk);
+            if(Terrain.random(x,z,81)<.55) p.block(x,y+radius+1,z,Material.MOSS_CARPET);
+        }
+        for(int side:new int[]{-1,1}) for(int i=0;i<8;i++) {
+            int x=8166-i/2,z=3061+i*side;
+            p.box(x,floor+Math.max(1,5-i),z,x,floor+Math.max(1,7-i),z,Material.DARK_OAK_WOOD);
+            p.block(8166-i/3,floor+6+i/2,3061+side*(i/2),Material.DARK_OAK_WOOD);
+        }
+        for(int i=0;i<6;i++) p.block(8192+i/2,floor+3+i/2,3062-i,Material.DARK_OAK_WOOD);
+    }
+
     @Override public int getBaseHeight(WorldInfo w, Random r, int x, int z, HeightMap type) {
         int h=surface(x,z,w.getMinHeight(),w.getMaxHeight());
         return (type==HeightMap.OCEAN_FLOOR || type==HeightMap.OCEAN_FLOOR_WG ? h : Math.max(h,TerrainData.SEA))+1;

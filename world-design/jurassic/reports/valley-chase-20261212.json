@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "date": "2026-12-12",
+  "scope": "Native Gallimimus herd and Rex pursuit on a fresh isolated ArkJurassic world. Only the lobby is flat.",
+  "runtime": {
+    "paper": "26.3-258-main@9ee1fac",
+    "java": "Temurin 25.0.5+8",
+    "client": "Direct protocol 777 Survival viewer at world spawn",
+    "view_distance": 12,
+    "simulation_distance": 12,
+    "paper_launcher_sha256": "c5df5fb9f6155e48380c67c6e2b2dc2581b7db1a4b665d2c3818057b7efb6692",
+    "arkdinos_jar_sha256": "f08fd024c91c49e7235df4676aeaa79545cb8ef3831d0ce0bb06f562bdb40212",
+    "arkjurassic_jar_sha256": "239c2398c46447f6637d3ca2ec5bca1d58b1d0d0add50e3b26fafc9f9f7b7283"
+  },
+  "evidence": {
+    "runner_flags": "--chase-only --jurassic-plugin jurassic-plugin/build/ArkJurassic-0.1.0.jar",
+    "source_sha256": {
+      "dino-plugin/encounter-runtime-test.py": "323cf16d4da313bfb40e3e05a106c570f3a4491e149a765adee872ea381caa1b",
+      "dino-plugin/src/encounter/java/de/ark/encounterfixture/EncounterFixture.java": "5e5dc0b2e86ac4c7964762066ac5a38a857fa93f754aa5a426e756886ac8db18",
+      "dino-plugin/src/encounter/resources/plugin.yml": "43bb0ebd375b1b3e100215fdb03cf09a7782fb45ff477744724e8da4e932039e",
+      "dino-plugin/src/encounter/client.mjs": "822a66a7be04be7d7ea8bbe151117614eaa8936d36f61c0f9872fa955affbc85"
+    },
+    "compiled_fixture_jar_sha256": "548ecb45e569e8a842ff866c7dadccf21348a1b3ce83923588eee3f79c915b4b",
+    "raw_report_sha256": "dcfe83498010338eb56dd9a5ee850dcc8acf533c563ecb960e318fe8b0646e38",
+    "checks_passed": 22,
+    "server_exit_code": 0
+  },
+  "terrain_binding": {
+    "world_uuid": "95b5b4a6-0963-45e7-bb6f-6e7952714ec2",
+    "seed": 19930611,
+    "generator_version": "2",
+    "definition_sha256": "6b70f7cb707c72d5ef2be9a8d1b67402343169fab24e379586c89b83b80410f1",
+    "implementation_sha256": "375bbae43046442dba4837ce5142b34a170e9a0151ea84a111a2814388d8b254"
+  },
+  "hill_probe": {
+    "x": 8080,
+    "z": 3100,
+    "height": 93,
+    "ground": "GRASS_BLOCK",
+    "above": "AIR"
+  },
+  "terrain_probes": [
+    {
+      "x": 8210,
+      "z": 3020,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8234,
+      "z": 3020,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8258,
+      "z": 3020,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8282,
+      "z": 3020,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8210,
+      "z": 3046,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8234,
+      "z": 3046,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8258,
+      "z": 3046,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8282,
+      "z": 3046,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    },
+    {
+      "x": 8140,
+      "z": 2960,
+      "height": 79,
+      "ground": "GRASS_BLOCK",
+      "above": "AIR",
+      "native_spawn_y": 80,
+      "safe_spawn": true
+    }
+  ],
+  "encounter": {
+    "actors": {
+      "gallimimus": 8,
+      "trex": 1
+    },
+    "phases": [
+      "IDLE",
+      "GRAZING",
+      "ALERT",
+      "RUNNING",
+      "COOLDOWN"
+    ],
+    "active_samples": 123,
+    "running_samples": 59,
+    "scene_ticks": 440,
+    "actors_with_native_paths": 9,
+    "prey_observed_grazing": 3,
+    "closest_prey_pair_horizontal_blocks": 3.999,
+    "median_closest_prey_pair_horizontal_blocks": 10.118,
+    "median_prey_horizontal_velocity_during_threat_blocks_per_tick": 0.191,
+    "prey_native_max_ages": [
+      431,
+      431,
+      431,
+      431,
+      431,
+      431,
+      431,
+      431
+    ],
+    "prey_with_multiple_away_samples": 8,
+    "away_samples_per_prey": [
+      22,
+      22,
+      30,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "away_criterion": "Horizontal velocity projected away from the Rex exceeded 0.12 blocks per tick while any Gallimimus was within 56 blocks.",
+    "min_pair_distance_blocks": 35.325,
+    "rex_max_displacement_blocks": 132.818,
+    "stationary_aware_paths_40_ticks": 0,
+    "persistent_temporary_samples": 0,
+    "missing_activation_cooldown_samples": 0,
+    "sampled_plugin_ticket_peak": 0,
+    "sampled_forced_chunk_peak": 0,
+    "active_loaded_chunk_peak": 841,
+    "median_reported_mspt_during_scene": 4.284
+  },
+  "cleanup": {
+    "remaining_actor_ids": 0,
+    "remaining_dinos": 0,
+    "remaining_cooldown_entries": 0,
+    "remaining_herd_trackers": 0,
+    "plugin_tickets": {},
+    "forced_chunks": 0
+  },
+  "limits": [
+    "One direct protocol 777 client. No rendered Java, Bedrock or physical console session.",
+    "Spawn clearance uses the bounds in the tested ArkDinos JAR. Model rendering and visual acceptance remain open.",
+    "One invulnerable viewer. Wild spawning disabled. Shared limits 12/12. No taming in this chase.",
+    "This world UUID belongs to the chase fixture only. It is separate from the pregenerated reference world."
+  ]
+}

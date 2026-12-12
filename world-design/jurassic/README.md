@@ -1,10 +1,10 @@
 # Jurassic Archipelago — reproducible test world
 
-**Intermediate delivery, not acceptance of the complete six-island world.** The
-source catalog has six masks and 37 planned landmarks. The native reference build
-covers the Nublar meadow. Other islands and film structures still need generation,
-detailed building and visual acceptance. Procedural shells are prototypes, not
-completed film reconstructions. [Device acceptance](acceptance.md) stays separate.
+**Intermediate delivery for six islands.** The playable survey save includes the
+2,048-square Nublar reference, all 37 registered landmark footprints and their
+access coordinates. Intervening chunks load on demand. See the [native results
+and Java views](RESULTS.md), [coverage manifest](world-manifest.json) and
+[device matrix](acceptance.md). Whole islands still need traversal and visual review.
 
 `classic_adventure` combines Nublar 1993 and Sorna 1997/2001. The four outer islands
 and shortened sea crossings are design choices. Nublar is additional to Las Cinco
@@ -13,9 +13,11 @@ cannot add a second historical visitor center. See [sources](references.md).
 
 ## Definitions and build
 
-`archipelago.json` defines seed, border, individual coasts, ridges and rivers.
-`landmarks.json` provides stable IDs, provenance, footprints, access and proposed
-cameras. **The five camera records have not been accepted as film-matching views.**
+`archipelago.json` defines seed, border, individual coasts, ridges, rivers and trails.
+`landmarks.json` provides stable IDs, provenance, footprints, access and five
+camera positions. Use the centers of the X/Z blocks, the recorded Y at the
+player's feet and Minecraft yaw/pitch. `look_at` is an aiming point. The
+landmark status in this source is a plan. The manifest records saved coverage.
 `generate.py` compiles immutable Java data/resources. The Paper generator separates
 terrain, vegetation and structural passes. `plan` never marks a place generated.
 
@@ -41,19 +43,26 @@ jurassic resume
 
 Reference bounds are **x=7168..9215, z=2048..4095**: 16,384 chunks at their final
 coordinates. The terrain has a 1400×800 meadow, low hill, fallen trunk and wooded
-shoulders. Film likeness and sightlines still need official-client review.
+shoulders. See the separate camera and chase evidence for actual Java views.
 `jurassic generate all` explicitly requests **4,194,304 chunks** for the complete
 32,768-square border. Plan it from the measured reference; no full-square
 completion is claimed.
 
-Batches request at most four chunks. World access and checkpoints run on the
-server thread; asynchronous generation modifies only ChunkData. No permanent
-plugin chunk tickets are retained. Pause stops new submissions; wait for
+To add a bounded area, use `jurassic generate area 8000 4260 8200 4900`.
+The four arguments are inclusive minimum X/Z and maximum X/Z in blocks.
+The job expands to chunk edges and supports up to 128 chunks per axis.
+Finish the existing job first. Batches default to four chunks. The isolated
+fixtures pass `-Dark.jurassic.batch=16` before `-jar` on the JVM command line.
+The plugin clamps the setting to 1–16. World access and checkpoints run on the
+server thread. Async generation modifies only ChunkData. No permanent
+plugin chunk tickets are retained. Pause stops new submissions. Wait for
 `job.inflight:false` before a clean checkpoint. Resume rechecks the completed
 prefix in slices of sixteen, rewinding at the first unsaved chunk. It also audits
 a completed job. Repeated requests use saved native chunks and create no entities.
 
-Binding includes UUID, seed, generator version, definition SHA and implementation
+Generator 2 requires a fresh save. Keep the November save with its original
+JAR. Even though both JARs have plugin version 0.1.0, their hashes and bindings
+differ. Binding includes UUID, seed, generator version, definition SHA and implementation
 SHA. Existing unbound worlds and changed identities are refused. Previously
 explicitly bound worlds reopen on server load by default; neither a new world nor
 a generation job starts automatically. Configure reopening in
@@ -69,6 +78,17 @@ python3 world-design/jurassic/runtime.py \
   --output /path/to/new-test-artifacts
 ```
 
+Use the printed fixture directory as `REFERENCE` after the reference passes.
+Run the survey in its own new output directory. It extracts the checked save,
+reopens its UUID and generates each registered rectangle in the copy.
+
+```sh
+python3 world-design/jurassic/site_survey.py \
+  --paper-cache /path/to/bootstrapped-paper \
+  --paper-jar /path/to/verified-paper.jar --java-home /path/to/jdk25 \
+  --reference "$REFERENCE" --output /path/to/new-survey-artifacts
+```
+
 The loopback-only fixture uses cached inputs and opens no historical world. It
 records actual versions, hashes, API heights, TPS/MSPT/RSS, disk use and native
 blocks. Checks include clean restart and deliberately overstated-checkpoint
@@ -82,7 +102,16 @@ primary `level.dat`, dimensions and matching plugin/state. Keep its original JAR
 Extract to a **fresh isolated server directory**, set `level-name=fixture` in
 `server.properties`,
 bind loopback while testing and verify `jurassic open` / `jurassic status` before
-admitting players. Never overlay its metadata/player data onto a played server.
+admitting players. Use `jurassic_archipelago-survey-isolated-save.tar.gz` for
+all sites. The smaller isolated save contains the initial reference alone.
+Both start players in a separate flat lobby. To visit the valley, use the
+following operator command with the actual test player name.
+
+```text
+execute in minecraft:jurassic_archipelago run tp PlayerName 8192.5 80 3072.5
+```
+
+Never overlay metadata or player data onto a played server.
 Existing-save import remains a separate migration task. Large archives/images
 belong in checksummed artifacts, not source commits.
 
@@ -93,12 +122,16 @@ screenshot**. Source-model galleries are likewise not client evidence.
 
 ```sh
 python3 world-design/jurassic/generate.py export \
-  --receipt /path/to/native/report.json --output /path/to/new-integration-files
+  --receipt "$REFERENCE/report.json" --survey "$SURVEY/sites.json" \
+  --output /path/to/new-integration-files
 ```
 
-Export requires matching successful native coverage. It writes Atlas/quest site
-data, a reduced square Atlas image with unknown areas transparent, a 512-pixel
-panel reference map with exact bounds and a planned/generated/accepted manifest.
+Set `SURVEY` to the stopped survey fixture. Keep its saved regions, grade data,
+archive and JARs alongside the report. Export checks the shared UUID, inputs,
+archive, complete rectangle union, marker blocks and sampled road columns. The
+2,048-pixel Atlas and panel overview has one pixel per chunk, with missing
+coverage transparent. A 512-pixel detail map shows the Nublar reference.
+Omit `--survey` to export the reference alone.
 Unbuilt landmarks are not advertised as built. Quest output is coordinate data,
 not an installed mission. Merge panel world records; retain existing maps. Follow
 [Atlas configuration](../../atlas-plugin/README.md) for independent world IDs and
@@ -144,6 +177,7 @@ when an actor's chunk stops entity ticking. It adds no chunk tickets and does
 not increase simulation distance. Move close enough to keep the whole scene
 within the server's simulation distance.
 
-The scene is **not accepted**. Film timing, camera composition, herds under load
-and official Java/Bedrock/Switch rendering require tests on the completed terrain.
-Protocol clients and source renders cannot establish those outcomes.
+The [chase fixture](../../dino-plugin/src/encounter/README.md) runs on actual
+terrain with `--chase-only --jurassic-plugin jurassic-plugin/build/ArkJurassic-0.1.0.jar`.
+The rendered Java observations are separate. Film timing, multiplayer load
+and Bedrock/Switch rendering still need testing.

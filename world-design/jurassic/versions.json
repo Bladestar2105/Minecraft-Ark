@@ -45,5 +45,36 @@
     "state_at_start": "open",
     "source_changes_included": true,
     "client_crash_resolution_proven": false
+  },
+  "refresh_2026_12_12": {
+    "base_pr": 17,
+    "base_head": "4ce28ea91365b7d6a466b7ab0c9bf9d79f81f796",
+    "open_at_check": [
+      14,
+      15,
+      17
+    ],
+    "upstream": {
+      "minecraft_release": "26.4",
+      "minecraft_snapshot": "26.4.1-rc-1",
+      "minecraft_source": "https://launchermeta.mojang.com/mc/game/version_manifest_v2.json",
+      "paper_26_3_build": 273,
+      "paper_26_3_channel": "STABLE",
+      "paper_26_3_source": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds/latest",
+      "paper_26_4_build": 64,
+      "paper_26_4_channel": "ALPHA",
+      "paper_26_4_source": "https://fill.papermc.io/v3/projects/paper/versions/26.4/builds/latest",
+      "geyser": "2.12.2-b1333",
+      "geyser_source": "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest"
+    },
+    "fixture": {
+      "paper": "26.3-258-main@9ee1fac",
+      "api": "26.3.build.258-stable",
+      "jdk": "Temurin 25.0.5+8",
+      "rendered_java": "26.3",
+      "bedrock_clients": [],
+      "physical_consoles": []
+    },
+    "policy": "Retained the previous native reference runtime to compare like-for-like. Newer upstream builds were not installed or tested."
   }
 }

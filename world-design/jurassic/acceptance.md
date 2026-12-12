@@ -1,27 +1,27 @@
 # Jurassic archipelago: acceptance protocol
 
-This protocol records requirements, not passing results. Runtime generation,
-automated checks and measured outputs belong in dated reports and the world
-manifest. The client matrix below is **NOT RUN** for this new archipelago until
-an actual observation with evidence is entered. Previous-world tests and PR
-descriptions do not transfer a pass to this world or its final resource pack.
+The December [rendered Java observations](reports/java-client-20261212.json)
+are limited to isolated local runs. The client used the built-in renderer and
+screenshot capture with automated camera moves. Terrain-only and model-enabled
+sessions ran separately. OBSERVED records evidence for part of a check.
+NOT RUN indicates a missing test. No row implies device sign-off.
 
 ## Device matrix
 
 | Check | Java rendered client | Windows Bedrock | Mobile Bedrock | Physical Switch / Switch 2 |
 | --- | --- | --- | --- | --- |
-| Join empty vanilla test region | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Load final pack with no nearby custom entities | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| Join empty vanilla test region | OBSERVED · flat lobby | NOT RUN | NOT RUN | NOT RUN |
+| Load final pack with no nearby custom entities | OBSERVED · local Java pack | NOT RUN | NOT RUN | NOT RUN |
 | One stationary custom model | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | Each animation in isolation | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | One egg, then multiple nests | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Gallimimus herd and optional Rex scene | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| Gallimimus herd and optional Rex scene | OBSERVED · cleanup warnings | NOT RUN | NOT RUN | NOT RUN |
 | Driver, passenger, dismount and owner rights | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | Death, respawn and correct inventory/world | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| World change, reconnect and repeated join | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| World change, reconnect and repeated join | OBSERVED · world change only | NOT RUN | NOT RUN | NOT RUN |
 | Cold pack cache, then warm cache | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Fast movement and inter-island travel | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Five Gallimimus scene camera views | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| Fast movement and inter-island travel | OBSERVED · teleports and short Muerta boat exit | NOT RUN | NOT RUN | NOT RUN |
+| Five Gallimimus scene camera views | OBSERVED · terrain only | NOT RUN | NOT RUN | NOT RUN |
 
 A Java protocol bot can establish connectivity and server behavior. It cannot
 establish Java rendering, Bedrock rendering, console memory stability or a

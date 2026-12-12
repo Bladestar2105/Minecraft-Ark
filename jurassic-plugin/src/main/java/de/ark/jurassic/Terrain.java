@@ -30,7 +30,8 @@ final class Terrain {
     static double segmentDistance(double x, double z, int[] a, int[] b) {
         double dx = b[0]-a[0], dz = b[1]-a[1];
         double t = Math.clamp(((x-a[0])*dx+(z-a[1])*dz) / Math.max(1, dx*dx+dz*dz), 0, 1);
-        return Math.hypot(x-a[0]-t*dx, z-a[1]-t*dz);
+        dx=x-a[0]-t*dx; dz=z-a[1]-t*dz;
+        return Math.sqrt(dx*dx+dz*dz);
     }
     static double lineDistance(double x, double z, int[][] points) {
         double distance = Double.POSITIVE_INFINITY;
@@ -49,8 +50,16 @@ final class Terrain {
         }
         return inside ? distance : -distance;
     }
+    private static boolean near(int x, int z, int[][] points, int margin) {
+        int minX=points[0][0], maxX=minX, minZ=points[0][1], maxZ=minZ;
+        for(int[] point:points) {
+            minX=Math.min(minX,point[0]); maxX=Math.max(maxX,point[0]);
+            minZ=Math.min(minZ,point[1]); maxZ=Math.max(maxZ,point[1]);
+        }
+        return x>=minX-margin && x<=maxX+margin && z>=minZ-margin && z<=maxZ+margin;
+    }
     Island island(int x, int z) {
-        for (Island island : TerrainData.ISLANDS) if (coastDistance(x, z, island) >= 0) return island;
+        for (Island island : TerrainData.ISLANDS) if (near(x,z,island.polygon(),0) && coastDistance(x,z,island)>=0) return island;
         return null;
     }
     double rawHeight(int x, int z) {
@@ -58,7 +67,9 @@ final class Terrain {
         if (Math.abs(x) >= 16384 || Math.abs(z) >= 16384) return ocean;
         double result = ocean;
         for (Island island : TerrainData.ISLANDS) {
+            if (!near(x,z,island.polygon(),250)) continue;
             double coast = coastDistance(x, z, island);
+            coast += 40*(noise(x,z,110,52)-.5)+15*(noise(x,z,36,53)-.5);
             if (coast < -220) continue;
             double land = 72 + 22 * noise(x, z, 900, 3) + 7 * noise(x, z, 150, 4);
             for (Ridge ridge : island.ridges()) {
@@ -66,49 +77,138 @@ final class Terrain {
                 land += ridge.height() * Math.exp(-distance*distance/(ridge.width()*ridge.width()));
             }
             if (island.style().equals("cliffs")) land += 70;
+            if (island.style().equals("mangrove"))
+                land=66+(land-72)*.43+9*(noise(x,z,56,54)-.5);
             double shore = smooth((coast+220)/320);
             double height = ocean * (1-shore) + land * shore;
             for (River river : island.rivers()) {
-                double distance = lineDistance(x, z, river.points());
+                if(!near(x,z,river.points(),(int)river.width()+32)) continue;
+                double distance = lineDistance(x, z, river.points()) + 8*(noise(x,z,70,55)-.5);
                 double channel = smooth((river.width()+24-distance)/24);
                 height = height*(1-channel)+(TerrainData.SEA-3)*channel;
             }
             result = Math.max(result, height);
         }
-        // Film scene: broad field, gentle foreground hill, forested valley shoulders.
-        double dx = (x-8192)/700.0, dz = (z-3072)/400.0;
-        double meadow = smooth((1.32-Math.hypot(dx, dz))/.32);
-        double hill = 10*Math.exp(-Math.pow((x-8005)/125.0,2)-Math.pow((z-3100)/100.0,2));
-        double field = 76 + hill + 2*noise(x,z,220,7);
-        return result*(1-meadow)+field*meadow;
+        if (Math.abs(x-8192)>940 || Math.abs(z-3072)>630) return result;
+        // A winding floodplain with projecting spurs, steep outer folds and a
+        // low lookout west of the herd. Fade into the existing island relief.
+        double along=x-8192;
+        double across=z-3040 - 39*Math.sin(along/134) - 13*Math.sin(along/63);
+        double edge=Math.max(Math.abs(along)/940,Math.abs(across)/570);
+        double blend=smooth((1-edge)/.32);
+        double shoulder=Math.abs(across)+46*(noise(x,z,123,14)-.5);
+        double folds=42+61*noise(x,z,156,15)+14*noise(x,z,37,16);
+        double ridge=smooth((shoulder-104)/145)*folds;
+        // A wooded spur behind the herd frames the run inside a 12-chunk view.
+        // Keep its southern foot outside the chase lane.
+        double spur=Math.exp(-square((x-8285)/99.0)-square((z-2904)/61.0));
+        ridge+=(45+21*noise(x,z,45,91))*spur*smooth((2990-z)/51.0);
+        double hill=13*Math.exp(-square((x-8070)/71.0)-square((z-3078)/93.0));
+        double rolling=7*(noise(x,z,130,7)-.5)+2*(noise(x,z,40,9)-.5);
+        double run=Math.max(Math.abs(x-8215)-90,Math.abs(z-3010)-65);
+        double ground=79+(hill+rolling)*smooth(run/43)+ridge*smooth(run/23);
+        return result*(1-blend)+ground*blend;
+    }
+    private static double square(double n) { return n*n; }
+
+    static double edge(Site s,int x,int z) {
+        // Keep water around the basin station. A narrow causeway carries its
+        // service path, leaving the two side channels at their natural grade.
+        if(s.id().equals("tacano_basin_trail")) {
+            int dx=Math.abs(x-s.x()), dz=z-s.z();
+            return Math.min(Math.max(dx-24,Math.abs(dz)-19),Math.max(dx-6,Math.abs(dz-43)-36));
+        }
+        if(s.id().equals("nublar_arrival_falls")) {
+            int dx=x-s.x(),dz=z-s.z();
+            return Math.min(Math.max(Math.abs(dx)-48,Math.abs(dz+13)-54),
+                    Math.max(Math.abs(dx-50)-58,Math.abs(dz-74)-63));
+        }
+        if(s.id().equals("sorna_forest_falls")) return Math.max(Math.abs(x-s.x()),Math.abs(z-s.z()))-45;
+        return Math.max(Math.abs(x-s.x())-s.width()/2.0, Math.abs(z-s.z())-s.depth()/2.0);
     }
     int height(int x, int z) {
-        double height = rawHeight(x,z);
+        double height=rawHeight(x,z);
         for (Site site : TerrainData.SITES) {
-            if (!builtKind(site.kind())) continue;
-            double distance = Math.max(Math.abs(x-site.x())-site.width()/2.0,
-                    Math.abs(z-site.z())-site.depth()/2.0);
-            double blend = smooth((18-distance)/18);
+            double distance=edge(site,x,z);
+            if(distance>=48) continue;
+            if(site.id().equals("sorna_rescue_beach")) {
+                double shore=smooth((x-site.x()+5)/67.0);
+                double sand=61+5*shore+noise(x,z,20,43);
+                height+=(sand-height)*smooth((48-distance)/68);
+                continue;
+            }
+            if(!builtKind(site.kind()) && !site.id().equals("sorna_forest_falls")) continue;
             double base=rawHeight(site.x(),site.z());
-            if(!site.kind().equals("aviary") && !site.kind().equals("dock")) base=Math.max(base,TerrainData.SEA+2);
-            if (blend > 0) height = height*(1-blend)+base*blend;
+            if(site.kind().equals("dock")) {
+                int inland=switch(site.id()) {
+                    case "sorna_coastal_landing" -> site.z()-z;
+                    case "nublar_east_dock" -> site.x()-x;
+                    default -> z-site.z();
+                };
+                int shore=(site.id().equals("nublar_east_dock")?site.width():site.depth())/2;
+                double bank=smooth((inland-shore+19)/18.0);
+                // The Muerta inlet bends around the east side of the southern landing.
+                if(site.id().equals("muerta_mangrove_station")) bank*=smooth((site.x()+24-x)/14.0);
+                base=TerrainData.SEA-3+5*bank;
+            } else if(site.kind().equals("crane")) {
+                // Leave the upstream bend north of the crane at navigable depth.
+                base=TerrainData.SEA-3+5*smooth((z-site.z()+36)/17.0);
+            } else if(!site.kind().equals("aviary")) base=Math.max(base,TerrainData.SEA+2);
+            if(site.id().equals("tacano_basin_trail")) {
+                base=TerrainData.SEA+7;
+                height+=(base-height)*smooth((21-distance)/21);
+            } else height+=(base-height)*smooth((48-distance)/48);
         }
         return (int)Math.round(height);
     }
     static boolean builtKind(String kind) {
         return switch(kind) {
             case "visitor_center", "gate", "helipad", "raptor_pen", "utility", "dock", "camp",
-                    "village", "lab", "aviary", "airstrip", "crane" -> true;
+                    "village", "lab", "aviary", "airstrip", "crane", "rex_breakout" -> true;
             default -> false;
         };
     }
+    static boolean actorPad(int x,int z) {
+        if(Math.abs(x-8140)<=11 && Math.abs(z-2960)<=11) return true;
+        if(x<8204 || x>8288 || z<3014 || z>3052) return false;
+        int dx=Math.floorMod(x-8210+12,24)-12;
+        int dz=Math.min(Math.abs(z-3020),Math.abs(z-3046));
+        return dx*dx+dz*dz<=36;
+    }
+    // Surface plants and trunks share the same exclusion. The following
+    // structure pass can replace the supporting soil or cut an entire ravine.
+    boolean reserved(int x,int z,int margin) {
+        for(Site s:TerrainData.SITES) {
+            if(edge(s,x,z)>margin) continue;
+            if(builtKind(s.kind()) || s.id().equals("sorna_forest_falls")) return true;
+            if((s.kind().equals("nest") || s.id().equals("sorna_crash_route"))
+                    && Math.max(Math.abs(x-s.x()),Math.abs(z-s.z()))<=28+margin) return true;
+        }
+        return false;
+    }
     boolean field(int x, int z) {
-        return Math.hypot((x-8192)/700.0,(z-3072)/400.0) < 1.06;
+        int dx=x-8192;
+        if(Math.abs(dx)<=760 && Math.abs(z-3072)<=440) {
+            if(actorPad(x,z) || (x>=8060 && x<=8420 && z>=2990 && z<=3072)) return true;
+            double center=3040+39*Math.sin(dx/134.0)+13*Math.sin(dx/63.0);
+            double spur=160*Math.exp(-square((x-8112)/45.0))+63*Math.exp(-square((x-8285)/99.0));
+            double width=141+62*noise(x,z,76,57)-Math.max(0,Math.abs(dx)-557)*.92;
+            return z>center-width+spur && z<center+width;
+        }
+        for(Site s:TerrainData.SITES) {
+            if(edge(s,x,z)>0 || s.id().equals("sorna_wet_forest")) continue;
+            if(s.kind().equals("meadow") || s.kind().equals("grassland") || s.kind().equals("nest"))
+                return square(2.0*(x-s.x())/s.width())+square(2.0*(z-s.z())/s.depth())<.78+.22*noise(x,z,52,58);
+        }
+        return false;
     }
     boolean road(int x, int z) {
-        for (Site s : TerrainData.SITES) {
-            if (lineDistance(x,z,s.access()) < 3) return true;
-        }
+        double width=2.3+1.4*noise(x,z,9,59);
+        for(int[][] trail:TerrainData.TRAILS)
+            if(near(x,z,trail,4) && lineDistance(x,z,trail)<width) return true;
+        for(Site s:TerrainData.SITES)
+            if((s.kind().equals("trail") || s.kind().equals("gate") || s.kind().equals("rex_breakout"))
+                    && near(x,z,s.access(),4) && lineDistance(x,z,s.access())<width) return true;
         return false;
     }
 }

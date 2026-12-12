@@ -3,115 +3,607 @@ package de.ark.jurassic;
 import org.bukkit.Material;
 import static org.bukkit.Material.*;
 
-/** First-pass physical structures; visual film-scene acceptance is separate. */
+/** Original, deterministic sets. Coordinates below are offsets from the registered landmark. */
 final class Structures {
-    static void paint(JurassicGenerator.Painter p,Terrain t,Terrain.Site s) {
-        int x=s.x(),z=s.z(),y=p.height(t,x,z)+1;
-        switch(s.kind()) {
-            case "visitor_center" -> {
-                // Central rotunda and two wings: concentric pitched tropical roof.
-                for(int dz=-26;dz<=26;dz++) for(int dx=-26;dx<=26;dx++) {
-                    double r=Math.hypot(dx,dz);
-                    if(r>26) continue;
-                    p.block(x+dx,y-1,z+dz,SMOOTH_SANDSTONE);
-                    if(r>24 && !(Math.abs(dx)<5 && dz<0))
-                        for(int dy=0;dy<13;dy++) p.block(x+dx,y+dy,z+dz,dy%5==3?GLASS:SMOOTH_SANDSTONE);
-                    p.block(x+dx,y+14+(int)((26-r)*.45),z+dz,DARK_OAK_PLANKS);
-                }
-                hall(p,x-60,y,z-18,34,36,9); hall(p,x+27,y,z-18,34,36,9);
-                p.box(x-28,y,z-4,x+28,y+4,z+4,AIR);
-                for(int i=-12;i<=12;i++) p.block(x+i,y+5,z+2,BONE_BLOCK);
-                for(int i=-7;i<=7;i+=3) {p.box(x+i,y+2,z-2,x+i,y+5,z-2,BONE_BLOCK);p.box(x+i,y+2,z+6,x+i,y+5,z+6,BONE_BLOCK);}
-                // Kitchen counters, control consoles, laboratory benches and incubators.
-                p.box(x-57,y,z-15,x-55,y+1,z+15,SMOOTH_QUARTZ);
-                for(int i=-12;i<=12;i+=6) p.block(x-54,y,z+i,SMOKER);
-                p.box(x+31,y,z-12,x+54,y,z-10,BLACK_CONCRETE);
-                for(int i=32;i<=54;i+=4) p.block(x+i,y+1,z-10,LIME_STAINED_GLASS);
-                for(int i=32;i<=55;i+=8) {p.box(x+i,y,z+4,x+i+3,y,z+9,QUARTZ_BLOCK);p.block(x+i+1,y+1,z+6,TURTLE_EGG);}
-            }
-            case "gate" -> {
-                for(int side:new int[]{-1,1}) {
-                    p.box(x+side*12-3,y,z-3,x+side*12+3,y+22,z+3,STONE_BRICKS);
-                    p.box(x+side*12-4,y+23,z-4,x+side*12+4,y+24,z+4,CHISELED_STONE_BRICKS);
-                    p.block(x+side*12,y+25,z,CAMPFIRE);
-                }
-                p.box(x-12,y+19,z-2,x+12,y+22,z+2,DARK_OAK_PLANKS);
-                // Historical gates stand open alongside a continuous tour-road passage.
-                p.box(x-10,y,z+2,x-10,y+16,z+10,DARK_OAK_LOG);
-                p.box(x+10,y,z+2,x+10,y+16,z+10,DARK_OAK_LOG);
-            }
+    private final JurassicGenerator.Painter p;
+    private final int x, y, z;
+
+    private Structures(JurassicGenerator.Painter p, Terrain terrain, Terrain.Site site) {
+        this.p = p;
+        x = site.x();
+        z = site.z();
+        int surface = p.height(terrain, x, z);
+        y = site.kind().equals("dock") ? Math.max(TerrainData.SEA + 1, surface) : surface;
+    }
+
+    static void paint(JurassicGenerator.Painter p, Terrain terrain, Terrain.Site site) {
+        if (site.kind().equals("meadow") || site.kind().equals("grassland")) return;
+        Structures s = new Structures(p, terrain, site);
+        switch (site.kind()) {
+            case "visitor_center" -> s.visitorCenter();
+            case "gate" -> s.gate();
             case "helipad" -> {
-                p.box(x-23,y-1,z-23,x+23,y-1,z+23,SMOOTH_STONE);
-                p.box(x-10,y-1,z-14,x-7,y-1,z+14,WHITE_CONCRETE);
-                p.box(x+7,y-1,z-14,x+10,y-1,z+14,WHITE_CONCRETE);
-                p.box(x-7,y-1,z-2,x+7,y-1,z+2,WHITE_CONCRETE);
+                boolean arrival = site.id().equals("nublar_arrival_falls");
+                s.landing(arrival);
+                if (arrival) s.falls(-36);
             }
-            case "aviary" -> {
-                int rx=Math.min(95,s.width()/2),rz=Math.min(140,s.depth()/2);
-                for(int dz=-rz;dz<=rz;dz++) for(int dx=-rx;dx<=rx;dx++) {
-                    double r=Math.sqrt((double)dx*dx/(rx*rx)+(double)dz*dz/(rz*rz));
-                    if(r>.96 && r<1.01) for(int dy=0;dy<55;dy++)
-                        if((dx%9==0 && dz%9==0) || dy%8==0) p.block(x+dx,y+dy,z+dz,IRON_BARS);
-                    if(r<1 && (dx%8==0 || dz%8==0)) p.block(x+dx,y+55+(int)((1-r)*18),z+dz,IRON_BARS);
-                }
-                p.box(x-3,y+24,z-rz,x+3,y+24,z+rz,DARK_OAK_PLANKS);
-                for(int dy=0;dy<24;dy++) p.box(x-3,y+dy,z-rz+dy,x+3,y+dy,z-rz+dy,DARK_OAK_PLANKS);
+            case "river" -> {
+                if (site.id().equals("sorna_forest_falls")) s.falls(0);
             }
-            case "airstrip" -> {
-                int length=Math.min(500,s.depth()/2);
-                p.box(x-16,y-1,z-length,x+16,y-1,z+length,GRAY_CONCRETE);
-                for(int dz=-length+8;dz<length;dz+=24) p.box(x-1,y-1,z+dz,x+1,y-1,z+dz+9,WHITE_CONCRETE);
+            case "dock" -> s.pier(site);
+            case "raptor_pen" -> s.pen();
+            case "utility" -> s.power(site.id().equals("nublar_maintenance"));
+            case "rex_breakout" -> s.breakout();
+            case "camp" -> s.camp(site.id().equals("sorna_trailer_camp"));
+            case "village" -> s.village();
+            case "lab" -> s.hatchery();
+            case "aviary" -> s.aviary();
+            case "airstrip" -> s.airstrip();
+            case "crane" -> s.crane();
+            case "nest" -> s.nest(terrain, site.id().equals("sorna_rex_family"));
+            case "trail" -> {
+                if (site.id().equals("nublar_nedry_route")) s.fork(terrain);
+                if (site.id().equals("sorna_crash_route")) s.wreck(terrain);
             }
-            case "dock" -> {
-                p.box(x-5,y-1,z-8,x+5,y-1,z+44,DARK_OAK_PLANKS);
-                p.box(x-22,y-1,z+34,x+22,y-1,z+44,DARK_OAK_PLANKS);
-                for(int dz=0;dz<=40;dz+=10) for(int dx:new int[]{-5,5}) p.box(x+dx,58,z+dz,x+dx,y,z+dz,DARK_OAK_LOG);
-            }
-            case "raptor_pen" -> {
-                hall(p,x-20,y,z-17,40,34,4);
-                p.box(x-17,y,z-14,x+17,y+5,z+14,AIR);
-                for(int dx=-20;dx<=20;dx++) {p.block(x+dx,y+8,z-17,IRON_BARS);p.block(x+dx,y+8,z+17,IRON_BARS);}
-                p.box(x-5,y,z-17,x+5,y+5,z-16,AIR);
-                p.box(x-24,y+6,z-21,x+24,y+6,z-18,OAK_PLANKS);
-            }
-            case "camp" -> {
-                for(int dx:new int[]{-22,8}) {
-                    hall(p,x+dx,y,z-4,23,9,5);
-                    for(int a:new int[]{3,18}) {p.block(x+dx+a,y-1,z-5,BLACK_CONCRETE);p.block(x+dx+a,y-1,z+5,BLACK_CONCRETE);}
-                }
-                p.box(x-3,y+1,z-2,x+8,y+1,z+2,IRON_BLOCK);
-            }
-            case "village" -> {
-                for(int dx:new int[]{-40,10}) for(int dz:new int[]{-35,15}) hall(p,x+dx,y,z+dz,30,22,8);
-                p.box(x-6,y-1,z-45,x+6,y-1,z+50,GRAVEL);
-                p.box(x+28,y,z+30,x+30,y+32,z+32,IRON_BARS);
-            }
-            case "lab" -> {
-                hall(p,x-43,y,z-29,86,58,11);
-                p.box(x-1,y,z-28,x+1,y+9,z+20,WHITE_CONCRETE);
-                for(int dx=-34;dx<=34;dx+=17) for(int dz=-20;dz<=20;dz+=20) {
-                    p.box(x+dx,y,z+dz,x+dx+5,y,z+dz+7,QUARTZ_BLOCK);
-                    p.box(x+dx+1,y+1,z+dz+1,x+dx+4,y+3,z+dz+6,GLASS);
-                }
-            }
-            case "crane" -> {
-                p.box(x-2,y,z-2,x+2,y+35,z+2,YELLOW_CONCRETE);
-                p.box(x-4,y+32,z-2,x+36,y+35,z+2,YELLOW_CONCRETE);
-                p.box(x+34,y+12,z,x+34,y+32,z,IRON_CHAIN);
-            }
-            case "utility" -> {hall(p,x-20,y,z-15,40,30,8);p.box(x+10,y,z+6,x+16,y+5,z+10,IRON_BLOCK);}
-            case "rex_breakout" -> {
-                for(int dx=-80;dx<=80;dx+=10) if(dx< -10 || dx>15) p.box(x+dx,y,z,x+dx,y+8,z,IRON_BARS);
-                p.box(x-80,y-1,z-15,x+80,y-1,z-7,GRAY_CONCRETE);
-            }
-            default -> { /* landscape-only sites are shaped by terrain and vegetation */ }
         }
     }
-    private static void hall(JurassicGenerator.Painter p,int x,int y,int z,int w,int d,int h) {
-        p.box(x,y-1,z,x+w,y+h,z+d,SMOOTH_SANDSTONE);
-        p.box(x+1,y,z+1,x+w-1,y+h-1,z+d-1,AIR);
-        for(int dx=4;dx<w-3;dx+=6) {p.box(x+dx,y+2,z,x+dx+3,y+4,z,GLASS);p.box(x+dx,y+2,z+d,x+dx+3,y+4,z+d,GLASS);}
-        p.box(x+w/2-2,y,z,x+w/2+2,y+3,z+1,AIR);
-        for(int dz=0;dz<=d;dz++) p.box(x-1,y+h+1+Math.min(dz,d-dz)/3,z+dz,x+w+1,y+h+1+Math.min(dz,d-dz)/3,z+dz,DARK_OAK_PLANKS);
+
+    private void block(int dx, int dy, int dz, Material m) {
+        p.block(x + dx, y + dy, z + dz, m);
+    }
+
+    private void box(int a, int b, int c, int d, int e, int f, Material m) {
+        p.box(x + a, y + b, z + c, x + d, y + e, z + f, m);
+    }
+
+    // Only the columns of this chunk need expensive curved roofs, rock or terrain sampling.
+    private int minX(int a) { return Math.max(a, p.cx * 16 - x); }
+    private int maxX(int a) { return Math.min(a, p.cx * 16 + 15 - x); }
+    private int minZ(int c) { return Math.max(c, p.cz * 16 - z); }
+    private int maxZ(int c) { return Math.min(c, p.cz * 16 + 15 - z); }
+
+    private void visitorCenter() {
+        // North forecourt with two reflecting pools, a colonnade and a glazed rotunda.
+        box(-8,0,-79,8,0,-22,CUT_SANDSTONE);
+        box(-33,0,-56,33,0,-22,SMOOTH_SANDSTONE);
+        box(-33,1,-56,33,1,-22,AIR);
+        for (int side : new int[]{-1,1}) {
+            int a = side * 22;
+            box(a-7,0,-51,a+7,0,-36,CHISELED_SANDSTONE);
+            box(a-6,-1,-50,a+6,-1,-37,PRISMARINE);
+            box(a-6,0,-50,a+6,0,-37,WATER);
+            for (int i=0;i<3;i++) {
+                int k=side*(8+i*6);
+                box(k-1,1,-33,k+1,12,-31,CUT_SANDSTONE);
+                box(k-1,10,-33,k+1,10,-31,SEA_LANTERN);
+            }
+            // Wings connect through the enclosed gallery before splitting to the service rooms.
+            int wing = side * 50;
+            room(wing,30,18,14,9,SMOOTH_SANDSTONE,DARK_OAK_PLANKS);
+            room(wing,6,6,11,8,CUT_SANDSTONE,DARK_OAK_PLANKS);
+            box(wing-3,1,14,wing+3,5,18,AIR);
+            int left = side<0?-50:20, right=side<0?-20:50;
+            box(left,0,-5,right,0,5,SMOOTH_SANDSTONE);
+            box(left,1,-5,right,7,5,AIR);
+            for (int edge : new int[]{-5,5}) {
+                box(left,1,edge,right,7,edge,GLASS);
+                for (int i=28;i<=42;i+=7) box(side*i,1,edge,side*i,7,edge,DARK_OAK_LOG);
+            }
+            box(left,8,-5,right,8,5,DARK_OAK_PLANKS);
+            box(left,8,0,right,8,0,SEA_LANTERN);
+            box(wing-3,1,5,wing+3,6,6,AIR);
+        }
+        box(-23,13,-35,23,14,-16,DARK_OAK_PLANKS);
+        box(-21,15,-34,21,15,-20,PACKED_MUD);
+        for (int dx=minX(-31);dx<=maxX(31);dx++) for (int dz=minZ(-31);dz<=maxZ(31);dz++) {
+            double r=Math.hypot(dx,dz);
+            if (r>31) continue;
+            if (r<=27) {
+                block(dx,0,dz,r<11?POLISHED_ANDESITE:r<12||r>24?CHISELED_SANDSTONE:SMOOTH_SANDSTONE);
+                box(dx,1,dz,dx,13,dz,AIR);
+                if (r>25) {
+                    box(dx,1,dz,dx,16,dz,SMOOTH_SANDSTONE);
+                    if (Math.abs(dx)%7!=0 && Math.abs(dz)%7!=0) box(dx,4,dz,dx,10,dz,GLASS);
+                    block(dx,12,dz,SEA_LANTERN);
+                }
+            }
+            // Flared thatch, dark rafters, a clerestory opening and glass lantern.
+            int roof=14+(int)((31-r)*.48);
+            boolean rafter = Math.abs(Math.sin(8*Math.atan2(dz,dx)))*r<4;
+            Material m = r<4 ? GLASS : rafter || r>29 || r<6 ? DARK_OAK_PLANKS : PACKED_MUD;
+            block(dx,roof,dz,m);
+            if (r>=10 && r<11) box(dx,roof-2,dz,dx,roof,dz,GLASS);
+            if (r>=5 && r<6) block(dx,roof-1,dz,SHROOMLIGHT);
+        }
+        box(-6,1,-28,6,9,-23,AIR);
+        for (int side : new int[]{-1,1}) {
+            int a=side*26;
+            box(a-2,1,-3,a+2,6,3,AIR);
+            box(a-3,0,-3,a+3,0,3,SMOOTH_SANDSTONE);
+        }
+        // Southern laboratory, connected to the public rotunda by a covered corridor.
+        room(-5,50,22,14,10,SMOOTH_QUARTZ,DARK_OAK_PLANKS);
+        box(-10,0,22,0,0,38,SMOOTH_QUARTZ);
+        box(-10,1,24,0,7,37,GLASS);
+        box(-9,1,21,-1,6,38,AIR);
+        box(-10,8,24,0,8,37,DARK_OAK_PLANKS);
+        box(-5,8,24,-5,8,37,SEA_LANTERN);
+        for (int d=-20;d<=20;d+=8) {
+            block(d,0,-6,SEA_LANTERN);
+            block(d,0,12,SEA_LANTERN);
+        }
+        skeleton();
+        // Kitchen (+50,+30), control (-50,+30), lab (-5,+50) follow the interior records.
+        for(int dx : new int[]{40,57}) {
+            box(dx,1,20,dx+2,2,39,IRON_BLOCK);
+            for(int dz=22;dz<=38;dz+=4) block(dx,2,dz,SMOKER);
+            box(dx,5,20,dx+2,5,39,SMOOTH_QUARTZ);
+            box(dx+1,6,28,dx+1,8,30,IRON_BLOCK);
+        }
+        for(int dx : new int[]{-56,-44}) {
+            box(dx,1,20,dx+1,1,39,POLISHED_BLACKSTONE);
+            for(int dz=22;dz<=38;dz+=4) {
+                block(dx,2,dz,BLACK_CONCRETE);
+                block(dx,3,dz,LIME_STAINED_GLASS);
+                block(dx+1,3,dz,SEA_LANTERN);
+            }
+        }
+        box(-67,2,21,-67,6,39,BLACK_CONCRETE);
+        for(int dz=22;dz<=38;dz+=4) box(-66,3,dz,-66,5,dz+2,CYAN_STAINED_GLASS);
+        incubators(-17,50);
+        incubators(1,50);
+    }
+
+    private void skeleton() {
+        // An arched backbone, tapering tail, paired ribs and open-jawed skull on a low plinth.
+        box(-15,1,1,14,1,9,POLISHED_BLACKSTONE);
+        for(int i=-12;i<=12;i+=6) block(i,1,1,SEA_LANTERN);
+        for (int i=-14;i<=10;i++) {
+            int h = i<0 ? 9-(-i)/3 : 9+i/5;
+            block(i,h,5,BONE_BLOCK);
+            if(i%2==0 && Math.abs(i)<=6) for (int side : new int[]{-1,1}) {
+                block(i,h-1,5+side,BONE_BLOCK);
+                box(i,h-4,5+side*2,i,h-2,5+side*2,BONE_BLOCK);
+                block(i,h-4,5+side,BONE_BLOCK);
+            }
+        }
+        for(int side : new int[]{-1,1}) {
+            box(-4,2,5+side*2,-4,6,5+side*2,BONE_BLOCK);
+            box(-4,2,5+side*2,-1,2,5+side*2,BONE_BLOCK);
+        }
+        box(10,10,4,14,11,6,BONE_BLOCK);
+        box(10,8,4,13,8,6,BONE_BLOCK);
+        box(10,8,5,10,10,5,BONE_BLOCK);
+        for (int i : new int[]{-12,9}) box(i,2,5,i,i<0?4:9,5,IRON_BARS);
+    }
+
+    private void incubators(int dx,int dz) {
+        for(int k=-8;k<=8;k+=8) {
+            box(dx,1,dz+k-2,dx+4,1,dz+k+2,SEA_LANTERN);
+            box(dx,2,dz+k-2,dx+4,4,dz+k+2,TINTED_GLASS);
+            box(dx+1,2,dz+k-1,dx+3,3,dz+k+1,AIR);
+            block(dx+2,2,dz+k,TURTLE_EGG);
+            box(dx,5,dz+k-2,dx+4,5,dz+k+2,IRON_BLOCK);
+        }
+    }
+
+    private void room(int a,int c,int rx,int rz,int h,Material wall,Material roof) {
+        box(a-rx,0,c-rz,a+rx,0,c+rz,SMOOTH_SANDSTONE);
+        box(a-rx,1,c-rz,a+rx,h,c+rz,wall);
+        box(a-rx+1,1,c-rz+1,a+rx-1,h-1,c+rz-1,AIR);
+        for(int side : new int[]{-1,1}) {
+            for(int i=-rx+3;i<rx-3;i+=6) box(a+i,3,c+side*rz,a+i+3,5,c+side*rz,GLASS);
+            box(a-2,1,c+side*rz,a+2,4,c+side*rz,AIR);
+        }
+        for(int i=-rx+3;i<=rx-3;i+=8)
+            box(a+i,h,c-rz+2,a+i,h,c+rz-2,SEA_LANTERN);
+        for(int i=-rz-1;i<=rz+1;i++) {
+            int rise=(rz+1-Math.abs(i))/3;
+            box(a-rx-1,h+1+rise,c+i,a+rx+1,h+1+rise,c+i,roof);
+        }
+    }
+
+    private void gate() {
+        box(-8,0,-18,8,0,18,GRAVEL);
+        box(-8,1,-18,8,1,18,AIR);
+        for (int side : new int[]{-1,1}) {
+            int a=side*13;
+            for(int i=0;i<3;i++) {
+                int w=5-i;
+                box(a-w,1+i*8,-w,a+w,8+i*8,w,STONE_BRICKS);
+                box(a-w,8+i*8,-w,a+w,8+i*8,w,CHISELED_STONE_BRICKS);
+            }
+            box(a-3,25,-3,a+3,25,3,POLISHED_BLACKSTONE);
+            block(a,26,0,CAMPFIRE);
+            for (int i=0;i<3;i++) {
+                int h=6+i*7;
+                box(a-1,h,-6,a+1,h,-4,POLISHED_BLACKSTONE);
+                block(a,h+1,-6,CAMPFIRE);
+            }
+            box(side*9,1,4,side*9,16,15,DARK_OAK_LOG);
+            for (int h : new int[]{2,9,15})
+                box(side*8,h,4,side*8,h,15,BLACK_CONCRETE);
+            for (int i=0;i<=10;i++) block(side*8,3+i,5+i,STRIPPED_DARK_OAK_WOOD);
+        }
+        // The stepped timber arch carries an amber sun with a dark claw motif.
+        for(int i=-12;i<=12;i++) {
+            int h=21-Math.abs(i)/4;
+            box(i,h,-2,i,h+4,2,DARK_OAK_PLANKS);
+            block(i,h,-3,RED_TERRACOTTA);
+            block(i,h+4,-3,RED_TERRACOTTA);
+            if(Math.abs(i)<=3) box(i,h+1,-3,i,h+3,-3,YELLOW_TERRACOTTA);
+        }
+        for(int i=-2;i<=2;i+=2) block(i,23,-3,BLACK_CONCRETE);
+    }
+
+    private void landing(boolean arrival) {
+        for(int dx=minX(-23);dx<=maxX(23);dx++) for(int dz=minZ(-23);dz<=maxZ(23);dz++) {
+            double r=Math.hypot(dx,dz);
+            if (r>23) continue;
+            boolean mark=(Math.abs(dx)>=6 && Math.abs(dx)<=9 && Math.abs(dz)<=13)
+                    || (Math.abs(dz)<=1 && Math.abs(dx)<=9);
+            block(dx,0,dz,mark || r>=19 && r<20 ? WHITE_CONCRETE :
+                    r>=22 ? arrival ? POLISHED_ANDESITE:ORANGE_CONCRETE : SMOOTH_STONE);
+            block(dx,1,dz,AIR);
+        }
+        for(int sign : new int[]{-1,1}) {
+            block(21*sign,0,0,SEA_LANTERN);
+            block(0,0,21*sign,SEA_LANTERN);
+        }
+        if(arrival) {
+            for(int dz=23;dz<=130;dz++) {
+                int dx=(dz-23)*100/107;
+                box(dx-3,0,dz,dx+3,0,dz,GRAVEL);
+                box(dx-3,1,dz,dx+3,1,dz,AIR);
+            }
+        } else {
+            // Peña's small emergency pad has a striped wind mast and an open south approach.
+            box(-24,1,14,-24,13,14,IRON_BARS);
+            for(int i=0;i<9;i++)
+                block(-24+i,13-i/4,14,i%3==0?WHITE_WOOL:ORANGE_WOOL);
+            box(-2,0,23,2,0,49,COARSE_DIRT);
+        }
+    }
+
+    private void falls(int plane) {
+        // A water curtain above a scooped pool, with a notched rock escarpment behind.
+        for (int dx=minX(-42);dx<=maxX(34);dx++) for (int dz=minZ(plane-26);dz<=maxZ(plane+32);dz++) {
+            int i=dx+12, j=dz-plane;
+            double f=Terrain.noise(x+dx,z+dz,7,51);
+            double distance=Math.hypot(i/30.0,(j+9)/17.0);
+            double pool=Math.hypot(i/18.0,(j-6)/6.7);
+            if (j>=0 && pool<1.04+f*.08) {
+                box(dx,-4,dz,dx,-3,dz,TUFF);
+                box(dx,-2,dz,dx,0,dz,WATER);
+                block(dx,1,dz,AIR);
+            }
+            if (Math.abs(i)<=3 && j==0) {
+                box(dx,0,dz,dx,18,dz,WATER);
+            } else if (j<0 && distance<1.15 || Math.abs(i)>3 && distance<.94) {
+                int h=(int)(29*(1.17-distance)+6*f);
+                if (Math.abs(i)<=5 && j>=-3) h=Math.max(19,h);
+                h=Math.clamp(h,1,29);
+                if (h>1) box(dx,1,dz,dx,h-1,dz,f<.4?TUFF:ANDESITE);
+                block(dx,h,dz,f<.27?MOSSY_COBBLESTONE:MOSS_BLOCK);
+            }
+        }
+        // Moisten the lip, preserving stone shoulders on both sides.
+        box(-15,18,plane-3,-9,18,plane-1,WATER);
+        box(-15,19,plane-3,-9,29,plane-1,AIR);
+    }
+
+    private void pier(Terrain.Site site) {
+        boolean west=site.id().equals("nublar_east_dock");
+        boolean north=site.id().equals("sorna_coastal_landing");
+        int length=site.depth()/2;
+        int a=west?-site.width()/2:-4;
+        box(a,0,north?-length:-4,4,0,north||west?4:length,OAK_PLANKS);
+        box(-24,0,-4,24,0,4,OAK_PLANKS);
+        box(-24,0,-26,-20,0,2,OAK_PLANKS);
+        box(20,0,-26,24,0,2,OAK_PLANKS);
+        for(int side:new int[]{-1,1}) for(int d=-26;d<=4;d+=10) {
+            box(side*24,-8,d,side*24,2,d,DARK_OAK_LOG);
+            block(side*24,3,d,SEA_LANTERN);
+        }
+        if (site.id().equals("sorna_river_dock")) {
+            // A moored workboat beside the eastern finger pier.
+            for(int dz=-20;dz<=-6;dz++) {
+                int w=Math.min(3,dz+21);
+                box(15-w,-1,dz,15+w,-1,dz,SPRUCE_PLANKS);
+                block(15-w,0,dz,RED_TERRACOTTA);
+                block(15+w,0,dz,RED_TERRACOTTA);
+            }
+            box(12,0,-6,18,0,-6,RED_TERRACOTTA);
+            box(14,0,-20,16,0,-20,RED_TERRACOTTA);
+            box(13,0,-13,17,0,-10,WHITE_CONCRETE);
+            box(13,1,-13,17,2,-10,GLASS);
+            box(12,3,-14,18,3,-9,IRON_BLOCK);
+        }
+        // Weather shelter and instrument hut vary with the type of anchorage.
+        if(site.id().equals("muerta_mangrove_station")) {
+            room(12,13,7,8,7,MANGROVE_PLANKS,OXIDIZED_CUT_COPPER);
+            box(8,0,3,16,0,5,OAK_PLANKS);
+            for(int dx:new int[]{5,19}) for(int dz:new int[]{5,21})
+                box(dx,-7,dz,dx,0,dz,MANGROVE_LOG);
+            box(16,1,9,17,2,17,SMOOTH_STONE);
+            block(17,3,11,REDSTONE_LAMP);
+        } else {
+            for(int dx:new int[]{7,17}) for(int dz:new int[]{-3,3})
+                box(dx,1,dz,dx,6,dz,DARK_OAK_LOG);
+            box(6,7,-4,18,7,4,site.id().equals("matanceros_bay")?BAMBOO_MOSAIC:WEATHERED_CUT_COPPER);
+            box(8,1,2,10,2,3,BARREL);
+        }
+    }
+
+    private void breakout() {
+        box(-7,0,-85,7,0,85,GRAY_CONCRETE);
+        box(-7,1,-85,7,1,85,AIR);
+        for(int dz=-80;dz<=80;dz+=10) {
+            box(0,0,dz,0,0,dz+4,YELLOW_CONCRETE);
+            if (Math.abs(dz)<20) continue;
+            box(12,1,dz,13,11,dz+1,POLISHED_ANDESITE);
+            block(12,12,dz,REDSTONE_BLOCK);
+            if (dz!=80 && dz!=-20)
+                for(int h=2;h<=10;h+=2) box(12,h,dz,12,h,dz+10,IRON_BARS);
+        }
+        // Broken rail, tyre ruts and a sloping drainage cut, open at both ends.
+        for(int i=0;i<12;i++) block(12-i/3,10-i*3/4,-19+i,IRON_BARS);
+        for(int dz=minZ(-54);dz<=maxZ(54);dz++) {
+            int depth=Math.min(12,(54-Math.abs(dz))/2);
+            for(int dx=minX(14);dx<=maxX(50);dx++) {
+                int cut=Math.min(depth,Math.min(dx-14,50-dx));
+                block(dx,-cut,dz,cut<3?COARSE_DIRT:MOSSY_COBBLESTONE);
+                box(dx,1-cut,dz,dx,1,dz,AIR);
+            }
+        }
+        box(-24,0,-9,-10,0,9,COARSE_DIRT);
+        room(-17,0,5,6,6,CUT_SANDSTONE,WEATHERED_CUT_COPPER);
+    }
+
+    private void pen() {
+        // Perimeter service walk with an open inspection gate and a stair up the west side.
+        box(-5,0,20,5,0,40,COARSE_DIRT);
+        for(int side : new int[]{-1,1}) {
+            int a=side*28, c=side*22;
+            box(a-1,1,-22,a+1,7,22,POLISHED_ANDESITE);
+            box(-28,1,c-1,28,7,c+1,POLISHED_ANDESITE);
+            box(a,8,-22,a,13,22,IRON_BARS);
+            box(-28,8,c,28,13,c,IRON_BARS);
+            box(a-2,8,-24,a+2,8,24,DARK_OAK_PLANKS);
+            box(-28,8,c-2,28,8,c+2,DARK_OAK_PLANKS);
+            for (int i=-21;i<=21;i+=7) {
+                box(a,1,i,a,14,i,STONE_BRICKS);
+                box(i,1,c,i,14,c,STONE_BRICKS);
+                block(a,15,i,SEA_LANTERN);
+                block(i,15,c,SEA_LANTERN);
+            }
+        }
+        box(-3,1,20,3,6,24,AIR);
+        for(int i=1;i<=8;i++) box(-30,1,32-i,-26,i,32-i,STONE_BRICKS);
+        box(-8,0,-6,8,0,5,MOSS_BLOCK);
+        box(-6,0,-4,5,0,3,WATER);
+    }
+
+    private void power(boolean maintenance) {
+        box(-4,0,14,4,0,69,GRAVEL);
+        room(0,0,maintenance?25:12,14,10,maintenance?GRAY_CONCRETE:MUD_BRICKS,OXIDIZED_CUT_COPPER);
+        for(int side : new int[]{-1,1}) {
+            int a=side*(maintenance?16:7);
+            for(int i=-8;i<=8;i+=8) {
+                box(a-2,1,i-2,a+2,4,i+2,IRON_BLOCK);
+                box(a,1,i-2,a,5,i+2,BLACK_CONCRETE);
+                block(a,3,i+3,REDSTONE_LAMP);
+                block(a,2,i+3,REDSTONE_BLOCK);
+            }
+            if (maintenance) {
+                box(a-1,4,7,a+1,21,9,BRICKS);
+                box(a-1,22,7,a+1,23,9,POLISHED_BLACKSTONE);
+            }
+        }
+        if (!maintenance) mast(17,-4);
+    }
+
+    private void mast(int a,int c) {
+        box(a,1,c,a,27,c,IRON_BARS);
+        for(int h=8;h<=24;h+=8) box(a-4,h,c,a+4,h,c,IRON_BLOCK);
+        block(a,28,c,REDSTONE_BLOCK);
+    }
+
+    private void camp(boolean trailers) {
+        box(-4,0,-26,4,0,trailers?84:119,COARSE_DIRT);
+        for (int side : new int[]{-1,1}) {
+            if (trailers) {
+                // A pair of mobile field stations linked through a glass neck.
+                int c=side*16;
+                room(0,c,6,11,7,WHITE_CONCRETE,IRON_BLOCK);
+                for(int wheel : new int[]{-7,7}) {
+                    box(-7,1,c+wheel-1,-7,3,c+wheel+1,BLACK_CONCRETE);
+                    box(7,1,c+wheel-1,7,3,c+wheel+1,BLACK_CONCRETE);
+                }
+                box(-5,1,c-7,-4,2,c+7,SMOOTH_STONE);
+                box(4,1,c-7,5,1,c+7,BARREL);
+            } else {
+                for(int c=-25;c<=25;c+=25) {
+                    int a=side*21;
+                    box(a-8,0,c-8,a+8,0,c+8,SPRUCE_PLANKS);
+                    for(int i=-8;i<=8;i++) {
+                        int h=9-Math.abs(i);
+                        box(a+i,h,c-9,a+i,h,c+9,i==0?BROWN_WOOL:GREEN_WOOL);
+                    }
+                    box(a,1,c-8,a,8,c-8,SPRUCE_LOG);
+                    box(a,1,c+8,a,8,c+8,SPRUCE_LOG);
+                    box(a+3,1,c-5,a+4,1,c+5,BARREL);
+                    block(a,8,c,SHROOMLIGHT);
+                }
+            }
+        }
+        if (trailers) {
+            box(-3,1,-4,3,5,4,GLASS);
+            box(-2,1,-4,2,4,4,AIR);
+            mast(10,-11);
+            // The trailers sit four blocks back from a steep, irregular basalt ravine.
+            for(int dx=minX(-86);dx<=maxX(86);dx++) for(int dz=minZ(-82);dz<=maxZ(-31);dz++) {
+                int edge=Math.min(86-Math.abs(dx),Math.min(82+dz,(-31-dz)*5));
+                int drop=Math.min(30,edge)-(int)(Terrain.noise(x+dx,z+dz,9,83)*5);
+                if (drop<1) continue;
+                box(dx,-drop,dz,dx,1,dz,AIR);
+                block(dx,-drop,dz,drop>20?BASALT:TUFF);
+                if (drop>=25) box(dx,-drop+1,dz,dx,-24,dz,WATER);
+            }
+        } else {
+            box(-7,0,-7,7,0,7,GRAVEL);
+            block(-5,1,0,CAMPFIRE);
+        }
+    }
+
+    private void village() {
+        box(-6,0,-80,6,0,174,CRACKED_STONE_BRICKS);
+        for (int c=-60;c<=60;c+=40) {
+            box(-72,0,c+15,72,0,c+20,COARSE_DIRT);
+            for(int side : new int[]{-1,1}) for(int d : new int[]{30,70}) {
+                int a=side*d;
+                room(a,c,15,14,8,side==1?BRICKS:LIGHT_GRAY_CONCRETE,WEATHERED_CUT_COPPER);
+                box(a-12,1,c-10,a-11,1,c+10,SPRUCE_PLANKS);
+                box(a+5,1,c-11,a+10,2,c-6,BARREL);
+                box(a-15,1,c,a-14,4,c+2,MOSSY_STONE_BRICKS);
+            }
+        }
+        mast(12,2);
+        box(12,10,0,19,10,4,IRON_BLOCK);
+        box(19,1,0,19,10,4,IRON_BARS);
+    }
+
+    private void hatchery() {
+        box(-5,0,30,5,0,99,MOSSY_COBBLESTONE);
+        room(0,0,48,32,14,LIGHT_GRAY_CONCRETE,OXIDIZED_CUT_COPPER);
+        for(int side : new int[]{-1,1}) {
+            for(int dx : new int[]{-36,-16,10,30}) incubators(dx,side*15);
+            for(int dz=-24;dz<=24;dz+=8) {
+                box(side*46,1,dz-1,side*46,13,dz+1,IRON_BLOCK);
+                box(side*45,1,dz,side*45,3,dz+2,MOSSY_COBBLESTONE);
+            }
+        }
+        // A collapsed skylight with daylight and patches of moss below.
+        box(22,13,-24,36,26,-9,AIR);
+        box(25,1,-18,29,2,-14,MOSS_BLOCK);
+        box(30,1,-18,34,3,-14,CRACKED_STONE_BRICKS);
+    }
+
+    private void aviary() {
+        // A ribbed mesh canopy and an elevated walk between the two recorded entries.
+        for(int dx=minX(-168);dx<=maxX(168);dx++) for(int dz=minZ(-117);dz<=maxZ(117);dz++) {
+            double r=Math.hypot(dx/168.0,dz/117.0);
+            if(r>1) continue;
+            int h=12+(int)(52*(1-r*r));
+            // The river bends at the site; keep both eastern passages clear for boats.
+            boolean channel=dx>0 && (Math.abs(dz+dx)<=11 || Math.abs(dz-dx*5/7)<=11);
+            if (r>.99) box(dx,channel?10:0,dz,dx,h,dz,IRON_BARS);
+            boolean rib=dx%28==0 || dz%20==0;
+            if(rib || dx%4==0 || dz%4==0)
+                box(dx,h-1,dz,dx,h,dz,rib?POLISHED_ANDESITE:IRON_BARS);
+            if(dx%56==0 && Math.abs(dz)%40==0 && r>.6)
+                box(dx,channel?10:0,dz,dx,h,dz,POLISHED_ANDESITE);
+        }
+        int base=Math.max(0,TerrainData.SEA+1-y);
+        for(int dx=minX(-200);dx<=maxX(200);dx++) {
+            int dz=-dx*3/4;
+            int h=Math.min(24,base+(200-Math.abs(dx))/2);
+            box(dx,h,dz-4,dx,h,dz+4,DARK_OAK_PLANKS);
+            box(dx,h+1,dz-4,dx,h+6,dz+4,AIR);
+            for (int side : new int[]{-1,1}) {
+                int edge=dz+side*4;
+                block(dx,h+1,edge,IRON_BARS);
+                if (dx%20==0) {
+                    box(dx,0,edge,dx,h+2,edge,STRIPPED_DARK_OAK_LOG);
+                    block(dx,h+3,edge,SEA_LANTERN);
+                }
+            }
+        }
+    }
+
+    private void airstrip() {
+        box(-22,0,-320,22,0,320,GRAY_CONCRETE);
+        box(-22,1,-320,22,1,320,AIR);
+        for(int side : new int[]{-1,1}) {
+            box(20*side,0,-320,20*side,0,320,WHITE_CONCRETE);
+            for(int dz=-320;dz<=320;dz+=20) block(21*side,0,dz,SEA_LANTERN);
+            for(int dx=-15;dx<=15;dx+=5)
+                box(dx,0,side*300-8,dx+2,0,side*300+8,WHITE_CONCRETE);
+        }
+        for(int dz=-280;dz<=280;dz+=20) box(-1,0,dz,1,0,dz+9,WHITE_CONCRETE);
+        room(39,-220,13,22,11,LIGHT_GRAY_CONCRETE,WEATHERED_CUT_COPPER);
+        box(25,1,-232,27,9,-208,AIR);
+        box(23,0,-232,26,0,-208,SMOOTH_STONE);
+        mast(33,-188);
+    }
+
+    private void crane() {
+        box(-9,0,-8,9,0,50,STONE_BRICKS);
+        box(-6,1,-6,6,3,6,GRAY_CONCRETE);
+        for(int a:new int[]{-4,4}) for(int c:new int[]{-4,4}) box(a,4,c,a,24,c,YELLOW_CONCRETE);
+        for(int h=5;h<=24;h+=6) {
+            box(-4,h,-4,4,h,-4,YELLOW_CONCRETE);
+            box(-4,h,4,4,h,4,YELLOW_CONCRETE);
+        }
+        box(-14,25,-2,34,27,2,YELLOW_CONCRETE);
+        box(-14,20,-2,-10,24,2,GRAY_CONCRETE);
+        box(31,8,0,31,24,0,IRON_BARS);
+        box(29,7,-2,33,10,2,STRIPPED_SPRUCE_WOOD);
+        block(0,28,0,REDSTONE_BLOCK);
+    }
+
+    private void nest(Terrain terrain, boolean rex) {
+        // Follow the forest ground without forming a platform across the whole site.
+        if(rex) {
+            mound(terrain,0,0,12);
+        } else {
+            mound(terrain,0,0,7);
+            mound(terrain,-18,-9,6);
+            mound(terrain,14,-19,8);
+        }
+    }
+
+    private void mound(Terrain terrain,int a,int c,int r) {
+        for(int dx=minX(a-r);dx<=maxX(a+r);dx++) for(int dz=minZ(c-r);dz<=maxZ(c+r);dz++) {
+            double d=Math.hypot(dx-a,dz-c);
+            if(d>r) continue;
+            int h=p.height(terrain,x+dx,z+dz)-y;
+            block(dx,h,dz,BROWN_TERRACOTTA);
+            if (d>=r-2 && (dz<c || Math.abs(dx-a)>2)) {
+                box(dx,h+1,dz,dx,h+(r>8?3:2),dz,ROOTED_DIRT);
+            } else if (d<r-3 && (dx-a)%3==0 && (dz-c)%3==0) {
+                block(dx,h+1,dz,TURTLE_EGG);
+            }
+        }
+    }
+
+    private void fork(Terrain terrain) {
+        for(int dx=minX(0);dx<=maxX(115);dx++) for(int i=-3;i<=3;i++) {
+            int dz=i-dx*2/3, h=p.height(terrain,x+dx,z+dz)-y;
+            block(dx,h,dz,MUD);
+            block(dx,h+1,dz,AIR);
+        }
+        int h=p.height(terrain,x+18,z)-y;
+        box(18,h+1,0,18,h+8,0,SPRUCE_LOG);
+        box(13,h+3,1,23,h+7,1,YELLOW_CONCRETE);
+        box(14,h+5,2,22,h+5,2,BLACK_CONCRETE);
+        for(int i=1;i<=2;i++) for(int side : new int[]{-1,1})
+            block(22-i,h+5+side*i,2,BLACK_CONCRETE);
+    }
+
+    private void wreck(Terrain terrain) {
+        // Tilted, broken wing on the forest floor with an open, hollow tail section.
+        for(int dx=minX(-26);dx<=maxX(26);dx++) for(int dz=minZ(-4);dz<=maxZ(4);dz++) {
+            int h=p.height(terrain,x+dx,z+dz)-y;
+            if (Math.abs(dx)<4 || dx>8 && dz>1) continue;
+            box(dx,h,dz,dx,h+Math.abs(dx)/7,dz,dx%14==0?RED_CONCRETE:LIGHT_GRAY_CONCRETE);
+        }
+        for(int dz=-18;dz<=5;dz++) {
+            int h=p.height(terrain,x,z+dz)-y;
+            box(-3,h,dz,3,h+6,dz,WHITE_CONCRETE);
+            box(-2,h+1,dz,2,h+5,dz,AIR);
+            if(dz%3==0) for(int side : new int[]{-1,1}) block(3*side,h+3,dz,GRAY_STAINED_GLASS);
+            if(dz<-10) box(0,h+7,dz,0,h-4-dz,dz,RED_CONCRETE);
+        }
     }
 }

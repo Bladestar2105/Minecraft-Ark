@@ -53,9 +53,8 @@ and clean up all scene state, while the owned pet and unrelated tagged animal
 keep their ownership, persistence and cooldown. This case allocates no plugin
 or permanent chunk tickets.
 
-The fixture generates a flat `jurassic_archipelago` at scene coordinates,
-temporarily loads a bounded set of scene/support chunks, disables natural
-spawning and configures normal shared population/nearby budgets of 12/12.
+These cases use a flat `jurassic_archipelago` at scene coordinates with natural
+spawning disabled and shared population/nearby budgets of 12/12.
 One direct protocol 777 Survival client acts as the spectator. Tests cover:
 
 - refusal without spectators and independent population/nearby refusals;
@@ -78,3 +77,19 @@ The JSON report records exact Paper/ArkDinos JAR hashes, native state snapshots,
 commands, loaded chunks, TPS and MSPT. This is a native mechanics check with no model
 stack, official rendering client, Bedrock client or physical console. It does
 not approve film-scene appearance or console stability.
+
+## Generated terrain
+
+Add `--chase-only --jurassic-plugin jurassic-plugin/build/ArkJurassic-0.1.0.jar`
+to the command above to run on native terrain. In this mode only the lobby is
+flat. ArkJurassic creates the separate `jurassic_archipelago` via `/jurassic open`.
+The harness checks the generator identity, UUID, seed and binding hashes against
+the new world's marker. One invulnerable Survival viewer joins at its spawn with
+view and simulation distances of 12. The harness waits for all nine spawn
+chunks to tick entities and checks the full spawn clearances and non-flat
+surface heights against `/jurassic probe`.
+
+The same chase and cleanup checks apply. The test also requires native paths for
+all nine actors and rejects any observed plugin or forced chunk tickets, including
+fixture tickets. This run omits the flat-world population, foreign-tag and tame
+fixtures. Its report records the generator JAR hash and independent world UUID.

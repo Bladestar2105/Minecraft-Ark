@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native scene checks in a fresh loopback flat world, using a protocol777 client.
+"""Native scene checks in a fresh loopback world, using a protocol777 client.
 
 No models, rendered Java/Bedrock clients or console devices are used. The tame
 finisher uses explicitly primed feeding progress; real feed cooldown timing is
@@ -33,9 +33,12 @@ def main():
     parser.add_argument("--plugin-sha256", default=DEFAULT_PLUGIN_SHA256, help="Require the reviewed JAR hash; override explicitly for another candidate")
     parser.add_argument("--output", type=Path, default=os.environ.get("SCENE_TEST_OUTPUT", tempfile.gettempdir()))
     parser.add_argument("--chase-only", action="store_true", help="Observe the whole unchanged encounter; require real chase/flee and automatic cleanup")
+    parser.add_argument("--jurassic-plugin", type=Path, help="Run --chase-only on a fresh ArkJurassic world with player-loaded chunks")
     parser.add_argument("--far-spectator", action="store_true", help="Keep the only Survival spectator 200 blocks south of the scene center")
     parser.add_argument("--lazy-chunks", action="store_true", help="Use player view20/simulation3 with no fixture tickets; require loaded non-ticking refusal")
     args = parser.parse_args()
+    if args.jurassic_plugin and (not args.chase_only or args.far_spectator or args.lazy_chunks):
+        parser.error("--jurassic-plugin requires --chase-only with the viewer at world spawn")
     if args.far_spectator and not args.chase_only:
         parser.error("--far-spectator requires --chase-only; lifecycle adoption moves the spectator to the animal")
     if args.lazy_chunks and (args.chase_only or args.far_spectator):
@@ -63,6 +66,17 @@ def main():
     plugins = directory / "plugins"
     plugins.mkdir()
     (plugins / "ArkDinos.jar").write_bytes(plugin_bytes)
+    if args.jurassic_plugin:
+        terrain_bytes = args.jurassic_plugin.read_bytes()
+        with zipfile.ZipFile(io.BytesIO(terrain_bytes)) as archive:
+            if archive.testzip() is not None or "de/ark/jurassic/ArkJurassic.class" not in archive.namelist():
+                raise ValueError("Require a valid ArkJurassic JAR")
+            definition = json.loads(archive.read("archipelago.json"))
+        report["jurassic_sha256"] = hashlib.sha256(terrain_bytes).hexdigest()
+        report["limitations"] = [report["limitations"][0],
+                                 "Fresh ArkJurassic world. No model rendering, visual acceptance or adoption tests.",
+                                 "One invulnerable Survival viewer. Wild spawning disabled. Shared limits 12/12."]
+        (plugins / "ArkJurassic.jar").write_bytes(terrain_bytes)
     jdk = args.java_home.resolve() / "bin"
     java = jdk / "java"
     report["java_version"] = subprocess.run([str(java), "-version"], capture_output=True, text=True, check=True).stderr
@@ -92,10 +106,14 @@ def main():
     import secrets
     password = secrets.token_hex(24)
     (directory / "eula.txt").write_text("eula=true\n")
+    view_distance = 12 if args.jurassic_plugin else (20 if args.lazy_chunks else 3)
+    simulation_distance = 12 if args.jurassic_plugin else 3
     (directory / "server.properties").write_text(
         f"level-name=fixture\nserver-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\n"
-        "level-type=minecraft:flat\ngenerate-structures=false\nwhite-list=false\nenforce-whitelist=false\n"
-        f"view-distance={20 if args.lazy_chunks else 3}\nsimulation-distance=3\nspawn-protection=0\nallow-flight=true\nenforce-secure-profile=false\n"
+        'level-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
+        '{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],'
+        '"biome":"minecraft:plains"}\ngenerate-structures=false\nwhite-list=false\nenforce-whitelist=false\n'
+        f"view-distance={view_distance}\nsimulation-distance={simulation_distance}\nspawn-protection=0\nallow-flight=true\nenforce-secure-profile=false\n"
         f"enable-rcon=true\nrcon.port={rcon_port}\nrcon.password={password}\n")
     (directory / "config").mkdir()
     (directory / "config/paper-world-defaults.yml").write_text("chunks:\n  delay-chunk-unloads-by: 0s\n")
@@ -118,6 +136,8 @@ def main():
         value = json.loads(command("encounterfixture status"))
         if value["plugin_tickets"].get("ArkDinos", 0) or value["forced_chunks"]:
             raise AssertionError(("Scene allocated chunk tickets", value))
+        if args.jurassic_plugin and value["plugin_tickets"]:
+            raise AssertionError(("ArkJurassic chase requires player-loaded chunks", value["plugin_tickets"]))
         report["samples"].append(value)
         return value
 
@@ -142,6 +162,11 @@ def main():
     def entities(value):
         return {row["uuid"]: row for row in value["entities"]}
 
+    def clear_scene():
+        # Spawn envelopes extend into adjacent chunks, which may load after the centers.
+        current = json.loads(command("encounterfixture lazycheck"))
+        return current if all(point["clear"] for point in current["lazy_checks"]) else False
+
     try:
         log = (directory / "console.log").open("wb")
         server = subprocess.Popen([str(java), "-Xms256M", "-Xmx1G", "-Duser.language=en", "-Duser.country=US",
@@ -149,6 +174,16 @@ def main():
                                   cwd=directory, stdin=subprocess.PIPE, stdout=log, stderr=log)
         wait(lambda: b"Done (" in (directory / "console.log").read_bytes(), 120)
         report["server_version"] = command("version")
+        if args.jurassic_plugin:
+            native = runtime.parse_status(command("jurassic open"))
+            binding = json.loads((directory / "fixture/dimensions/minecraft/jurassic_archipelago/ark-jurassic.json").read_text())
+            report["terrain_binding"] = binding
+            check("Fixture and ArkJurassic share the freshly bound world",
+                  native["opened"] and native["world"] == definition["world"] == "jurassic_archipelago"
+                  and native["seed"] == definition["seed"] and native["generator_version"] == definition["generator_version"]
+                  and all(native[key] == binding[key] for key in ("world_uuid", "seed", "generator_version",
+                                                                 "definition_sha256", "implementation_sha256"))
+                  and status()["world_uuid"] == binding["world_uuid"], binding)
         if args.lazy_chunks:
             client_log = (directory / "client.log").open("wb")
             client = subprocess.Popen(["node", str(HERE / "client.mjs"), str(port), "20"], stdin=subprocess.PIPE, stdout=client_log, stderr=client_log)
@@ -166,9 +201,6 @@ def main():
                   and probe["lazy_probe"]["chunk_loaded"] and not probe["lazy_probe"]["is_ticking"], probe["lazy_probe"])
             before = json.loads(command("encounterfixture sentinels SceneNative"))
             sentinels = {label: entities(before)[uuid] for label, uuid in before["fixtures"].items() if label in ("pet", "foreign")}
-            def clear_scene():
-                current = json.loads(command("encounterfixture lazycheck"))
-                return current if all(point["clear"] for point in current["lazy_checks"]) else False
             clear = wait(clear_scene, 60)
             check("Full animation envelopes are clear before lazy admission test", len(clear["lazy_checks"]) == 9, clear["lazy_checks"])
             refused = command("dinos scene start")
@@ -188,38 +220,61 @@ def main():
                                            "view_distance": loaded["view_distance"], "simulation_distance": loaded["simulation_distance"]}
             report["passed"] = True
             return
-        prepared = json.loads(command("encounterfixture load"))
-        check("Bounded fixture chunks loaded without scene tickets", 0 < prepared["plugin_tickets"].get("EncounterFixture", 0) < 160)
-        corridor = json.loads(command("encounterfixture corridor"))
-        check("Complete native scene corridor loaded", corridor["plugin_tickets"].get("EncounterFixture", 0) < 400)
+        if not args.jurassic_plugin:
+            prepared = json.loads(command("encounterfixture load"))
+            check("Bounded fixture chunks loaded without scene tickets", 0 < prepared["plugin_tickets"].get("EncounterFixture", 0) < 160)
+            corridor = json.loads(command("encounterfixture corridor"))
+            check("Complete native scene corridor loaded", corridor["plugin_tickets"].get("EncounterFixture", 0) < 400)
         refusal = command("dinos scene start")
         check("No-viewer start refused without actors", "survival spectator" in refusal and not status()["actor_ids"], refusal)
         client_log = (directory / "client.log").open("wb")
-        client = subprocess.Popen(["node", str(HERE / "client.mjs"), str(port)], stdin=subprocess.PIPE, stdout=client_log, stderr=client_log)
+        client = subprocess.Popen(["node", str(HERE / "client.mjs"), str(port), str(view_distance)], stdin=subprocess.PIPE, stdout=client_log, stderr=client_log)
         wait(lambda: b"JOINED" in (directory / "client.log").read_bytes())
         command("encounterfixture join SceneNative" + (" 200" if args.far_spectator else ""))
         if args.far_spectator:
             spectator = status()["spectators"]
             check("Only spectator is Survival and 200 blocks from scene center", len(spectator) == 1
                   and spectator[0]["mode"] == "SURVIVAL" and 199 < math.hypot(spectator[0]["x"] - 8192, spectator[0]["z"] - 3072) < 202, spectator)
-        command("encounterfixture population far")
-        refused = command("dinos scene start")
-        check("World population shares the scene budget", "Shared world/nearby budget" in refused and not status()["actor_ids"], refused)
-        command("encounterfixture clearbudget")
-        command("encounterfixture budget 24 12")
-        command("encounterfixture population near")
-        refused = command("dinos scene start")
-        check("Nearby population independently refuses nine extra actors", "Shared world/nearby budget" in refused and not status()["actor_ids"], refused)
-        command("encounterfixture clearbudget")
-        command("encounterfixture budget 12 12")
-        sentinels = json.loads(command("encounterfixture sentinels SceneNative"))
-        foreign_id = sentinels["fixtures"]["foreign"]
-        foreign_start = entities(sentinels)[foreign_id]
+        if args.jurassic_plugin:
+            def ticking_scene():
+                current = status()
+                return current if all(chunk["load_level"] == "ENTITY_TICKING" for chunk in current["scene_chunks"]) else False
+            loaded = wait(ticking_scene, 90)
+            check("Survival viewer loads all nine entity-ticking scene chunks without tickets",
+                  len(loaded["scene_chunks"]) == 9 and loaded["view_distance"] == view_distance
+                  and loaded["simulation_distance"] == simulation_distance and loaded["players"] == 1
+                  and loaded["spectators"][0]["mode"] == "SURVIVAL", loaded["scene_chunks"])
+            points = wait(clear_scene, 10)["lazy_checks"]
+            probes = [json.loads(command(f"jurassic probe {point['x']} {point['z']}")) for point in points]
+            report["terrain_probes"] = probes
+            check("All nine animation envelopes clear on native terrain", len(points) == 9, points)
+            check("Generated grass heights match all native spawn surfaces",
+                  all(probe["ground"] == "GRASS_BLOCK" and probe["height"] + 1 == point["y"]
+                      for probe, point in zip(probes, points)), probes)
+            # The running corridor is level. Check the actual hillside west of the herd.
+            hill = json.loads(command("jurassic probe 8080 3100"))
+            report["hill_probe"] = hill
+            check("Western hill rises above the running corridor",
+                  hill["ground"] == "GRASS_BLOCK" and hill["height"] > max(probe["height"] for probe in probes), hill)
+        else:
+            command("encounterfixture population far")
+            refused = command("dinos scene start")
+            check("World population shares the scene budget", "Shared world/nearby budget" in refused and not status()["actor_ids"], refused)
+            command("encounterfixture clearbudget")
+            command("encounterfixture budget 24 12")
+            command("encounterfixture population near")
+            refused = command("dinos scene start")
+            check("Nearby population independently refuses nine extra actors", "Shared world/nearby budget" in refused and not status()["actor_ids"], refused)
+            command("encounterfixture clearbudget")
+            command("encounterfixture budget 12 12")
+            sentinels = json.loads(command("encounterfixture sentinels SceneNative"))
+            foreign_id = sentinels["fixtures"]["foreign"]
+            foreign_start = entities(sentinels)[foreign_id]
 
-        def foreign_metrics():
-            foreign = [row for sample in report["samples"] for row in sample["entities"] if row["uuid"] == foreign_id]
-            return dict(persistent=bool(foreign) and all(row["persistent"] for row in foreign),
-                        max_displacement=max((math.hypot(row["x"] - foreign_start["x"], row["z"] - foreign_start["z"]) for row in foreign), default=0))
+            def foreign_metrics():
+                foreign = [row for sample in report["samples"] for row in sample["entities"] if row["uuid"] == foreign_id]
+                return dict(persistent=bool(foreign) and all(row["persistent"] for row in foreign),
+                            max_displacement=max((math.hypot(row["x"] - foreign_start["x"], row["z"] - foreign_start["z"]) for row in foreign), default=0))
         check("Fresh encounter starts", "GRAZING" in command("dinos scene start"))
         initial = status()
         actor_ids = set(initial["actor_ids"])
@@ -267,7 +322,7 @@ def main():
                 for galli in gallis:
                     uuid = galli["uuid"]
                     if sample["phase"] == "RUNNING" and sample["ticks"] >= 160 and sample["players"]:
-                        # The flat fixture has no path obstacles; path=true alone does not prove native activation.
+                        # A reported path alone does not prove native movement.
                         previous = stationary_paths.get(uuid)
                         if not galli["path"] or not galli["aware"]:
                             stationary_paths.pop(uuid, None)
@@ -294,12 +349,13 @@ def main():
             metrics["prey_native_max_ages"] = sorted(native_ages.values())
             metrics["full_scene_ticks"] = observations[-1]["ticks"]
             report["chase_measurements"] = metrics
-            report["foreign_tag_measurements"] = foreign_metrics()
+            if not args.jurassic_plugin:
+                report["foreign_tag_measurements"] = foreign_metrics()
             save()
             print("Chase measurements: " + json.dumps(metrics), flush=True)
             finished = entities(observations[-1])
             check("Whole scene naturally removes every unowned actor", all(uuid not in finished for uuid in actor_ids))
-            released = json.loads(command("encounterfixture release"))
+            released = status() if args.jurassic_plugin else json.loads(command("encounterfixture release"))
             check("Full chase leaves no plugin or permanent tickets", not released["plugin_tickets"] and released["forced_chunks"] == 0)
             check("Rex actually reaches Gallimimus flight range", metrics["min_pair_distance"] is not None and metrics["min_pair_distance"] < 56, metrics)
             check("Positive chase completes all 440 ticks with eight native ages beyond 400",
@@ -310,8 +366,17 @@ def main():
             check("Activation cooldown affects only exact actors and clears at completion",
                   metrics["activation_cooldown_missing_samples"] == 0 and metrics["foreign_cooldown_samples"] == 0
                   and not observations[-1]["scene_portal_originals"], metrics)
-            check("Foreign scene tag preserves persistence and ordinary control", report["foreign_tag_measurements"]["persistent"]
-                  and report["foreign_tag_measurements"]["max_displacement"] > 1, report["foreign_tag_measurements"])
+            if args.jurassic_plugin:
+                running = [row for sample in observations if sample["phase"] == "RUNNING"
+                           for row in sample["entities"] if row["uuid"] in actor_ids]
+                check("Rex and herd use native paths on generated terrain",
+                      {row["uuid"] for row in running if row["path"] and row["ai"] and row["is_ticking"]} == actor_ids
+                      and metrics["rex_displacement"] > 1)
+                wait(lambda: status()["herd_trackers"] == 0, 3)
+                check("Native chase leaves no actor IDs or herd trackers", not released["actor_ids"])
+            else:
+                check("Foreign scene tag preserves persistence and ordinary control", report["foreign_tag_measurements"]["persistent"]
+                      and report["foreign_tag_measurements"]["max_displacement"] > 1, report["foreign_tag_measurements"])
             report["passed"] = True
             return
         restored_scene = status()

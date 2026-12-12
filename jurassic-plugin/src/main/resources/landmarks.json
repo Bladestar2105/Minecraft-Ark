@@ -38,52 +38,77 @@
         {
           "id": "crest_herd",
           "position": [
-            8060,
-            90,
-            3000
+            8085,
+            93,
+            3060
           ],
-          "yaw": -90,
-          "pitch": 8
+          "yaw": -105.03,
+          "pitch": 5.05,
+          "look_at": [
+            8234,
+            81,
+            3020
+          ]
         },
         {
           "id": "ground_flight",
           "position": [
-            8060,
-            82,
-            3090
+            8170,
+            80,
+            3010
           ],
-          "yaw": -90,
-          "pitch": 0
+          "yaw": -83.52,
+          "pitch": 0.4,
+          "look_at": [
+            8258,
+            81,
+            3020
+          ]
         },
         {
           "id": "behind_log_rex",
           "position": [
-            8220,
-            83,
-            3130
+            8175,
+            80,
+            3066
           ],
-          "yaw": 110,
-          "pitch": 2
+          "yaw": 161.73,
+          "pitch": -0.2,
+          "look_at": [
+            8140,
+            82,
+            2960
+          ]
         },
         {
           "id": "chase_side",
           "position": [
-            8192,
-            87,
-            3200
+            8236,
+            80,
+            3156
           ],
-          "yaw": 180,
-          "pitch": 5
+          "yaw": 179.16,
+          "pitch": 0.26,
+          "look_at": [
+            8234,
+            81,
+            3020
+          ]
         },
         {
           "id": "valley_panorama",
           "position": [
-            7790,
-            105,
-            2790
+            8070,
+            110,
+            3156
           ],
-          "yaw": -52,
-          "pitch": 10
+          "yaw": -135.13,
+          "pitch": 1.81,
+          "look_at": [
+            8285,
+            102,
+            2940
+          ]
         }
       ],
       "core_extent": [
@@ -91,8 +116,8 @@
         256
       ],
       "source_detail": "production_imageengine2015",
-      "encounter_status": "not_implemented",
-      "camera_height_note": "Provisional world y values; use generator terrain and native collision checks before client capture."
+      "encounter_status": "optional_arkdinos",
+      "camera_height_note": "Feet at block center, Minecraft yaw and pitch in degrees. Targets are sight lines, not entity guarantees."
     },
     {
       "id": "nublar_arrival_falls",
@@ -213,6 +238,18 @@
           4340
         ],
         [
+          8050,
+          4470
+        ],
+        [
+          8150,
+          4550
+        ],
+        [
+          8180,
+          4710
+        ],
+        [
           8200,
           4900
         ]
@@ -225,11 +262,15 @@
         ],
         [
           8050,
-          4510
+          4470
         ],
         [
-          8200,
-          4750
+          8150,
+          4550
+        ],
+        [
+          8180,
+          4710
         ],
         [
           8200,
@@ -512,8 +553,8 @@
       "cameras": [],
       "route": [
         [
-          9000,
-          6000
+          8590,
+          6100
         ],
         [
           9300,
@@ -524,11 +565,31 @@
           6400
         ],
         [
-          10000,
-          6600
+          9700,
+          6500
         ],
         [
-          11150,
+          9800,
+          6630
+        ],
+        [
+          10120,
+          6340
+        ],
+        [
+          10700,
+          6500
+        ],
+        [
+          10930,
+          6710
+        ],
+        [
+          11300,
+          6480
+        ],
+        [
+          11600,
           6500
         ]
       ]
@@ -890,19 +951,23 @@
       "route": [
         [
           -11500,
-          -6300
+          -5680
         ],
         [
-          -11200,
-          -6380
+          -11100,
+          -5940
         ],
         [
           -11000,
-          -6400
+          -6302
         ],
         [
-          -10750,
-          -6800
+          -10510,
+          -6630
+        ],
+        [
+          -10400,
+          -7392
         ]
       ]
     },
@@ -1041,8 +1106,12 @@
           -10000
         ],
         [
-          -9300,
-          -10600
+          -9500,
+          -10000
+        ],
+        [
+          -8900,
+          -10154
         ],
         [
           -8500,

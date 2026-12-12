@@ -35,6 +35,19 @@ class DefinitionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate.validate(config, landmarks)
 
+    def test_camera_contract_rejects_bad_ids_coordinates_or_aim(self):
+        for key, invalid in (("id", "ground_flight"), ("id", "unknown"), ("look_at", [8234, 3020]),
+                             ("look_at", [8234, 320, 3020]), ("position", [8085, 319, 3060]),
+                             ("look_at", [17000, 81, 3020]), ("position", [True, 93, 3060]),
+                             ("look_at", [8085, 93, 3060]), ("yaw", -104), ("pitch", 5.1),
+                             ("yaw", float("nan")), ("pitch", False)):
+            with self.subTest(key=key, invalid=invalid):
+                config, sites = generate.load()
+                meadow = next(s for s in sites["landmarks"] if s["id"] == "nublar_gallimimus")
+                meadow["cameras"][0][key] = invalid
+                with self.assertRaisesRegex(ValueError, "camera"):
+                    generate.validate(config, sites)
+
     def test_manifest_never_claims_generated_from_plan(self):
         config, landmarks = generate.load()
         manifest = generate.manifest(config, landmarks)
