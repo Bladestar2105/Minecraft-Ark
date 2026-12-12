@@ -113,6 +113,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
                 world.setSpawnLocation(8192,generator.terrain.height(8192,3072)+1,3072);
                 write(world.getWorldPath().resolve("ark-jurassic.json"),binding());
             }
+            getServer().getPluginManager().registerEvents(new ArrivalProtection(world),this);
             job=validated;
         } catch(IOException | RuntimeException error) {
             if(world!=null) Bukkit.unloadWorld(world,false);

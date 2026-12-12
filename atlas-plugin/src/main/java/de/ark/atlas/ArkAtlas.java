@@ -53,7 +53,7 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
     private static final String LEGACY_WORLD = "ark";
     private static final String LOCAL_STARTER = "ark_local_map";
     private static final String PREPARING = "Der Weltatlas wird vorbereitet. Versuche /atlas später erneut.";
-    private static final String LEGEND = "Legende: Ziel = Spawn, Haus = Dorf, Rot = Dino, Blau = Händler, Rotes Kreuz = Abenteuer, Pfeil = du.";
+    private static final String LEGEND = "Legende: Ziel = Spawn, Haus = Dorf, Rot = Dino, Blau = Händler, Rotes Kreuz = Abenteuer, Pfeil = du. Braunes Raster = nicht vermessen.";
     private final Map<String, WorldAtlas> atlases = new LinkedHashMap<>();
     private final Map<UUID, Map<String, ViewState>> states = new HashMap<>();
     private NamespacedKey atlasKey;
@@ -303,9 +303,7 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
         event.setCancelled(true);
         if (!atlas.ready()) { player.sendMessage(Component.text(PREPARING, NamedTextColor.YELLOW)); return; }
         ViewState state = state(player, atlas);
-        int tick = Bukkit.getCurrentTick();
-        if (tick - state.clickTick < 3) return;
-        state.clickTick = tick;
+        if (!state.click.accept(Bukkit.getCurrentTick())) return;
         state.zoom = AtlasRules.nextZoom(atlas.layout, state.zoom);
         state.window = null;
         player.sendMap(atlas.map);
@@ -364,7 +362,7 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
     }
     private static final class ViewState {
         int zoom = 1;
-        int clickTick = -10;
+        final AtlasRules.ZoomClick click = new AtlasRules.ZoomClick();
         int grantRevision;
         AtlasRules.Window window;
     }
@@ -380,21 +378,33 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
             AtlasRules.Window window = AtlasRules.window(atlas.layout, inWorld ? state.zoom : 1, location.getX(), location.getZ());
             if (!window.equals(state.window)) {
                 BufferedImage output = new BufferedImage(128, 128, BufferedImage.TYPE_INT_RGB);
+                int offsetX = (int) Math.round((window.centerX() - atlas.layout.originX()) * 128 / window.span());
+                int offsetZ = (int) Math.round((window.centerZ() - atlas.layout.originZ()) * 128 / window.span());
                 for (int y = 0; y < 128; y++) {
                     int sy = AtlasRules.sourceIndex(atlas.layout, window, y, false, atlas.image.getWidth());
-                    for (int x = 0; x < 128; x++) output.setRGB(x, y, atlas.image.getRGB(AtlasRules.sourceIndex(atlas.layout, window, x, true, atlas.image.getWidth()), sy));
+                    for (int x = 0; x < 128; x++) {
+                        int sx = AtlasRules.sourceIndex(atlas.layout, window, x, true, atlas.image.getWidth());
+                        output.setRGB(x, y, AtlasRules.mapColor(atlas.image.getRGB(sx, sy), x + offsetX, y + offsetZ));
+                    }
                 }
                 canvas.drawImage(0, 0, output);
                 state.window = window;
             }
             MapCursorCollection cursors = new MapCursorCollection();
-            for (Site site : atlas.sites) if (window.contains(site.x(), site.z())) {
-                cursors.addCursor(new MapCursor(AtlasRules.cursor(window, site.x(), true), AtlasRules.cursor(window, site.z(), false),
-                        (byte) 0, site.icon(), true, Component.text(site.name())));
+            AtlasRules.Markers markers = new AtlasRules.Markers();
+            if (inWorld && window.contains(location.getX(), location.getZ())) {
+                byte x = AtlasRules.cursor(window, location.getX(), true);
+                byte y = AtlasRules.cursor(window, location.getZ(), false);
+                markers.icon(x, y);
+                cursors.addCursor(new MapCursor(x, y, AtlasRules.direction(location.getYaw()), MapCursor.Type.PLAYER, true));
             }
-            if (inWorld && window.contains(location.getX(), location.getZ())) cursors.addCursor(new MapCursor(
-                    AtlasRules.cursor(window, location.getX(), true), AtlasRules.cursor(window, location.getZ(), false),
-                    AtlasRules.direction(location.getYaw()), MapCursor.Type.PLAYER, true, Component.text(player.getName())));
+            for (Site site : atlas.sites) if (window.contains(site.x(), site.z())) {
+                byte x = AtlasRules.cursor(window, site.x(), true);
+                byte y = AtlasRules.cursor(window, site.z(), false);
+                if (!markers.icon(x, y)) continue;
+                cursors.addCursor(new MapCursor(x, y, (byte) 0, site.icon(), true,
+                        markers.caption(x, y) ? Component.text(site.name()) : null));
+            }
             canvas.setCursors(cursors);
         }
     }

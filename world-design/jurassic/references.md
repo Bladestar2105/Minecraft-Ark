@@ -39,6 +39,61 @@ on **Nublar**. It is not a Sorna scene. `production_imageengine2015` supports th
 scene identification; Sorna's role is independently identified by the studio
 synopses.
 
+## Generator 3 additions
+
+Source check on 12 December 2026. The thirteen builds below are original
+`design_addition` interpretations within existing catalogue footprints.
+The links describe story themes. The equipment, architecture and positions
+are design choices. No visitor center changes era. The four outer islands
+stay fictional extensions of this map.
+
+| Location | Reference for the theme | Added to the playable world |
+| --- | --- | --- |
+| Nublar | `film_jp1993` and the classic animal-care areas | Watering hole and jungle grove, open veterinary shelter with a trough, feed gantry with observation booth, viewing platform and cable supports at the Rex paddock, evacuation barge at the eastern pier |
+| Sorna | `film_tlw1997` and `film_jp2001` | Open transfer pen, water tower and overhead pipes, airfield hangar with a ground tug, weathered hatchery equipment |
+| Matanceros | [Jurassic World (2015)](https://amblin.com/movie/jurassic-world/) and the visitor attraction theme | Covered glass gallery on the pier facing a marine enclosure open to the sea |
+| Peña | [Fallen Kingdom (2018)](https://amblin.com/movie/jurassic-world-fallen-kingdom/) and the rescue expedition | Emergency shelter and evacuation gear beside the cliff landing pad |
+| Tacaño | [Dominion (2022)](https://amblin.com/movie/jurassic-world-dominion/) and the coexistence of people and wild dinosaurs | A planted wildlife crossing with trail cameras over the supply road and an elevated lookout |
+| Muerta | [Rebirth (2025)](https://amblin.com/movie/jurassic-world-rebirth/) and the expedition to collect biological samples | A moored research vessel with an overhanging sample winch |
+
+### Production evidence and limits
+
+- **1993.** [Set designer Lauren Polizzi](https://laurenpolizzi.com/set-design/jurassic-park-1-9grsr)
+  documents the steel posts, concrete footings, tensioned cables and observation
+  platform at the Rex paddock. The fence-line visitor handrail belonged to an
+  earlier proposal. The Raptor section distinguishes a rejected visitor-friendly
+  concept from the more secure loading gate and upper cable system. The game
+  retains an open route and adds a service gantry. The crane discussed in the
+  production account was impractical at that location. The game's gantry is
+  invented, as are the clinic and its position.
+- **1997.** [Polizzi's camp and cage drawings](https://laurenpolizzi.com/set-design/the-lost-world-1-hkzy2)
+  distinguish the hunters' staging area from the researchers' trailer camp.
+  The new transport frames and lifting beam belong to the staging area. A
+  photographed studio rig does not establish a real island cliff height.
+- **2001.** The [production notes](https://www.cinema.com/articles/522/jurassic-park-3-production-notes.phtml)
+  describe the breeding tanks and how a rock wall was dressed for both the
+  aviary and marina. The aviary used scaffold and netting. The game keeps a
+  wire enclosure, separate dock and aging lab. The hangar and cooling equipment
+  are plausible extensions of the facilities. [Amblin](https://amblin.com/movie/jurassic-park-iii/)
+  places this expedition on Sorna.
+- **2015 and 2018.** A [set visit](https://www.slashfilm.com/537468/jurassic-world-set-visit/)
+  describes the moving stands that give visitors an underwater view. Matanceros
+  has fixed tiered seats and glass floor panels. [Production designer Andy Nicholson](https://www.jurassicparkpodcast.com/home/andy-nicholson-part-three)
+  explains why the hotel position changed to make space for the later sea gate.
+  There is no single combined lagoon plan. [Image Engine](https://image-engine.com/case-studies/jurassic-world-fallen-kingdom/)
+  describes the Arcadia's loading ramp and weathered hull. The much smaller
+  Nublar workboat uses these cues without relocating a 2018 event into 1993.
+- **2022.** The [Art Directors Guild presentation, pp. 22–23](https://assets.adg.org/media/submissions/2022-11-27_14-21-55/06_2022_ADG_AWARDS_11x8_PRESENTATION_JWD_KM_F01_112722.pdf#page=22)
+  shows a raised round research outpost in BioSyn Valley with a central pier,
+  metal guardrail and warm lighting. Tacaño uses an octagonal observation deck
+  alongside a new crossing. Neither BioSyn Valley nor its facility is assigned
+  to this island in the film.
+- **2025.** [Production designer James Clyne](https://www.cntraveler.com/story/jurassic-world-rebirth-filming-locations-thailand)
+  discusses weathering and red accents on the expedition vessel. These inform
+  the smaller workboat on Muerta. [ILM](https://www.ilm.com/jurassic-world-rebirth-david-vickery-interview-ilm/)
+  places the actual film setting on the fictional Atlantic island Île Saint-Hubert,
+  outside this archipelago.
+
 ## Scene ledger: Nublar
 
 All rows use `film_jp1993` as the required primary visual reference. Exact

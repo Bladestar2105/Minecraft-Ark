@@ -1,5 +1,11 @@
 # Jurassic archipelago: acceptance protocol
 
+The [Java retest](RESULTS.md#generator-3-and-the-java-retest) covers two
+generator versions. The long journey and nest runs used the corrected plugins
+on generator 2. The later landmark and Multiverse runs used generator 3.
+The matrix combines these observations with earlier tests and records the
+client used. It does not certify every route on the latest generator.
+
 The [latest model and cache measurements](reports/optimized-models-20261212.json)
 supplement the earlier observations. A separate protocol-only Multiverse
 trial covered 16 portal crossings, inventory and Ender chest groups, map
@@ -38,10 +44,10 @@ NOT RUN indicates a missing test. No row implies device sign-off.
 | One egg, then multiple nests | OBSERVED · 1, 8 and 32 in the site milestone | NOT RUN | NOT RUN | NOT RUN |
 | Gallimimus herd and optional Rex scene | OBSERVED · stationary retest without passenger warnings | NOT RUN | NOT RUN | NOT RUN |
 | Driver, passenger, dismount and owner rights | OBSERVED · [Triceratops with public riding enabled](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/java-triceratops-273.zip), both seating orders | NOT RUN | NOT RUN | NOT RUN |
-| Death, respawn and correct inventory/world | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| Death, respawn and correct inventory/world | OBSERVED · forced death, Jurassic respawn, empty inventory, level zero, Ender chest retained | NOT RUN | NOT RUN | NOT RUN |
 | World change, reconnect and repeated join | OBSERVED · three Java launches on the same local server | NOT RUN | NOT RUN | NOT RUN |
 | Cold pack cache, then warm cache | OBSERVED · one local HTTP download followed by two cached joins | NOT RUN | NOT RUN | NOT RUN |
-| Fast movement and inter-island travel | OBSERVED · teleports, Muerta channel, 991.2-block Sorna–Tacaño crossing | NOT RUN | NOT RUN | NOT RUN |
+| Fast movement and inter-island travel | OBSERVED · teleports, Muerta channel, solo Pteranodon flight, 991.81-block Sorna–Tacaño retest | NOT RUN | NOT RUN | NOT RUN |
 | Five Gallimimus scene camera views | OBSERVED · terrain only | NOT RUN | NOT RUN | NOT RUN |
 
 A Java protocol bot can establish connectivity and server behavior. It cannot

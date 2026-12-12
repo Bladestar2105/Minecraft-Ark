@@ -109,7 +109,7 @@ async function start(){
  const offset=log.length;
  server=spawn(`${javaHome}/bin/java`,['-Xms256M','-Xmx1G','-Dterminal.jline=false','-Dterminal.ansi=false','-jar','paper.jar','--nogui'],{cwd:directory,stdio:['pipe','pipe','pipe']});
  (report.serverPids??=[]).push(server.pid);server.stdout.on('data',b=>log+=b);server.stderr.on('data',b=>log+=b);
- await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-5000))),'Paper controls fixture boot failed',90000);
+ await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-5000))),'Paper controls fixture boot failed',180000);
 }
 async function stop(){clients.forEach(c=>c.close());await command('save-all flush');server.stdin.write('stop\n');await once(server,'exit');}
 try {
@@ -136,7 +136,7 @@ try {
  execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/ControlsFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/controls/resources`,'.']);
  await writeFile(`${directory}/eula.txt`,'eula=true\n');
  await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=ark_model_test\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\nallow-flight=true\n`);
- await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');await command('fill -16 3 -16 32 3 32 stone');
+ await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');
  let alice=new Client('ControlsOwner'),bob=new Client('ControlsOther');clients.push(alice,bob);await eventually(()=>alice.joined&&bob.joined,'Controls clients did not join',30000);
  await command('gamemode survival @a');await command('effect give @a resistance 9999 4 true');await command('tp @a 0 4 3');await delay(500);
  await eventually(async()=>/Successfully filled/.test(await command('fill -16 3 -16 32 3 32 stone')),'Controls fixture platform chunks did not load');

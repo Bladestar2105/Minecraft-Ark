@@ -85,6 +85,21 @@ final class JurassicGenerator extends ChunkGenerator {
         for(Terrain.Site site:TerrainData.SITES) {
             if(Math.abs(cx*16+8-site.x())>site.width()/2+24 || Math.abs(cz*16+8-site.z())>site.depth()/2+24) continue;
             Structures.paint(p,terrain,site);
+            if (site.id().equals("nublar_brachiosaurus")) lagoonGrove(p,site);
+        }
+    }
+    // Keep an open approach from the south and frame the water with a staggered canopy.
+    private void lagoonGrove(Painter p, Terrain.Site site) {
+        for (int i=0; i<10; i++) {
+            int x=site.x()-67+8*i, z=site.z()-32-(int)(Terrain.random(i,0,85)*9);
+            if (Math.abs(p.cx*16+8-x)>18 || Math.abs(p.cz*16+8-z)>16) continue;
+            int base=p.height(terrain,x,z), top=base+10+(i*7)%11;
+            for (int side : new int[]{-1,1}) {
+                int h=top-(side==1 ? 0 : 4);
+                crown(p,x+3*side,h,z,5,jungleLeaves);
+                p.box(x-3,h-1,z,x+3,h-1,z,Material.JUNGLE_LOG);
+            }
+            p.box(x,base,z,x+1,top,z+1,Material.JUNGLE_LOG);
         }
     }
     private void tree(Painter p,int gx,int gz) {

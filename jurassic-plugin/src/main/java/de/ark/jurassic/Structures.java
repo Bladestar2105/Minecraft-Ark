@@ -17,7 +17,7 @@ final class Structures {
     }
 
     static void paint(JurassicGenerator.Painter p, Terrain terrain, Terrain.Site site) {
-        if (site.kind().equals("meadow") || site.kind().equals("grassland")) return;
+        if (site.kind().equals("grassland") || site.id().equals("nublar_gallimimus")) return;
         Structures s = new Structures(p, terrain, site);
         switch (site.kind()) {
             case "visitor_center" -> s.visitorCenter();
@@ -46,6 +46,7 @@ final class Structures {
                 if (site.id().equals("sorna_crash_route")) s.wreck(terrain);
             }
         }
+        Details.paint(p, terrain, site);
     }
 
     private void block(int dx, int dy, int dz, Material m) {

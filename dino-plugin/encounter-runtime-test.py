@@ -22,7 +22,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter"
-DEFAULT_PLUGIN_SHA256 = "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6"
+DEFAULT_PLUGIN_SHA256 = "064c4337bea6a35a1689b95861d24935f32bbde9998e3152dd4656a2b78e62bc"
 
 
 def install_model_plugins(source, plugins):
@@ -197,15 +197,22 @@ def main():
         current = json.loads(command("encounterfixture lazycheck"))
         return current if all(point["clear"] for point in current["lazy_checks"]) else False
 
-    def check_model_packets(player, filename, report_key, carriers):
+    def model_snapshot(player, filename):
+        path = directory / filename
+        offset = path.stat().st_size
         command(f'minecraft:tellraw {player} {{"text":"ark-scene-finished"}}')
 
         def wire_snapshot():
-            for line in (directory / filename).read_bytes().splitlines(keepends=True):
-                if line.startswith(b"WIRE ") and line.endswith(b"\n"):
-                    return json.loads(line[5:])
+            with path.open("rb") as stream:
+                stream.seek(offset)
+                for line in stream:
+                    if line.startswith(b"WIRE ") and line.endswith(b"\n"):
+                        return json.loads(line[5:])
 
-        wire = wait(wire_snapshot, 5)
+        return wait(wire_snapshot, 5)
+
+    def check_model_packets(player, filename, report_key, carriers):
+        wire = model_snapshot(player, filename)
         mounts = [row for row in wire["mounts"] if row["vehicle"] in carriers]
         displays = {item for row in mounts for item in row["passengers"]}
         report[report_key] = mounts
@@ -217,6 +224,42 @@ def main():
               {row["vehicle"] for row in mounts if not row["passengers"]} == carriers)
         check(f"{player} retained no scene carrier or display",
               not (carriers | displays).intersection(wire["visible"]), len(displays))
+
+    def check_persistent_mount():
+        # SceneNative keeps the same animal loaded while the other viewer leaves and returns.
+        here = "minecraft:execute in minecraft:jurassic_archipelago run minecraft:"
+        command(here + 'summon sniffer 8205.5 80 3023.5 {Tags:["ark_dino","tracking_probe"],NoAI:1b,'
+                'PersistenceRequired:1b,BukkitValues:{"arkdinos:species":"pteranodon"}}')
+        carrier = wait(lambda: next((row["native_id"] for row in status()["entities"]
+                                     if "tracking_probe" in row["tags"]), None))
+        for action, destination in (("range", here + "tp SceneGuest 8370.5 100 3026.5"),
+                                    ("world", "minecraft:execute in minecraft:overworld run minecraft:tp SceneGuest 6.5 -60 7.5")):
+            start = len(model_snapshot("SceneGuest", "observer.log")["mounts"])
+            command(here + "tp SceneGuest 8205.5 80 3026.5")
+
+            def paired():
+                wire = model_snapshot("SceneGuest", "observer.log")
+                return carrier in wire["visible"] and any(row["vehicle"] == carrier and row["passengers"]
+                                                         for row in wire["mounts"][start:])
+
+            wait(paired)
+            command(destination)
+
+            def departed():
+                snapshot = model_snapshot("SceneGuest", "observer.log")
+                return snapshot if carrier not in snapshot["visible"] else None
+
+            wire = wait(departed)
+            mounts = [row for row in wire["mounts"][start:] if row["vehicle"] == carrier]
+            check(f"Persistent Pteranodon unpairs before {action} departure",
+                  all(row["known"] for row in mounts) and not mounts[-1]["passengers"]
+                  and not {p for row in mounts for p in row["passengers"]}.intersection(wire["visible"]), mounts)
+        other = model_snapshot("SceneNative", "client.log")
+        mounts = [row for row in other["mounts"] if row["vehicle"] == carrier]
+        check("Other viewer retains the Pteranodon and its model",
+              carrier in other["visible"] and mounts and mounts[-1]["passengers"]
+              and set(mounts[-1]["passengers"]).issubset(other["visible"]), mounts)
+        command(here + "kill @e[tag=tracking_probe]")
 
     try:
         log = (directory / "console.log").open("wb")
@@ -445,6 +488,8 @@ def main():
                       and metrics["rex_displacement"] > 1)
                 wait(lambda: status()["herd_trackers"] == 0, 3)
                 check("Native chase leaves no actor IDs or herd trackers", not released["actor_ids"])
+                if args.model_plugins:
+                    check_persistent_mount()
             else:
                 check("Foreign scene tag preserves persistence and ordinary control", report["foreign_tag_measurements"]["persistent"]
                       and report["foreign_tag_measurements"]["max_displacement"] > 1, report["foreign_tag_measurements"])

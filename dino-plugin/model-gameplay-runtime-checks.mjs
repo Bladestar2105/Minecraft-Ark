@@ -74,7 +74,10 @@ export default async function run({check,command,alice,clients,Client,eventually
   const wild=name==='mosasaurus',owner=wild?'':`,"arkdinos:owner":"${alice.uuid}"`;
   await command(`summon ${type} ${wild?70:i*7} ${wild?8:4} 0 {Tags:["model_game_${name}","ark_dino","${wild?'ark_dino_wild':'ark_dino_tamed'}"],NoAI:1b,PersistenceRequired:1b,BukkitValues:{"arkdinos:species":"${name}"${owner},"arkdinos:stay":1b,"arkdinos:growth-duration":900000L}}`);
  }
- for(const name of species)await eventually(async()=>!((await command(`dm inspect model_game_${name}`)).includes('ERROR')),`${name} candidate did not attach its real model`);
+ for(const name of species)await eventually(async()=>{
+  const state=await inspect(`model_game_${name}`);
+  return state.active==='1'&&state.stale==='0'&&Number.isInteger(Number(state.actor));
+ },`${name} candidate did not attach its real model`);
  await check('Actual Gallimimus uses its own model, calibrated single rider and running animation',async()=>{
   const tag='model_game_gallimimus';await command(`dm share ${tag}`);await mount(alice,tag);
   const before=await inspect(tag);assert.equal((await player(alice)).vehicle,before.id);assert.equal(Number(before.render),1);assert.equal(Number(before.scale),1);

@@ -28,6 +28,23 @@ public final class AtlasRulesTest {
         check(edge.equals(new AtlasRules.Window(7680, -7680, 5120)), "region stays inside the border");
         check(AtlasRules.window(8, 39, -39).equals(new AtlasRules.Window(40, -40, 2560)), "local center snaps to a map pixel");
         check(AtlasRules.nextZoom(1) == 4 && AtlasRules.nextZoom(4) == 8 && AtlasRules.nextZoom(8) == 1, "three zoom levels cycle");
+        AtlasRules.ZoomClick clicks = new AtlasRules.ZoomClick();
+        check(clicks.accept(0), "first click is immediate");
+        for (int tick = 4; tick <= 80; tick += 4)
+            check(!clicks.accept(tick), "holding use cannot cycle through further zooms");
+        check(!clicks.accept(87) && clicks.accept(95), "a new click needs eight quiet ticks since the last repeat");
+        check(new AtlasRules.ZoomClick().accept(95), "another atlas starts independently");
+        AtlasRules.Markers markers = new AtlasRules.Markers();
+        check(markers.icon(0, 0), "reserve the player arrow before placing landmarks");
+        check(!markers.icon(12, 0) && !markers.caption(0, -16), "nothing covers the arrow");
+        check(markers.icon(48, 0) && markers.caption(48, 0), "a marker accepts its own name below it");
+        check(markers.icon(70, 0) && !markers.caption(70, 0), "separate icons may have colliding labels");
+        check(!markers.icon(48, 19) && markers.icon(48, 40), "icons respect existing captions");
+        check(!markers.caption(120, 35) && !markers.caption(10, 112), "captions cannot leave the native map");
+        check(AtlasRules.mapColor(0xff000000, 0, 0) == 0xff000000, "a surveyed black pixel stays black");
+        check(AtlasRules.mapColor(0xff08ab23, 16, 8) == 0xff08ab23, "grid leaves real terrain colors intact");
+        check(AtlasRules.mapColor(0, 3, 5) != 0 && AtlasRules.mapColor(0, 3, 5) != AtlasRules.mapColor(0, 16, 5),
+                "unknown pixels show chart paper and a survey grid");
         check(AtlasRules.sourceIndex(overview, 0, true, 1024) == 4, "northwest pixel samples its actual center");
         check(AtlasRules.sourceIndex(overview, 127, false, 1024) == 1020, "south is the bottom row");
         check(AtlasRules.cursor(overview, 0, true) == 0, "origin is the map center");
@@ -82,7 +99,7 @@ public final class AtlasRulesTest {
             immutable = true;
         }
         check(immutable, "ranked entries are immutable");
-        System.out.println("AtlasRulesTest: 47 checks passed");
+        System.out.println("AtlasRulesTest: all checks passed");
     }
     private static void check(boolean value, String message) {
         if (!value) throw new AssertionError(message);

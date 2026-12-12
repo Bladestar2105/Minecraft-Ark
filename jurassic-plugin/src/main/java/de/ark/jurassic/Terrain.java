@@ -179,6 +179,9 @@ final class Terrain {
     // structure pass can replace the supporting soil or cut an entire ravine.
     boolean reserved(int x,int z,int margin) {
         for(Site s:TerrainData.SITES) {
+            // The wildlife crossing and its bank approaches extend off the causeway.
+            if (s.id().equals("tacano_basin_trail") && Math.abs(x-s.x())<=28+margin
+                    && Math.abs(z-s.z()-35)<=15+margin) return true;
             if(edge(s,x,z)>margin) continue;
             if(builtKind(s.kind()) || s.id().equals("sorna_forest_falls")) return true;
             if((s.kind().equals("nest") || s.id().equals("sorna_crash_route"))

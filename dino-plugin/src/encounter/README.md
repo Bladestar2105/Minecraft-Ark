@@ -13,7 +13,7 @@ python3 dino-plugin/encounter-runtime-test.py \
   --output output/scene-checks
 ```
 
-The default expected ArkDinos SHA256 is the reviewed `652dbfec…` build. Testing a
+The default expected ArkDinos SHA256 starts with `064c4337…`. Testing a
 different candidate requires an explicit `--plugin-sha256` value, which is
 recorded with the actual JAR hash.
 
@@ -108,3 +108,9 @@ the order received. Both must see all nine models, receive passenger updates
 only for known carriers and retain no scene carriers or mounted displays at
 the end. The same test also checks normal cleanup on the server. These
 are Java protocol observations, independent of the rendered client tests.
+
+After cleanup the test summons a persistent Pteranodon on the meadow.
+One viewer stays in place. The other moves out of tracking range, returns
+to the same animal and then changes worlds. Each departure must clear the
+passenger list while the client still knows the carrier. The remaining
+viewer must still have both the animal and its mounted displays.

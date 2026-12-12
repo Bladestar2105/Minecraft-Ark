@@ -60,14 +60,33 @@ plugin chunk tickets are retained. Pause stops new submissions. Wait for
 prefix in slices of sixteen, rewinding at the first unsaved chunk. It also audits
 a completed job. Repeated requests use saved native chunks and create no entities.
 
-Generator 2 requires a fresh save. Keep the November save with its original
-JAR. Even though both JARs have plugin version 0.1.0, their hashes and bindings
-differ. Binding includes UUID, seed, generator version, definition SHA and implementation
+Generator 3 requires a fresh save or its own generated archive. Keep the
+November and earlier December saves with their original JARs. All three builds
+report plugin version 0.1.0, but their hashes and bindings differ.
+Binding includes UUID, seed, generator version, definition SHA and implementation
 SHA. Existing unbound worlds and changed identities are refused. Previously
 explicitly bound worlds reopen on server load by default; neither a new world nor
 a generation job starts automatically. Configure reopening in
 `plugins/ArkJurassic/config.yml`. **No played-terrain migration is implemented.**
 Use a reviewed migration or another isolated world; do not remove binding guards.
+
+### Generator 3 and the playtest fixes
+
+The regular terrain pass builds [thirteen new sets](references.md#generator-3-additions)
+on the six islands. Extract the **generator 3** survey into an empty server
+directory and keep its included `plugins/ArkJurassic.jar`. Install ArkDinos
+and, for map tests, ArkAtlas from this revision, one JAR per plugin.
+The [test results](RESULTS.md) identify these builds by SHA-256. The optimized
+model inputs and Java pack from the December model release still apply.
+Using its older ArkDinos binary skips the mount fixes.
+
+In the bound world, the Nublar landing and visitor center suppress hostile
+spawns, targeting and damage to players from hostile mobs. Explosions preserve
+the terrain there. The 5×5 landing also reserves its floor and two blocks of
+clearance. If the original target lacks two air blocks above grass or dirt,
+teleport and respawn can use clear grass or dirt at the same elevation within eight
+blocks in loaded chunks. If none is available, the original target is retained.
+No terrain is rebuilt and the world's difficulty is unchanged.
 
 ## Native test and artifacts
 
@@ -148,8 +167,9 @@ groups:
 ```
 
 Keep existing Survival and Creative groups intact. Panel validation rejects a
-Jurassic group mixed with either. Native Multiverse inventory/portal/respawn tests
-and inter-island boat/flight/passenger journeys remain open.
+Jurassic group mixed with either. See the [Java retest](RESULTS.md#playtest-scope)
+for Multiverse portal, inventory and respawn observations, a solo flight and a
+boat crossing. Mounted portal travel and longer passenger journeys remain open.
 
 ## Animals and optional scene
 

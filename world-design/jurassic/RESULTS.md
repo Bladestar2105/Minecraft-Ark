@@ -3,14 +3,131 @@
 This revision builds on PR #17 at `4ce28ea91365b7d6a466b7ab0c9bf9d79f81f796`.
 It leaves the deployed server, inventories and fixed world release unchanged.
 The source dependency pins were refreshed. The November measurements below describe the older
-generator. Use the December files together. A November save fails version and
-hash validation with the new generator.
+generator. Keep each save together with the JAR that generated it. Neither the
+November save nor the earlier December survey is bound to generator 3.
 
-## Optimized assets and viewer cleanup
+## Generator 3 and the Java retest
+
+Follow the [generator 3 instructions](README.md#generator-3-and-the-playtest-fixes).
+This version adds detail at thirteen existing locations on all six islands.
+It uses a new world binding with the same seed, nine optimized dinosaur
+models and eight nest models. See the [production research](references.md#generator-3-additions)
+for each design choice and the [site measurements](reports/sites-v3-20261212.json)
+for saved blocks, coordinates and actual coverage. These are the new plugin binaries for Paper 26.3 build 273 and
+Temurin 25.0.5+8. The earlier release archives identify the files delivered
+at those milestones.
+
+| Plugin | SHA-256 |
+| --- | --- |
+| ArkJurassic 0.1.0 | `7a501cf1b7b4bc8a6ffb2c82a2cc5526455bdceb4e22a787d7b50d5c610ff785` |
+| ArkDinos 1.2.2 | `064c4337bea6a35a1689b95861d24935f32bbde9998e3152dd4656a2b78e62bc` |
+| ArkAtlas 1.0.1 | `7d83a2a659b2637ceff1e11b0ded835f6ef92537e0b7d680b9486d17f1e06983` |
+
+### Playtest scope
+
+The generator 3 reference and all 33 area jobs produced 41,289 distinct
+FULL chunks. The saved-region audit covered 37 landmark footprints, 90
+marker blocks and 48 approach columns. Four columns at the Sorna aviary
+and river route are water approaches. A column sample cannot establish a
+walkable path. The survey archive is 96,132,424 bytes. Its SHA-256 is
+`c96eb97c528a25b5b20841b63bdcc9fb5ec78d0652602c2c9985216fee74bd9a`.
+
+A rendered Java client visited all 37 sites in a new generator 3 world.
+An earlier build left 57 short-grass blocks above the 255 spruce floor
+blocks at the Nublar field clinic. The corrected generator clears that layer
+before adding the furniture. The saved survey contains all 255 planks, 199
+air blocks, 26 stone blocks, 18 iron blocks, six posts and six barrels at
+the inspected layers. A new Java close-up confirms the cleared floor.
+
+The Tacaño test walked from the west bank across the planted span to the
+east bank with no intermediate teleport. The road underneath and the climb
+to the observation deck each had their own start. All five movement legs
+finished within one block along the tested axis with 20 HP. The player
+used Survival on Peaceful with saturation and held jump for the two climbs.
+Another client run loaded the checked survey archive, verified its UUID
+and generator binding, visited the 13 changed sites and landed on grass
+at 8192.5 / 80 / 3072.5 with 20 HP. A camera inside the foliage at Tacaño
+was repositioned over the road. Both clients and servers exited cleanly.
+
+The initial gameplay retest used generator 2 with the new arrival logic
+(ArkJurassic SHA-256 prefix `08bf2055`). A rendered Java 26.3 client on macOS
+visited all 37 sites, attempted 34 short walks, passed seven continuous road
+checkpoints and reached all three visitor interiors. It stayed mounted for
+34 flight samples and 72 boat samples over a 991.81-block Sorna–Tacaño crossing.
+All four Pteranodon relocation controls and the rest of the session recorded
+zero unknown-passenger messages. All 32 test nests lost their actors and
+nest records on removal. The largest sampled rolling mean during the herd
+was 15.77 ms. The cold lobby reached 56.79 ms. The earlier 151.09 ms herd
+sample did not recur. Local load varied and these observations cannot
+establish a cause or measure a frame-rate improvement.
+
+Separate protocol tests passed 155 core and 22 additional checks against
+the ArkDinos build above, including the mounted logout, swim recovery and
+a real-time feeding cycle. The 14 offline checks do not establish device
+compatibility. No Windows Bedrock, mobile Bedrock or physical Switch client
+was used.
+
+### Arrival, maps and world boundaries
+
+Two night arrivals in Multiverse on Easy each involved two zombies, a
+skeleton and a hit attributed to a nearby zombie. All 30 health samples
+were 20/20. The same hit caused damage outside the shelter. The player
+walked from the visitor entrance to the control room, kitchen and hatchery
+on Easy, unarmored with saturation. Explosion tests preserved the landing
+and visitor floor. An unprotected control lost its floor. The cause of the
+original hole is unknown.
+
+After removing the entire landing floor in a disposable copy, teleport
+and respawn both moved the player to grass at 8189.5 / 80 / 3069.5.
+The hole remained open. Fire and liquid at the center also triggered a
+safe redirect. Multiverse selected a Jurassic respawn even with lava at the
+target. A separate vanilla personal spawn point in lava could instead send
+the player to the default world before this plugin had a Jurassic target.
+
+The main Java client run completed 13 allowed portal trips, one denied attempt
+and a restart with separate inventories. Seven held uses across two zoom cycles
+each advanced the atlas once. The portal runs used the final generator with
+an earlier 37-site atlas. The final export produced byte-identical terrain
+and marker files. A third start with this export verified all three zoom
+widths and one Jurassic map. Crowded symbols and captions now yield to
+earlier markers and the player. Brown grid cells indicate missing survey
+data. They do not predict the terrain.
+
+Slimes killed the test player twice in the separate flat Ark test world
+after a restart. The operator moved the slimes, recovered the dropped
+emeralds and map and reset the test level to 3 in Ark. The next Jurassic
+arrival retained the original Jurassic inventory and level 11. The Ark
+recovery does not test automatic inventory retention after death. The third
+session added two uninterrupted portal crossings at 20 HP. Both directions
+preserved the expected inventories, map IDs, levels and Ender chest contents.
+
+### Mounts and tracking
+
+The previous ArkDinos build sent a final passenger list after the client
+had forgotten a persistent Pteranodon. The [two-viewer regression](../../dino-plugin/src/encounter/README.md)
+now checks range departure, a return to the same animal and a world change.
+The second observer kept the model. Five native encounter runs passed 96
+checks including repeated controls, contact, lazy chunks and distant viewers.
+The two-viewer run passed all 34 checks again on generator 3.
+Disconnecting in the saddle also passed with WorldGuard 7.0.21 after moving
+the dismount ahead of session teardown.
+
+The old persistence test started a Velociraptor close to a 64-block drop.
+It was missing before restart. The exact cause was not logged. The combined
+flight and restart test now uses a larger enclosed floor. All 24 original
+UUIDs and species were present in saved chunks before and after restart.
+
+## Earlier generator 2 milestones
+
+The remaining December sections describe the original survey and model
+downloads. Their archives have separate identities from generator 3.
+
+### Optimized assets and viewer cleanup
 
 The [model update](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/jurassic-models-2026-12-12)
 uses the same generator and survey save as the original site milestone.
-Use ArkDinos SHA-256 `652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6`
+The original model release used ArkDinos SHA-256
+`652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6`
 with its matching model inputs and packs. The version label alone is ambiguous.
 The [measurement file](reports/optimized-models-20261212.json) records the
 exact binaries, baseline, model counts, cache observations and control runs.

@@ -37,6 +37,11 @@ final class DinoHerd implements AutoCloseable {
 
     private static HerdRules.Point point(Mob mob) { return new HerdRules.Point(mob.getX(), mob.getZ()); }
 
+    private static double distanceSquared(Mob a, Mob b) {
+        double dx = a.getX() - b.getX(), dy = a.getY() - b.getY(), dz = a.getZ() - b.getZ();
+        return dx * dx + dy * dy + dz * dz;
+    }
+
     private void tick() {
         ticks += 10;
         Map<UUID, Mob> next = new HashMap<>();
@@ -55,6 +60,7 @@ final class DinoHerd implements AutoCloseable {
                 if (!plugin.survival(player) || player.isDead()) continue;
                 for (var entity : player.getNearbyEntities(96, 48, 96)) {
                     if (!(entity instanceof Mob mob) || !mob.isValid() || mob.isDead()) continue;
+                    if (candidates.containsKey(mob.getUniqueId())) continue;
                     boolean herdAnimal = eligible(mob);
                     if (herdAnimal && candidates.size() < limit) candidates.put(mob.getUniqueId(), mob);
                     else if ("gallimimus".equals(plugin.species(mob))) mob.getPersistentDataContainer().remove(grazing);
@@ -66,8 +72,8 @@ final class DinoHerd implements AutoCloseable {
             var threats = predators.values().stream().map(DinoHerd::point).toList();
             for (Mob mob : population) {
                 var neighbors = population.stream().filter(other -> other != mob)
-                        .filter(other -> other.getLocation().distanceSquared(mob.getLocation()) < 32 * 32)
-                        .sorted(Comparator.comparingDouble(other -> other.getLocation().distanceSquared(mob.getLocation())))
+                        .filter(other -> distanceSquared(other, mob) < 32 * 32)
+                        .sorted(Comparator.comparingDouble(other -> distanceSquared(other, mob)))
                         .limit(7).map(DinoHerd::point).toList();
                 var herd = new ArrayList<>(neighbors);
                 herd.add(point(mob));

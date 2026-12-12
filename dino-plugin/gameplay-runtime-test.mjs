@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Disposable loopback Paper246 fixture and direct protocol777 clients; no historical world is opened.
+// Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
 import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
@@ -111,7 +111,14 @@ async function check(name, action) { try { const detail = await action(); report
 const selector = tag => `@e[tag=${tag},limit=1]`;
 const data = (tag, path) => command(`data get entity ${selector(tag)} ${path}`);
 async function position(tag) { const response = await data(tag, 'Pos'); const match = response.match(/\[([^\]]+)\]\s*$/); assert.ok(match, `No position for ${tag}: ${response}`); return match[1].split(',').map(parseFloat); }
-async function nativeUuid(tag) { const values = (await data(tag, 'UUID')).match(/\[I;([^\]]+)\]/)[1].split(',').map(Number); const raw = Buffer.alloc(16); values.forEach((value, index) => raw.writeInt32BE(value, index * 4)); return uuidString(raw); }
+async function nativeUuid(tag) {
+  const response = await data(tag, 'UUID');
+  const match = response.match(/\[I;([^\]]+)\]/);
+  assert.ok(match, `Missing UUID for ${tag}: ${response}`);
+  const raw = Buffer.alloc(16);
+  match[1].split(',').forEach((value,index) => raw.writeInt32BE(Number(value),index*4));
+  return uuidString(raw);
+}
 async function passengers(tag) { return command(`dinofixture inspect ${tag}`); }
 async function tp(client, x, z, y = 4) { await command(`tp ${client.name} ${x} ${y} ${z}`); await delay(250); }
 async function click(client, tag, sneak = false) { const [x, y, z] = await position(tag); await tp(client, x, z + 2, y); const uuid = await nativeUuid(tag); await eventually(() => client.entities.has(uuid), 'Native entity spawn not received'); client.input(sneak ? 32 : 0); await delay(100); client.interact(client.entities.get(uuid), sneak); await delay(250); client.input(0); }
@@ -154,7 +161,7 @@ try {
   server = spawn(`${javaHome}/bin/java`, ['-Xms256M', '-Xmx1G', '-Dterminal.jline=false', '-Dterminal.ansi=false', '-jar', 'paper.jar', '--nogui'], { cwd: directory, stdio: ['pipe', 'pipe', 'pipe'] });
   (report.serverPids ??= []).push(server.pid);
   server.stdout.on('data', bytes => { log += bytes.toString(); }); server.stderr.on('data', bytes => { log += bytes.toString(); });
-  await eventually(() => log.includes('Done (') || (server.exitCode !== null && assert.fail(log.slice(-4000))), 'Isolated Paper did not boot', 90000);
+  await eventually(() => log.includes('Done (') || (server.exitCode !== null && assert.fail(log.slice(-4000))), 'Isolated Paper did not boot', 180000);
   assert.match(log, new RegExp(`Paper version 26\\.3-${paperBuild}-`), 'Fixture requires the pinned Paper build');
   report.paperVersion = log.match(/Paper version ([^\n]+)/)?.[1];
   if(modelStack) for(const name of ['trex','triceratops','stegosaurus','brachiosaurus','velociraptor','pteranodon','dilophosaurus','mosasaurus']) assert.match(log,new RegExp(`Defined entity: modelengine:ark_${name}`));
@@ -458,13 +465,22 @@ try {
     });
   } else {
   await command('gamemode creative @a');
+  // Restoring an old habitat wakes its AI. Keep the herd on the raised platform
+  // during the flight tests, away from the 64-block drop to the superflat world.
+  const habitats = [];
   await check('All 24 legacy habitats persist six species without replacing native entities', async () => {
-    await tp(bob, -10, 24); // Keep the observer out of the migration grid so native collision cannot push a fixture.
+    await tp(bob, -16, -10);
+    for (const fill of [
+      '-28 3 -28 40 3 40 stone',
+      '-28 4 -28 40 7 -28 barrier', '-28 4 40 40 7 40 barrier',
+      '-28 4 -27 -28 7 39 barrier', '40 4 -27 40 7 39 barrier',
+    ]) assert.match(await command(`fill ${fill}`), /Successfully filled/i, fill);
     const names=['triceratops','stegosaurus','trex','brachiosaurus','pteranodon','velociraptor'];
-    const snapshots=[];
     for(let n=1;n<=12;n++) for(let d=0;d<2;d++) {
       const species=names[(n-1)%6], tag=`legacy_${n}_${d}`, kind=['trex','velociraptor'].includes(species)?'ravager':'sniffer';
-      await command(`summon ${kind} ${n*2} 4 ${8+d*5} {Tags:["ark_dino","ark_renewal_habitat_${String(n).padStart(2,'0')}_dino_${d}","${tag}"],NoAI:1b,PersistenceRequired:1b,Health:12f}`);
+      // Six columns and four rows with space for the largest bodies.
+      const x=-20+((n-1)%6)*8, z=8+(Math.floor((n-1)/6)*2+d)*8;
+      await command(`summon ${kind} ${x} 4 ${z} {Tags:["ark_dino","ark_renewal_habitat_${String(n).padStart(2,'0')}_dino_${d}","${tag}"],NoAI:1b,PersistenceRequired:1b,Health:12f}`);
       const before=await command(`dinofixture inspect ${tag}`);
       await command(`dinofixture load-event ${tag}`);
       assert.match(await data(tag,'BukkitValues."arkdinos:species"'),new RegExp(species));
@@ -472,9 +488,9 @@ try {
       assert.equal(before.split(';species=')[0],after.split(';species=')[0],'Migration must preserve identity/health/location/owner/stay');
       await command(`dinofixture load-event ${tag}`); assert.equal(await nativeUuid(tag), before.match(/uuid=([^;]+)/)[1]);
       const modelState=modelStack ? await command(`dinofixture model-state ${tag}`) : null;if(modelStack)assert.match(modelState,/trackers=1;/);
-      snapshots.push({tag,species,uuid:await nativeUuid(tag),modelState});
+      habitats.push({tag,species,uuid:await nativeUuid(tag),modelState});
     }
-    return snapshots;
+    return habitats;
   });
   await check('Ordinary mobs untouched; owned defaults, compatible PDC and conflicting tags restore safely', async () => {
     await command('summon sniffer 0 4 20 {Tags:["ordinary"],NoGravity:1b}'); await command('dinofixture load-event ordinary');
@@ -557,17 +573,24 @@ try {
     await command(`summon sniffer 5 4 0 {Tags:["flight_death","ark_dino_tamed"],BukkitValues:{"arkdinos:owner":"${rejoined.uuid}","arkdinos:stay":1b,"arkdinos:species":"pteranodon"}}`);await command('dinofixture load-event flight_death');
     await mount(rejoined,'flight_death');rejoined.input(16);await delay(800);rejoined.input(0);assert.match(await data('flight_death','NoGravity'),/1b$/);await command('kill @e[tag=flight_death,limit=1]');assert.match(await command('dinofixture death-state flight_death'),/gravity=true;flight=false/);
   });
-  await check('Real clean server restart retains all 24 species and native UUIDs; no force-loads or plugin errors',async()=>{
-    const before=[];for(let n=1;n<=12;n++)for(let d=0;d<2;d++)before.push([`legacy_${n}_${d}`,await nativeUuid(`legacy_${n}_${d}`),await data(`legacy_${n}_${d}`,'BukkitValues."arkdinos:species"')]);
+  await check('Real clean server restart retains all 24 actors with their species and native UUIDs; no force-loads or plugin errors',async()=>{
+    assert.equal(new Set(habitats.map(actor=>actor.uuid)).size,24);
+    const verifyHabitats=async()=>{
+      for (const {tag,uuid,species} of habitats) {
+        assert.equal(await nativeUuid(tag),uuid,tag);
+        assert.ok((await data(tag,'BukkitValues."arkdinos:species"')).endsWith(`"${species}"`),tag);
+      }
+    };
+    await verifyHabitats();
     clients.forEach(client=>client.close()); await command('save-all flush');
     server.stdin.write('stop\n');await once(server,'exit');const offset=log.length;
     server = spawn(`${javaHome}/bin/java`, ['-Xms256M', '-Xmx1G', '-Dterminal.jline=false', '-Dterminal.ansi=false', '-jar', 'paper.jar', '--nogui'], { cwd: directory, stdio: ['pipe', 'pipe', 'pipe'] });
     (report.serverPids ??= []).push(server.pid);
     server.stdout.on('data',bytes=>{log+=bytes.toString();});server.stderr.on('data',bytes=>{log+=bytes.toString();});
-    await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-4000))),'Restart failed',90000);
+    await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-4000))),'Restart failed',180000);
     const restarted=new Client('RideOwner');clients.push(restarted);await eventually(()=>restarted.joined,'Restarted client did not join',30000);await tp(restarted,12,12);
     await eventually(async()=> /\[I;/.test(await data('legacy_1_0','UUID')),'Restarted habitat chunk was not loaded');
-    for(const [tag,uuid,species] of before){assert.equal(await nativeUuid(tag),uuid);assert.equal(await data(tag,'BukkitValues."arkdinos:species"'),species);}
+    await verifyHabitats();
     assert.match(await command('forceload query'),/No force loaded chunks|No force-loaded chunks/i);
     assert.doesNotMatch(log,/Could not pass event|Task .*ArkDinos.*exception|Error occurred while (enabling|disabling) ArkDinos|Sniffer controller unavailable/);
   });

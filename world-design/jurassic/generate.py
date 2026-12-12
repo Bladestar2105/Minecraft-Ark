@@ -18,7 +18,8 @@ def identity(config, landmarks):
 def implementation_identity():
     code=ROOT / "jurassic-plugin/src/main/java/de/ark/jurassic"
     return hashlib.sha256(b"".join((code / name).read_bytes() for name in
-        ("Terrain.java", "Structures.java", "JurassicGenerator.java"))).hexdigest()
+        ("Terrain.java", "Structures.java", "Details.java", "NublarDetails.java",
+         "SornaDetails.java", "IslandDetails.java", "JurassicGenerator.java"))).hexdigest()
 
 
 def validate_cameras(meadow):

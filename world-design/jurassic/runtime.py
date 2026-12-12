@@ -70,6 +70,10 @@ class Rcon:
                 if identity != 2:
                     raise ValueError("Unexpected RCON response identity")
                 parts.append(value)
+                # Paper sends a short stop acknowledgement. A follow-up list
+                # can arrive after the main thread has already shut down.
+                if command == "stop":
+                    break
                 if not sentinel_sent:
                     # Minecraft's reader can reject two request frames arriving
                     # in one read. Its first reply proves it consumed request 2.

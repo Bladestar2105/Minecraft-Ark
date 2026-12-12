@@ -791,8 +791,8 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void changingWorld(PlayerTeleportEvent event) {
         if (event.getTo() == null || event.getFrom().getWorld() == event.getTo().getWorld()) return;
-        if (plugin instanceof ArkDinos dinos) {
-            for (Mob actor : dinos.sceneActors(event.getFrom().getWorld())) unpairSceneModel(actor, event.getPlayer());
+        for (Model model : models.values().toArray(Model[]::new)) {
+            if (model.mob.getWorld() == event.getFrom().getWorld()) unpairModel(model, event.getPlayer());
         }
     }
 
@@ -800,13 +800,15 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
     // must restore that viewer's passenger list while the carrier is still known.
     @EventHandler
     public void untrack(PlayerUntrackEntityEvent event) {
-        unpairSceneModel(event.getEntity(), event.getPlayer());
+        Model model = models.get(event.getEntity().getUniqueId());
+        if (model != null && model.mob == event.getEntity()) unpairModel(model, event.getPlayer());
     }
 
-    private void unpairSceneModel(Entity entity, Player viewer) {
-        Model model = models.get(entity.getUniqueId());
-        if (model == null || model.tracker == null || !entity.getScoreboardTags().contains(DinoEncounter.TAG)) return;
-        BetterModel.registry(entity.getUniqueId()).ifPresent(registry -> {
+    private void unpairModel(Model model, Player viewer) {
+        // Persistent mounts outlive the viewer. Remove only this viewer from
+        // our own registry so a return to the same animal can pair it again.
+        if (model.tracker == null) return;
+        BetterModel.registry(model.mob.getUniqueId()).ifPresent(registry -> {
             if (registry.trackers().size() == 1 && registry.tracker(model.name) == model.tracker
                     && registry.isSpawned(viewer.getUniqueId())) {
                 registry.remove(BukkitAdapter.adapt(viewer));

@@ -432,6 +432,10 @@ public final class ArkDinos extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void spawn(CreatureSpawnEvent event) {
         if (!(supported(event.getEntity()) || event.getEntity() instanceof Dolphin)) return;
+        // spawnWild initializes its own tagged carriers synchronously after
+        // World.spawn succeeds. Avoid rebuilding a whole herd next tick.
+        if (event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.NATURAL
+                && event.getEntity().getScoreboardTags().contains(DinoWildSpawns.NATURAL_TAG)) return;
         // Summon tags/PDC are available after the native spawn event completes.
         getServer().getScheduler().runTask(this, () -> { if (event.getEntity().isValid()) restore(event.getEntity()); });
     }
@@ -698,7 +702,8 @@ public final class ArkDinos extends JavaPlugin implements Listener {
                 && mob.isInWater() && DinoSwimming.eyeInWater(player) && !player.isSneaking()) event.setCancelled(true);
     }
 
-    @EventHandler
+    // Ejecting a rider may teleport them. Do this before WorldGuard closes its movement session.
+    @EventHandler(priority = EventPriority.LOWEST)
     public void quit(PlayerQuitEvent event) { endRide(event.getPlayer()); }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

@@ -23,6 +23,8 @@ public final class StructureTest {
                 .filter(s -> id.equals(s.id())).findFirst().orElseThrow();
         int ground = Math.clamp(TERRAIN.height(site.x(),site.z()),-62,288);
         Map<Point,Material> result = new HashMap<>();
+        // The meadow pass runs before structures and may leave grass in the tent.
+        if (id.equals("nublar_triceratops")) result.put(new Point(12,1,2), SHORT_GRASS);
         for (int j=-radius;j<=radius;j++) for (int i=-radius;i<=radius;i++) {
             int cx = (site.x()>>4)+(reverse ? -i:i), cz = (site.z()>>4)+(reverse ? -j:j);
             var data = (ChunkData)Proxy.newProxyInstance(ChunkData.class.getClassLoader(),
@@ -71,7 +73,84 @@ public final class StructureTest {
         }
     }
 
+    private static void arrivalAreas() {
+        check(ArrivalProtection.safeColumn(GRASS_BLOCK,AIR,AIR),"Grass landing rejected");
+        check(ArrivalProtection.safeColumn(DIRT,AIR,AIR),"Dirt landing rejected");
+        for (Material hazard : new Material[]{FIRE,SOUL_FIRE,LAVA,WATER,POWDER_SNOW,CACTUS,MAGMA_BLOCK}) {
+            check(!ArrivalProtection.safeColumn(hazard,AIR,AIR),"Unsafe support accepted: "+hazard);
+            check(!ArrivalProtection.safeColumn(GRASS_BLOCK,hazard,AIR),"Unsafe feet accepted: "+hazard);
+            check(!ArrivalProtection.safeColumn(DIRT,AIR,hazard),"Unsafe headroom accepted: "+hazard);
+        }
+        check(!ArrivalProtection.safeColumn(AIR,AIR,AIR),"Unsupported landing accepted");
+        int ground=TERRAIN.height(8192,3072);
+        for (int x=8190;x<=8194;x++) for (int z=3070;z<=3074;z++) {
+            check(TERRAIN.height(x,z)==ground,"Spawn landing pad no longer level");
+            for (int y=ground;y<=ground+2;y++) {
+                check(ArrivalProtection.landing(x,y,z),"Spawn floor or headroom unprotected");
+                check(ArrivalProtection.sheltered(x,y,z),"Spawn outside shelter");
+            }
+        }
+        check(!ArrivalProtection.landing(8195,ground,3072),"Spawn block lock leaked outside pad");
+        check(!ArrivalProtection.sheltered(8192,ground-20,3072),"Cave below spawn sheltered");
+        check(!ArrivalProtection.sheltered(8192,ground+1,3030),"Herd route sheltered");
+        int floor=TERRAIN.height(8200,5000);
+        for (Point location : new Point[]{new Point(8200,1,4921), new Point(8200,1,5000),
+                new Point(8227,1,4996),new Point(8255,1,5016),new Point(8150,1,5030),
+                new Point(8195,1,5050)}) {
+            check(ArrivalProtection.sheltered(location.x(),floor+location.y(),location.z()),
+                    "Unprotected visitor route at "+location);
+        }
+        check(!ArrivalProtection.sheltered(8200,floor+1,4900),"Road outside visitor center sheltered");
+        check(!ArrivalProtection.sheltered(8250,floor+1,4950),"Forest beside approach sheltered");
+    }
+
+    private static void newApproaches() {
+        for (String id : new String[]{"nublar_brachiosaurus","nublar_triceratops","nublar_raptor_pen",
+                "nublar_east_dock","nublar_rex_breakout","sorna_airstrip","sorna_collection_camp","sorna_worker_village",
+                "sorna_ingen_lab","matanceros_bay","muerta_mangrove_station","tacano_basin_trail","pena_cliff_landing"}) {
+            var blocks = paint(id,5,false);
+            check(blocks.equals(paint(id,5,true)), "Chunk order changes " + id);
+            switch (id) {
+                case "nublar_brachiosaurus" -> {
+                    check(blocks.get(new Point(-29,-3,-4)) == WATER, "Missing lagoon");
+                    check(blocks.get(new Point(-29,-6,-4)) == CLAY, "Missing lagoon bed");
+                }
+                case "nublar_triceratops" -> {
+                    check(blocks.get(new Point(11,4,-8)) == RED_CONCRETE, "Missing field clinic");
+                    check(blocks.get(new Point(12,0,2)) == SPRUCE_PLANKS
+                            && !blocks.containsKey(new Point(12,1,2)), "Grass through clinic floor");
+                    clear(blocks, id, -5,5,-14,-14,5);
+                }
+                case "nublar_raptor_pen" -> clear(blocks,id,-3,3,20,24,6);
+                case "nublar_rex_breakout" -> clear(blocks,id,-7,7,-80,80,6);
+                case "sorna_airstrip" -> clear(blocks,id,-20,20,-28,28,8);
+                case "tacano_basin_trail" -> {
+                    clear(blocks,id,-4,4,22,38,5);
+                    for (int side : new int[]{-1,1}) {
+                        for (int x=24;x<=26;x++) for (int z=21;z<=31;z++) {
+                            int ground=TERRAIN.height(1300+side*x,-8100+z)-70;
+                            for(int y=ground;y<=0;y++)
+                                check(blocks.containsKey(new Point(side*x,y,z)), "Unsupported bridge approach");
+                            check(blocks.get(new Point(side*x,0,z))==COARSE_DIRT, "Missing bank path");
+                        }
+                        clear(blocks,id,side*25-1,side*25+1,21,31,3);
+                    }
+                    for(int i=0;i<4;i++) check(blocks.get(new Point(14,5+i,36+i))==SPRUCE_PLANKS,
+                            "Missing lookout step");
+                }
+                case "pena_cliff_landing" -> clear(blocks,id,-15,15,-15,15,12);
+            }
+        }
+    }
+
+    private static void clear(Map<Point,Material> blocks,String id,int x0,int x1,int z0,int z1,int height) {
+        for (int x=x0;x<=x1;x++) for (int z=z0;z<=z1;z++) for (int y=1;y<=height;y++)
+            check(!blocks.containsKey(new Point(x,y,z)), "Obstructed access at " + id);
+    }
+
     public static void main(String[] args) {
+        arrivalAreas();
+        newApproaches();
         var center=paint("nublar_visitor_center",6,false);
         connected(center);
         check(center.get(new Point(0,9,5))==BONE_BLOCK,"Missing central skeleton");

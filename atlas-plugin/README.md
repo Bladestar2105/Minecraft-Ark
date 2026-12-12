@@ -35,6 +35,13 @@ plan, not evidence of generated terrain. Publish actual generated coverage and
 render bounds separately. The panel can display the generated subsection with
 `terrain_bounds` inside the full world's 32,768-block bounds.
 
+Use fully transparent pixels for areas outside the survey. The in-game atlas
+shows a brown grid there and preserves the terrain colors in surveyed areas.
+The player's arrow takes priority. Landmarks are placed in `sites.yml` order.
+Icons and names that would cover an earlier marker or name are skipped at that
+scale. Zoom in to separate nearby sites. A held use key counts as one zoom
+until there has been a gap of at least eight ticks between interactions.
+
 Reload with `/arkatlas reload`. Invalid files or duplicate/cross-world map IDs
 retain the active atlases. Each configured world has its own map item identity,
 zoom state and starter grant. An old `ark` atlas cannot satisfy the new world's
