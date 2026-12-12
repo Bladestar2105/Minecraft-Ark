@@ -14,6 +14,25 @@ def box(uid, radius, rotation=0):
 
 
 class ModelBudgetTest(unittest.TestCase):
+    def assertModelValuesEqual(self, actual, expected):
+        # libm can differ in the last bits of generated angles, pivots and
+        # animation coordinates. Blockbench stores the latter as strings.
+        if isinstance(expected, dict):
+            self.assertEqual(actual.keys(), expected.keys())
+            for key, value in expected.items():
+                if key in ('x', 'y', 'z') and isinstance(value, str):
+                    self.assertAlmostEqual(float(actual[key]), float(value), delta=1e-12)
+                else:
+                    self.assertModelValuesEqual(actual[key], value)
+        elif isinstance(expected, list):
+            self.assertEqual(len(actual), len(expected))
+            for a, b in zip(actual, expected):
+                self.assertModelValuesEqual(a, b)
+        elif isinstance(expected, float):
+            self.assertAlmostEqual(actual, expected, delta=1e-12)
+        else:
+            self.assertEqual(actual, expected)
+
     def test_every_species_culls_only_rigid_interior_faces(self):
         paths = sorted((build_models.ROOT/'models').glob('ark_*/*.bbmodel'))
         self.assertEqual(len(paths), 9)
@@ -34,7 +53,7 @@ class ModelBudgetTest(unittest.TestCase):
                     uid = cube['uuid']
                     kept = parts.get(uid)
                     if kept:
-                        self.assertEqual(dict(kept, faces=cube['faces']), cube)
+                        self.assertModelValuesEqual(dict(kept, faces=cube['faces']), cube)
                     for side, face in cube['faces'].items():
                         if kept is None or kept['faces'][side]['texture'] is None:
                             removed.add((uid, side))
@@ -42,9 +61,12 @@ class ModelBudgetTest(unittest.TestCase):
                             self.assertEqual(kept['faces'][side], face)
                 self.assertTrue(removed)
                 self.assertEqual(removed, hidden)
-                self.assertEqual(exported['animations'], original.animations)
-                self.assertEqual(exported['groups'], list(original.groups.values()))
-                source = dict(exported, elements=original.elements, outliner=[original.nodes['body']])
+                self.assertModelValuesEqual(exported['animations'], original.animations)
+                self.assertModelValuesEqual(exported['groups'], list(original.groups.values()))
+                # Render both meshes with the exact same saved coordinates.
+                full = [dict(parts[c['uuid']], faces=c['faces']) if c['uuid'] in parts else c
+                        for c in original.elements]
+                source = dict(exported, elements=full, outliner=[original.nodes['body']])
                 for view in ('front', 'side', 'perspective'):
                     box = (0, 0, 192, 144)
                     self.assertTrue(model_svg(source, {}, box, view=view) ==

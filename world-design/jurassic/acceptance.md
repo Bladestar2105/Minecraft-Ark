@@ -13,6 +13,14 @@ of the nine species separately in a modified copy of the test world.
 The aquatic test used a constructed pool. The other eight used a flat patch
 of grass. Camera distances vary. These views do not time the animation cycle.
 
+A later [Java clip gallery](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/java-animationen-273.zip)
+contains two original screenshots for each of the 44 named clips. A test
+fixture asked BetterModel 3.8.0 to play one looping clip at a time on a
+stationary carrier with the adult body scale. The tracker accepted every
+request and reported the viewer present. This isolates the model renderer.
+It does not verify natural triggers, transitions, full growth or playback
+timing. The archive includes an offline index, camera positions and hashes.
+
 The December [rendered Java observations](reports/java-client-20261212.json)
 are limited to isolated local runs. The client used the built-in renderer and
 screenshot capture with automated camera moves. Terrain-only and model-enabled
@@ -26,7 +34,7 @@ NOT RUN indicates a missing test. No row implies device sign-off.
 | Join empty vanilla test region | OBSERVED · flat lobby | NOT RUN | NOT RUN | NOT RUN |
 | Load final pack with no nearby custom entities | OBSERVED · local Java pack | NOT RUN | NOT RUN | NOT RUN |
 | One stationary custom model | OBSERVED · single land models, separate aquatic view | NOT RUN | NOT RUN | NOT RUN |
-| Each animation in isolation | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| Each animation in isolation | OBSERVED · 44 forced loops, 88 Java captures | NOT RUN | NOT RUN | NOT RUN |
 | One egg, then multiple nests | OBSERVED · 1, 8 and 32 in the site milestone | NOT RUN | NOT RUN | NOT RUN |
 | Gallimimus herd and optional Rex scene | OBSERVED · stationary retest without passenger warnings | NOT RUN | NOT RUN | NOT RUN |
 | Driver, passenger, dismount and owner rights | OBSERVED · [Triceratops with public riding enabled](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/java-triceratops-273.zip), both seating orders | NOT RUN | NOT RUN | NOT RUN |
