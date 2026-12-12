@@ -1,7 +1,11 @@
-"""Source-level candidates must preserve rig boundaries and UV padding."""
+"""Rendered geometry must preserve the rig, exterior faces and UVs."""
+import base64
+import json
 import unittest
 
+import build_models
 import model_budget as budget
+from render_previews import model_svg
 
 
 def box(uid, radius, rotation=0):
@@ -10,6 +14,42 @@ def box(uid, radius, rotation=0):
 
 
 class ModelBudgetTest(unittest.TestCase):
+    def test_every_species_culls_only_rigid_interior_faces(self):
+        paths = sorted((build_models.ROOT/'models').glob('ark_*/*.bbmodel'))
+        self.assertEqual(len(paths), 9)
+        for path in paths:
+            with self.subTest(model=path.stem):
+                original = getattr(build_models, path.stem.removeprefix('ark_'))()
+                exported = json.loads(path.read_text())
+                parts = {c['uuid']: c for c in exported['elements'] if c['type'] == 'cube'}
+                hidden = budget.enclosed_faces(original.elements, [original.nodes['body']])
+                expected = {c['uuid'] for c in original.elements
+                            if any((c['uuid'], side) not in hidden for side in build_models.SIDES)}
+                self.assertEqual(set(parts), expected)
+                self.assertEqual([c for c in exported['elements'] if c['type'] != 'cube'], original.colliders)
+                png = base64.b64decode(exported['textures'][0]['source'].split(',', 1)[1])
+                self.assertEqual(png, build_models.png_texture(original.colors, original.name))
+                removed = set()
+                for cube in original.elements:
+                    uid = cube['uuid']
+                    kept = parts.get(uid)
+                    if kept:
+                        self.assertEqual(dict(kept, faces=cube['faces']), cube)
+                    for side, face in cube['faces'].items():
+                        if kept is None or kept['faces'][side]['texture'] is None:
+                            removed.add((uid, side))
+                        else:
+                            self.assertEqual(kept['faces'][side], face)
+                self.assertTrue(removed)
+                self.assertEqual(removed, hidden)
+                self.assertEqual(exported['animations'], original.animations)
+                self.assertEqual(exported['groups'], list(original.groups.values()))
+                source = dict(exported, elements=original.elements, outliner=[original.nodes['body']])
+                for view in ('front', 'side', 'perspective'):
+                    box = (0, 0, 192, 144)
+                    self.assertTrue(model_svg(source, {}, box, view=view) ==
+                                    model_svg(exported, {}, box, view=view), view)
+
     def test_strict_enclosure_under_rotation_only_within_one_bone(self):
         outer = box('a', 2, 45)
         inner = box('b', 1)

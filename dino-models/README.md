@@ -2,6 +2,22 @@
 
 Nine original, film-inspired prehistoric animals share editable Blockbench 5 models, embedded 64×64 skin atlases and native Bedrock exports. Sloping sections shape the chest, abdomen and skull of each species.
 
+The generator keeps the complete design in memory. At export it disables
+only faces whose four corners are strictly inside an opaque sibling on the
+same bone. The minimum clearance exceeds 0.01 model units. All poses and
+growth stages transform those parts together. A completely buried cube
+is also removed from the exported outliner. Blockbench stores disabled
+faces with a null texture and the Bedrock export omits their UV entries.
+Keep this rule limited to solid, opaque designs. Open or translucent
+materials would need a separate visibility test.
+
+Run `rtk proxy python3 -m unittest discover -s dino-models -p test_model_budget.py`
+to compare the exported geometry, texture, animation, colliders and three
+rendered views per species with the original generator. The
+[measurements](../world-design/jurassic/reports/optimized-models-20261212.json)
+include both compiled packs. Regenerate the packs on a stopped server as
+described in the [upgrade procedure](../dino-items/README.md).
+
 The umber T-Rex has a broad skull, heavy brows, powerful thighs and short two-fingered arms. The sand-colored Velociraptor has a slim banded muzzle, three grasping fingers per hand and a hooked inner claw on each foot. Triceratops carries two curved brow horns and a shorter nasal horn ahead of its scalloped shield. Stegosaurus has low shoulders, high hips, alternating copper-colored plates and four splayed tail spikes. Brachiosaurus rises over tall forelimbs into a curved neck and rounded nasal crest.
 
 Pteranodon has a tapered toothless beak, swept crest and angular, copper-brown wing membranes. Dilophosaurus opens a yellow, dark-spotted fan with a red margin around its twin crests during its spit pose. The 24-block Mosasaurus has a wedge-shaped snout, paired low back scutes, four paddles and a swept vertical tail fluke. All geometry, markings and animations were made for this project.

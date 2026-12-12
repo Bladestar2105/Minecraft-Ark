@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { EventEmitter, once } from 'node:events';
 import { spawn, execFileSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, writeFile, copyFile, symlink, cp, rm } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readdir, readFile, writeFile, copyFile, symlink, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -185,7 +185,16 @@ try {
   if(!gameplay)await copyFile(`${root}dino-models/models/ark_trex/ark_trex.bbmodel`,`${directory}/plugins/BetterModel/models/shared_fixture.bbmodel`);
   if(process.env.DINO_SAVED_MODEL_WORLD)await cp(process.env.DINO_SAVED_MODEL_WORLD,`${directory}/ark`,{recursive:true});
   await mkdir(`${directory}/fixture-classes`);
-  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp', fixtureClasspath(fallback ? undefined : directory), '-d', `${directory}/fixture-classes`, ...(gameplay ? [`${plugin}src/runtime/java/de/ark/dinos/ModelGameplayFixture.java`] : [...['DinoModels', 'BetterModelAdapter', 'BetterModelCleanup', 'DinoPassengerOrder', 'BedrockSeats', 'DinoGrowth', 'DinoSizes', 'ModelBounds', 'EggAssets'].map(name => `${plugin}src/main/java/de/ark/dinos/${name}.java`), ...(!fallback?[`${plugin}src/runtime/java/de/ark/dinos/BridgeRaceProbe.java`]:[]), `${plugin}src/runtime/java/de/ark/dinos/${fallback?'ModelFallbackFixture':'ModelFixture'}.java`])]);
+  const mainJava = `${plugin}src/main/java/de/ark/dinos`;
+  const testJava = `${plugin}src/runtime/java/de/ark/dinos`;
+  const sources = gameplay ? [`${testJava}/ModelGameplayFixture.java`] :
+    (await readdir(mainJava)).filter(file => file.endsWith('.java')).sort().map(file => `${mainJava}/${file}`);
+  if (!gameplay) {
+    if (!fallback) sources.push(`${testJava}/BridgeRaceProbe.java`);
+    sources.push(`${testJava}/${fallback ? 'ModelFallbackFixture' : 'ModelFixture'}.java`);
+  }
+  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp',
+    fixtureClasspath(fallback ? undefined : directory), '-d', `${directory}/fixture-classes`, ...sources]);
   await mkdir(`${directory}/fixture-resources`);
   await copyFile(`${plugin}src/main/resources/egg-assets.properties`,`${directory}/fixture-resources/egg-assets.properties`);
   let fixtureYaml = 'name: ModelFixture\nversion: 1.0.0\nmain: de.ark.dinos.ModelFixture\napi-version: \'26.3\'\ndepend: [BetterModel, packetevents, GeyserModelEngine]\ncommands:\n  dm: {}\n';

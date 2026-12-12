@@ -1,6 +1,17 @@
 # Modellprüfung vom 12. Dezember 2026
 
-## Aktueller Paketstand
+## Optimierte Modelle
+
+Der [anschließende Vergleich](optimized-models-20261212.json) dokumentiert
+die ausgelieferte Optimierung. Die neun Tiere haben zusammen 499 verdeckte
+Flächen weniger. Darin enthalten sind elf vollständig verdeckte Würfel.
+Die Spalten in der Tabelle unten beschreiben den Ausgangsstand. In den
+aktuellen BBModels sind 433 weitere Innenflächen über eine leere
+Texturreferenz deaktiviert. `model_budget.py` zählt sie als `disabled_faces`.
+Die Geometrie der acht Nester, alle Texturen und die Animationsschlüssel
+bleiben unverändert. Das Java-Paket nutzt weiterhin beide Spielermodule.
+
+## Paketstand vor der Geometrieoptimierung
 
 Im [Wiederholungstest](packages-20261212.json) mit Paper 26.3 Build 273 und
 BetterModel 3.8.0 sank die ZIP-Größe von 1.953.422 auf 1.028.787 Bytes.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native scene checks in a fresh loopback world, using a protocol777 client.
 
-No models, rendered Java/Bedrock clients or console devices are used. The tame
+Models are opt-in. No rendered Java/Bedrock clients or console devices are used. The tame
 finisher uses explicitly primed feeding progress; real feed cooldown timing is
 outside this scene-lifetime check. Never install EncounterFixture on a server.
 """
@@ -15,13 +15,36 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter"
-DEFAULT_PLUGIN_SHA256 = "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
+DEFAULT_PLUGIN_SHA256 = "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6"
+
+
+def install_model_plugins(source, plugins):
+    """Use only the pinned Java stack. Never copy a server or a stale model cache."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from install_plugins import dino_model_files
+    pins = {entry.get("project"): entry for entry in json.loads((ROOT / "dependencies-runtime.json").read_text())}
+    checksums = {}
+    for project in ("bettermodel", "packetevents", "geyser-model-engine", "geyser-utils-spigot"):
+        pin = pins[project]
+        name = pin["name"]
+        data = (source / name).read_bytes()
+        checksums[name] = hashlib.sha256(data).hexdigest()
+        if checksums[name] != pin["sha256"]:
+            raise ValueError(f"Unexpected model plugin hash for {name}")
+        (plugins / name).write_bytes(data)
+    for name, data in dino_model_files(ROOT):
+        if name.startswith("data/plugins/BetterModel/"):
+            path = plugins / name.removeprefix("data/plugins/")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+    return checksums
 
 
 def main():
@@ -34,9 +57,12 @@ def main():
     parser.add_argument("--output", type=Path, default=os.environ.get("SCENE_TEST_OUTPUT", tempfile.gettempdir()))
     parser.add_argument("--chase-only", action="store_true", help="Observe the whole unchanged encounter; require real chase/flee and automatic cleanup")
     parser.add_argument("--jurassic-plugin", type=Path, help="Run --chase-only on a fresh ArkJurassic world with player-loaded chunks")
+    parser.add_argument("--model-plugins", type=Path, help="Directory of pinned BetterModel, PacketEvents, GeyserModelEngine and GeyserUtils JARs for a protocol 777 chase")
     parser.add_argument("--far-spectator", action="store_true", help="Keep the only Survival spectator 200 blocks south of the scene center")
     parser.add_argument("--lazy-chunks", action="store_true", help="Use player view20/simulation3 with no fixture tickets; require loaded non-ticking refusal")
     args = parser.parse_args()
+    if args.model_plugins and not args.jurassic_plugin:
+        parser.error("--model-plugins requires --chase-only and --jurassic-plugin")
     if args.jurassic_plugin and (not args.chase_only or args.far_spectator or args.lazy_chunks):
         parser.error("--jurassic-plugin requires --chase-only with the viewer at world spawn")
     if args.far_spectator and not args.chase_only:
@@ -77,6 +103,10 @@ def main():
                                  "Fresh ArkJurassic world. No model rendering, visual acceptance or adoption tests.",
                                  "One invulnerable Survival viewer. Wild spawning disabled. Shared limits 12/12."]
         (plugins / "ArkJurassic.jar").write_bytes(terrain_bytes)
+    if args.model_plugins:
+        report["model_plugins"] = install_model_plugins(args.model_plugins, plugins)
+        report["limitations"][1] = "Fresh ArkJurassic terrain with Java model packets. No visual acceptance or adoption tests."
+        report["limitations"].append("A second Creative observer leaves the world during ALERT.")
     jdk = args.java_home.resolve() / "bin"
     java = jdk / "java"
     report["java_version"] = subprocess.run([str(java), "-version"], capture_output=True, text=True, check=True).stderr
@@ -118,7 +148,7 @@ def main():
     (directory / "config").mkdir()
     (directory / "config/paper-world-defaults.yml").write_text("chunks:\n  delay-chunk-unloads-by: 0s\n")
     rcon = runtime.Rcon(rcon_port, password)
-    server = client = log = client_log = None
+    server = client = observer = log = client_log = None
     started = time.monotonic()
 
     def save():
@@ -166,6 +196,27 @@ def main():
         # Spawn envelopes extend into adjacent chunks, which may load after the centers.
         current = json.loads(command("encounterfixture lazycheck"))
         return current if all(point["clear"] for point in current["lazy_checks"]) else False
+
+    def check_model_packets(player, filename, report_key, carriers):
+        command(f'minecraft:tellraw {player} {{"text":"ark-scene-finished"}}')
+
+        def wire_snapshot():
+            for line in (directory / filename).read_bytes().splitlines(keepends=True):
+                if line.startswith(b"WIRE ") and line.endswith(b"\n"):
+                    return json.loads(line[5:])
+
+        wire = wait(wire_snapshot, 5)
+        mounts = [row for row in wire["mounts"] if row["vehicle"] in carriers]
+        displays = {item for row in mounts for item in row["passengers"]}
+        report[report_key] = mounts
+        check(f"{player} saw all nine native actors carry model displays",
+              {row["vehicle"] for row in mounts if row["passengers"]} == carriers)
+        check(f"{player} received no passenger update for an unknown scene actor", all(row["known"] for row in mounts),
+              [row for row in mounts if not row["known"]])
+        check(f"{player} unpaired all nine models before removing their carriers",
+              {row["vehicle"] for row in mounts if not row["passengers"]} == carriers)
+        check(f"{player} retained no scene carrier or display",
+              not (carriers | displays).intersection(wire["visible"]), len(displays))
 
     try:
         log = (directory / "console.log").open("wb")
@@ -228,9 +279,15 @@ def main():
         refusal = command("dinos scene start")
         check("No-viewer start refused without actors", "survival spectator" in refusal and not status()["actor_ids"], refusal)
         client_log = (directory / "client.log").open("wb")
-        client = subprocess.Popen(["node", str(HERE / "client.mjs"), str(port), str(view_distance)], stdin=subprocess.PIPE, stdout=client_log, stderr=client_log)
+        client_args = ["node", str(HERE / "client.mjs"), str(port), str(view_distance)]
+        if args.model_plugins:
+            client_args.append("--watch-mounts")
+        client = subprocess.Popen(client_args, stdin=subprocess.PIPE, stdout=client_log, stderr=client_log)
         wait(lambda: b"JOINED" in (directory / "client.log").read_bytes())
         command("encounterfixture join SceneNative" + (" 200" if args.far_spectator else ""))
+        if args.model_plugins:
+            # The normal spawn is outside the Rex's tracking range.
+            command("minecraft:execute in minecraft:jurassic_archipelago run minecraft:tp SceneNative 8205.5 80 3026.5 -142 -3")
         if args.far_spectator:
             spectator = status()["spectators"]
             check("Only spectator is Survival and 200 blocks from scene center", len(spectator) == 1
@@ -275,6 +332,13 @@ def main():
                 foreign = [row for sample in report["samples"] for row in sample["entities"] if row["uuid"] == foreign_id]
                 return dict(persistent=bool(foreign) and all(row["persistent"] for row in foreign),
                             max_displacement=max((math.hypot(row["x"] - foreign_start["x"], row["z"] - foreign_start["z"]) for row in foreign), default=0))
+        if args.model_plugins:
+            with (directory / "observer.log").open("wb") as observer_log:
+                observer = subprocess.Popen([*client_args, "SceneGuest"], stdin=subprocess.PIPE, stdout=observer_log, stderr=observer_log)
+            wait(lambda: b"JOINED" in (directory / "observer.log").read_bytes())
+            command("gamemode creative SceneGuest")
+            command("minecraft:execute in minecraft:jurassic_archipelago run minecraft:tp SceneGuest 8205.5 80 3026.5 -142 -3")
+            wait(lambda: status()["players"] == 2)
         check("Fresh encounter starts", "GRAZING" in command("dinos scene start"))
         initial = status()
         actor_ids = set(initial["actor_ids"])
@@ -288,6 +352,9 @@ def main():
         check("Active start cannot duplicate actors", "Already active" in command("dinos scene start") and len(status()["actor_ids"]) == 9)
         wait(lambda: status()["phase"] == "ALERT", 8)
         check("Real scheduler advances GRAZING to ALERT")
+        if args.model_plugins:
+            command("minecraft:execute in minecraft:overworld run minecraft:tp SceneGuest 6.5 -60 7.5")
+            check("Only the Survival viewer remains on Nublar", status()["players"] == 1)
         wait(lambda: status()["phase"] == "RUNNING", 5)
         check("Real scheduler advances ALERT to RUNNING")
         if args.chase_only:
@@ -355,6 +422,10 @@ def main():
             print("Chase measurements: " + json.dumps(metrics), flush=True)
             finished = entities(observations[-1])
             check("Whole scene naturally removes every unowned actor", all(uuid not in finished for uuid in actor_ids))
+            if args.model_plugins:
+                carriers = {row["native_id"] for row in actors}
+                check_model_packets("SceneNative", "client.log", "scene_mounts", carriers)
+                check_model_packets("SceneGuest", "observer.log", "observer_mounts", carriers)
             released = status() if args.jurassic_plugin else json.loads(command("encounterfixture release"))
             check("Full chase leaves no plugin or permanent tickets", not released["plugin_tickets"] and released["forced_chunks"] == 0)
             check("Rex actually reaches Gallimimus flight range", metrics["min_pair_distance"] is not None and metrics["min_pair_distance"] < 56, metrics)
@@ -425,6 +496,8 @@ def main():
         report["failure"] = type(error).__name__ + ": " + str(error)
         raise
     finally:
+        if observer is not None:
+            observer.terminate(); observer.wait(timeout=10)
         if client is not None:
             client.terminate(); client.wait(timeout=10)
         if server is not None and server.poll() is None:

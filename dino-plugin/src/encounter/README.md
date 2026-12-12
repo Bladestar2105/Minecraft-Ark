@@ -13,7 +13,7 @@ python3 dino-plugin/encounter-runtime-test.py \
   --output output/scene-checks
 ```
 
-The default expected ArkDinos SHA256 is the reviewed `7ce3c3ad…` build. Testing a
+The default expected ArkDinos SHA256 is the reviewed `652dbfec…` build. Testing a
 different candidate requires an explicit `--plugin-sha256` value, which is
 recorded with the actual JAR hash.
 
@@ -93,3 +93,18 @@ The same chase and cleanup checks apply. The test also requires native paths for
 all nine actors and rejects any observed plugin or forced chunk tickets, including
 fixture tickets. This run omits the flat-world population, foreign-tag and tame
 fixtures. Its report records the generator JAR hash and independent world UUID.
+
+### Model packet order on the generated terrain
+
+Add `--model-plugins /path/to/verified/plugins` to the generated-terrain
+command. The directory must contain the pinned BetterModel, PacketEvents,
+patched GeyserModelEngine and GeyserUtils Spigot JARs with their filenames
+from `dependencies-runtime.json`. Their hashes are verified before startup.
+The installer reads the model inputs from the checkout.
+
+One Survival viewer follows the whole encounter. A Creative viewer leaves
+for the Overworld at the alert. Each protocol client records entity IDs in
+the order received. Both must see all nine models, receive passenger updates
+only for known carriers and retain no scene carriers or mounted displays at
+the end. The same test also checks normal cleanup on the server. These
+are Java protocol observations, independent of the rendered client tests.

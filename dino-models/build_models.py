@@ -55,6 +55,69 @@ def png_texture(colors,species=None):
         rows.append(row)
     return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>2I5B',64,64,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
 
+# Corner indices in vertices().
+FACES = dict(north={0, 1, 2, 3}, south={4, 5, 6, 7}, west={0, 3, 4, 7},
+             east={1, 2, 5, 6}, up={2, 3, 6, 7}, down={0, 1, 4, 5})
+
+
+def enclosed_faces(cubes, outliner):
+    """Four corners strictly inside one rigid sibling imply the entire planar face is inside."""
+    points = {c['uuid']: vertices(c) for c in cubes}
+    hidden = set()
+
+    def visit(group):
+        siblings = []
+        for child in group['children']:
+            if isinstance(child, dict):
+                visit(child)
+            elif child in points:
+                siblings.append(child)
+        for cube in siblings:
+            # Project into the three orthogonal edge directions of the rotated box.
+            corners = points[cube]
+            origin = corners[0]
+            axes = []
+            for index in (1, 3, 4):
+                edge = [v - o for v, o in zip(corners[index], origin)]
+                length = math.hypot(*edge)
+                axes.append(([v / length for v in edge], length))
+
+            def inside(point):
+                x, y, z = (v - o for v, o in zip(point, origin))
+                return all(.01 < x*a + y*b + z*c < length - .01
+                           for (a, b, c), length in axes)
+
+            for other in siblings:
+                if other != cube:
+                    covered = {i for i, p in enumerate(points[other]) if inside(p)}
+                    hidden.update((other, side) for side, face in FACES.items() if face <= covered)
+
+    for node in outliner:
+        if isinstance(node, dict):
+            visit(node)
+    return hidden
+
+
+def visible_geometry(cubes, nodes):
+    """Prune the exported mesh without modifying the editable design or its rig."""
+    hidden = enclosed_faces(cubes, [nodes['body']])
+    removed = {c['uuid'] for c in cubes if all((c['uuid'], side) in hidden for side in SIDES)}
+    elements = []
+    for cube in cubes:
+        uid = cube['uuid']
+        if uid not in removed:
+            faces = {side: dict(face, texture=None) if (uid, side) in hidden else face
+                     for side, face in cube['faces'].items()}
+            elements.append(dict(cube, faces=faces))
+
+    def filtered(node):
+        return dict(node, children=[filtered(child) if isinstance(child, dict) else child
+                                    for child in node['children']
+                                    if isinstance(child, dict) or child not in removed])
+
+    return elements, [filtered(nodes['body'])]
+
+
 class Model:
     def __init__(self,name,label,colors,description):
         self.name=name;self.label=label;self.colors=colors;self.description=description
@@ -216,7 +279,8 @@ class Model:
         self.animate('attack',.75,tracks,loop='once')
     def export(self):
         out=ROOT/'models'/self.name;out.mkdir(parents=True,exist_ok=True);tex=png_texture(self.colors,self.name)
-        m=dict(meta=dict(format_version='5.0',model_format='free',box_uv=False),name=self.name,model_identifier=self.name,resolution=dict(width=64,height=64),elements=self.elements+self.colliders,groups=list(self.groups.values()),outliner=[self.nodes['body']],textures=[dict(name=self.name+'.png',id='0',uuid=ident(self.name+'/texture'),width=64,height=64,uv_width=64,uv_height=64,source='data:image/png;base64,'+base64.b64encode(tex).decode())],animations=self.animations)
+        elements,outliner=visible_geometry(self.elements,self.nodes)
+        m=dict(meta=dict(format_version='5.0',model_format='free',box_uv=False),name=self.name,model_identifier=self.name,resolution=dict(width=64,height=64),elements=elements+self.colliders,groups=list(self.groups.values()),outliner=outliner,textures=[dict(name=self.name+'.png',id='0',uuid=ident(self.name+'/texture'),width=64,height=64,uv_width=64,uv_height=64,source='data:image/png;base64,'+base64.b64encode(tex).decode())],animations=self.animations)
         (out/(self.name+'.bbmodel')).write_text(json.dumps(m,indent=2)+'\n');(out/(self.name+'.png')).write_bytes(tex)
         # Mirror X and rotation X/Y like Blockbench's official Bedrock codec.
         bones=[]
@@ -224,10 +288,11 @@ class Model:
             parent=next((p for p,n in self.nodes.items() if self.nodes[name] in n['children']),None)
             b=dict(name=name,pivot=[-g['origin'][0],*g['origin'][1:]],cubes=[])
             if parent:b['parent']=parent
-            for c in self.elements:
+            for c in elements:
                 if c['uuid'] not in self.nodes[name]['children']:continue
                 a,t=c['from'],c['to'];rot=c['rotation'];uv={}
                 for s in SIDES:
+                    if c['faces'][s]['texture'] is None:continue
                     u,v,u2,v2=c['faces'][s]['uv']
                     uv[s]=dict(uv=[u2,v2],uv_size=[u-u2,v-v2]) if s in ['up','down'] else dict(uv=[u,v],uv_size=[u2-u,v2-v])
                 q=dict(origin=[-t[0],a[1],a[2]],size=[t[i]-a[i] for i in range(3)],uv=uv)
@@ -259,7 +324,7 @@ class Model:
             if a.get('anim_time_update'):animations[a['name']]['anim_time_update']=a['anim_time_update']
         (out/(self.name+'.animation.json')).write_text(json.dumps(dict(format_version='1.8.0',animations=animations),indent=2)+'\n')
         (out/'config.json').write_text(json.dumps(dict(head_rotation=True,material='entity_alphatest_change_color_one_sided',blend_transition=True,binding_bones={self.name:['*']},anim_textures={},texture_materials={},disable_part_visibility=True),indent=2)+'\n')
-        design=dict(name=self.name,label=self.label,palette=self.colors,description=self.description,ground_parts=self.feet,leg_bones=self.legs,walk_stride_blocks=self.walk_stride_blocks,cubes=len(self.elements),bones=len(self.groups))
+        design=dict(name=self.name,label=self.label,palette=self.colors,description=self.description,ground_parts=self.feet,leg_bones=self.legs,walk_stride_blocks=self.walk_stride_blocks,cubes=len(elements),bones=len(self.groups))
         if self.name=='ark_gallimimus':design.update(run_stride_blocks=self.run_stride_blocks,native_carrier='SNIFFER',rideable=True,diet='herbivore',ecology='loose_herd')
         if self.name=='ark_mosasaurus':design.update(aquatic=True,swim_stride_blocks=self.walk_stride_blocks,native_carrier='DOLPHIN',native_collision_scale=4,rideable=False,mouth_anchor_blocks=[0,1.0625,-9.4375])
         (out/'design.json').write_text(json.dumps(design,indent=2)+'\n')
@@ -828,5 +893,5 @@ def mosasaurus():
 if __name__=='__main__':
     models=[trex(),triceratops(),stegosaurus(),brachiosaurus(),velociraptor(),gallimimus(),pteranodon(),dilophosaurus(),mosasaurus()]
     for m in models:
-        m.export();print(m.name,len(m.elements),'cubes',len(m.groups),'bones')
+        result=m.export();print(m.name,len(result['elements'])-len(m.colliders),'cubes',len(m.groups),'bones')
     (ROOT/'LICENSE.txt').write_text('Original dinosaur geometry, textures, animations and preview generators: CC0 1.0 Universal.\nhttps://creativecommons.org/publicdomain/zero/1.0/\nCreated for this project, 2026-11-07. No third-party dinosaur assets.\n')

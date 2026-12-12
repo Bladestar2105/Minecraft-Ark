@@ -6,7 +6,66 @@ The source dependency pins were refreshed. The November measurements below descr
 generator. Use the December files together. A November save fails version and
 hash validation with the new generator.
 
-## Package refresh after the reference run
+## Optimized assets and viewer cleanup
+
+The [model update](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/jurassic-models-2026-12-12)
+uses the same generator and survey save as the original site milestone.
+Use ArkDinos SHA-256 `652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6`
+with its matching model inputs and packs. The version label alone is ambiguous.
+The [measurement file](reports/optimized-models-20261212.json) records the
+exact binaries, baseline, model counts, cache observations and control runs.
+
+All nine species retain the same animation data, bones, embedded skins and
+collision shapes. The optimized exports have 1,751 cubes and 10,073 faces,
+down from 1,762 and 10,572. The compiled Java pack removes 499 faces and
+11 whole cubes. The Bedrock pack removes 998 faces and 22 cubes across
+normal and tinted geometry. The Java ZIP is 1,949,898 bytes, down from
+1,953,422 with the same optional player modules. No FPS gain is inferred.
+
+The offline renderer produced 704 identical image pairs at 320 × 240.
+For each of 44 clips, the comparison sampled 0%, 25%, 50% and 75% of the
+duration from the front, side and two opposite diagonal views. The
+[17 separate client pairs](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/modellvergleich.html)
+used fixed camera positions, an isolated grass patch or a pool and the
+same earlier ArkDinos build (`7ce3c3ad`) on both sides. A repeat pool
+session captured a full Mosasaurus. Movement, light and clouds vary.
+
+On the earlier build the protocol client saw nine empty passenger messages
+after removal of their native carriers. Unpairing on ordinary tracking
+loss fixed that path. A second observer still saw nine stale messages
+during a world change. The final adapter also unpairs a departing viewer
+before a cross-world teleport. On the final JAR the two-viewer test passed
+31 checks in 440 ticks. Neither client retained any of the nine carriers
+or 97 displays. A separate stationary rendered run reached cooldown without
+the passenger warnings. The ordinary lifecycle and controlled-contact
+tests passed 23 and 11 checks respectively.
+
+For the Java cache check a new isolated client profile connected to the
+same loopback server three times, restarting the client each time. The
+first start downloaded the required pack once. The next two needed no HTTP
+request and retained a byte-identical file. The client rendered Gallimimus
+each time. Offline profile and Realms authentication were unavailable.
+These observations do not cover Bedrock caches or physical consoles.
+
+In the [two-rider Triceratops trial](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/java-triceratops-273.zip),
+the rendered Java owner and a protocol guest exchanged roles on a flat
+test area with public riding enabled. The two rides covered 7.2 and 9.9
+blocks. At rest the seats were 1.2 blocks apart. The passenger could
+dismount alone. When the driver dismounted first, both riders were released.
+The front rider partly obstructed the rear rider's first-person view.
+The fixture set ownership and permissions directly. This did not test
+the menu, private riding restrictions or mounted world changes.
+
+An independent Multiverse trial used ArkAtlas and ArkJurassic in a private
+copy with three inventory groups and test portals. One non-operator protocol
+player completed 16 crossings, a denied permission check, rejoining and a
+death with respawn on Nublar. Survival, Creative and Jurassic retained
+separate items, Ender chests and experience. Map IDs 0 and 1 remained tied
+to Survival and Jurassic across restarts. The trial used a test image for
+the existing map. Multiverse logged a warning when probing the generator
+with an unrelated world name. See the [integration notes and measurements](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/multiverse-273.zip).
+
+## Earlier package refresh after the reference run
 
 [The new package report](reports/packages-20261212.json) records the current
 artifacts separately from the original terrain and camera measurements.
@@ -93,7 +152,8 @@ channel and a shallow bend near the Sorna crane. The regenerated save keeps
 these channels open. In a separate copy a rendered Java player boarded a
 vanilla oak boat at X −3867.5, Z 10800.5. Automated forward input moved the
 boat past Z 10909 and the player coasted to Z 10913.90. This verifies the
-short Muerta exit. No second rider or open-sea crossing was tested.
+short Muerta exit. A [separate single-player boat run](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-sites-2026-12-12/java-sorna-tacano-273.zip)
+later covered 991.2 blocks between Sorna and Tacaño.
 
 ### Chase and rendered observations
 
@@ -117,15 +177,16 @@ chunks, test players and animals are excluded from the delivered archives.
 
 The moving herd and Rex sessions logged 12 and 13 passenger updates for
 unknown vehicles respectively. A stationary control logged nine at removal,
-with no rider involved. Rendering continued. The responsible packet sequence
-remains unconfirmed. Keep this finding separate from the earlier GeyserUtils
-property issue. No Bedrock client or physical console was used.
+with no rider involved. Rendering continued. The later packet checks and
+cleanup fix are described above. This observation was separate from the
+earlier GeyserUtils property issue. No Bedrock client or physical console was used.
 
 The [model audit](reports/model-budget-20261212.md) covers all nine species,
 all eight placed eggs and both pack formats. The proposed changes to textures,
-geometry and keyframes are experiments. The delivered models remain unchanged.
+geometry and keyframes were experiments at this stage. Only the removal
+of enclosed geometry was adopted in the subsequent model update.
 
-### Remaining acceptance
+### Acceptance remaining at the original site milestone
 
 Pending work includes film comparison, interior and path playthroughs, travel
 between all islands, inventory/portal/respawn validation in a production-like

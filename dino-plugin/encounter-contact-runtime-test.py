@@ -22,7 +22,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter-contact"
 BASE = ROOT / "dino-plugin/src/encounter"
-EXPECTED = "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
+EXPECTED = "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6"
 
 
 def sha(path):

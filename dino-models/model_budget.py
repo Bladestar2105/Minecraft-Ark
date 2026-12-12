@@ -2,53 +2,11 @@
 from collections import defaultdict
 from fractions import Fraction
 import json
-import math
 from pathlib import Path
 
-from build_models import vertices
+from build_models import FACES, enclosed_faces
 
 ROOT = Path(__file__).resolve().parent
-# Corner indices in build_models.vertices.
-FACES = dict(north={0, 1, 2, 3}, south={4, 5, 6, 7}, west={0, 3, 4, 7},
-             east={1, 2, 5, 6}, up={2, 3, 6, 7}, down={0, 1, 4, 5})
-
-
-def enclosed_faces(cubes, outliner):
-    """Four corners strictly inside one rigid sibling imply the entire planar face is inside."""
-    points = {c['uuid']: vertices(c) for c in cubes}
-    hidden = set()
-
-    def visit(group):
-        siblings = []
-        for child in group['children']:
-            if isinstance(child, dict):
-                visit(child)
-            elif child in points:
-                siblings.append(child)
-        for cube in siblings:
-            # Project into the three orthogonal edge directions of the rotated box.
-            corners = points[cube]
-            origin = corners[0]
-            axes = []
-            for index in (1, 3, 4):
-                edge = [v - o for v, o in zip(corners[index], origin)]
-                length = math.hypot(*edge)
-                axes.append(([v / length for v in edge], length))
-
-            def inside(point):
-                x, y, z = (v - o for v, o in zip(point, origin))
-                return all(.01 < x*a + y*b + z*c < length - .01
-                           for (a, b, c), length in axes)
-
-            for other in siblings:
-                if other != cube:
-                    covered = {i for i, p in enumerate(points[other]) if inside(p)}
-                    hidden.update((other, side) for side, face in FACES.items() if face <= covered)
-
-    for node in outliner:
-        if isinstance(node, dict):
-            visit(node)
-    return hidden
 
 
 def linear_candidates(keys):
@@ -110,11 +68,12 @@ def measure(path):
     model = json.loads(path.read_text(encoding='utf-8'))
     cubes = [c for c in model['elements'] if c['type'] == 'cube']
     hidden = enclosed_faces(cubes, model['outliner'])
-    tiles = {(c['uuid'], side): face['uv'] for c in cubes for side, face in c['faces'].items()}
+    tiles = {(c['uuid'], side): face['uv'] for c in cubes for side, face in c['faces'].items() if face['texture'] is not None}
     tracks = [t['keyframes'] for a in model['animations'] for t in a['animators'].values()]
     w, h = model['resolution']['width'], model['resolution']['height']
     result = dict(cubes=len(cubes), bones=len(model['groups']), faces=len(tiles),
-                  enclosed_faces=len(hidden), fully_enclosed_cubes=sum(
+                  disabled_faces=sum(len(c['faces']) for c in cubes) - len(tiles),
+                  enclosed_faces=len(hidden.intersection(tiles)), fully_enclosed_cubes=sum(
                       all((c['uuid'], side) in hidden for side in FACES) for c in cubes),
                   uv_texels=uv_area(tiles.values()), texture_texels=w*h,
                   keys=sum(map(len, tracks)), linear_candidates=sum(map(linear_candidates, tracks)))

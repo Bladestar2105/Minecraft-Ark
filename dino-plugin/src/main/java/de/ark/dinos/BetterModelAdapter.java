@@ -18,6 +18,7 @@ import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.protocol.teleport.RelativeFlag;
 import com.github.retrooper.packetevents.util.Vector3d;
+import io.papermc.paper.event.player.PlayerUntrackEntityEvent;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.event.ModelEventListener;
 import kr.toxicity.model.api.event.PluginEndReloadEvent;
@@ -50,10 +51,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -782,6 +785,33 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
                 plugin.getLogger().warning("Dinosaur animation unavailable: " + error.getMessage());
             }
         }
+    }
+
+    // A cross-world teleport resets the client's entity list before normal untracking.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void changingWorld(PlayerTeleportEvent event) {
+        if (event.getTo() == null || event.getFrom().getWorld() == event.getTo().getWorld()) return;
+        if (plugin instanceof ArkDinos dinos) {
+            for (Mob actor : dinos.sceneActors(event.getFrom().getWorld())) unpairSceneModel(actor, event.getPlayer());
+        }
+    }
+
+    // Paper untracks a viewer before sending the native remove packet. BetterModel
+    // must restore that viewer's passenger list while the carrier is still known.
+    @EventHandler
+    public void untrack(PlayerUntrackEntityEvent event) {
+        unpairSceneModel(event.getEntity(), event.getPlayer());
+    }
+
+    private void unpairSceneModel(Entity entity, Player viewer) {
+        Model model = models.get(entity.getUniqueId());
+        if (model == null || model.tracker == null || !entity.getScoreboardTags().contains(DinoEncounter.TAG)) return;
+        BetterModel.registry(entity.getUniqueId()).ifPresent(registry -> {
+            if (registry.trackers().size() == 1 && registry.tracker(model.name) == model.tracker
+                    && registry.isSpawned(viewer.getUniqueId())) {
+                registry.remove(BukkitAdapter.adapt(viewer));
+            }
+        });
     }
 
     void unload(Entity entity) {

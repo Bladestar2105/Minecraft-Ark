@@ -1,6 +1,6 @@
 """Small asset checks: references, geometry parity, rest grounding and species features."""
 import base64, hashlib, json, math, struct, zlib
-from build_models import ROOT, vertices
+from build_models import ROOT, vertices, enclosed_faces
 
 expected={'ark_trex','ark_triceratops','ark_stegosaurus','ark_brachiosaurus','ark_velociraptor','ark_pteranodon','ark_dilophosaurus','ark_mosasaurus','ark_gallimimus'}
 assert {p.name for p in (ROOT/'models').iterdir() if p.is_dir()}==expected
@@ -10,6 +10,7 @@ for name in sorted(expected):
     geo=json.loads((p/(name+'.geo.json')).read_text())['minecraft:geometry'][0];anims=json.loads((p/(name+'.animation.json')).read_text())['animations']
     cubes=[e for e in m['elements'] if e['type']=='cube'];colliders=[e for e in m['elements'] if e['type']=='bounding_box'];groups={g['name']:g for g in m['groups']};bones={g['name']:g for g in geo['bones']}
     assert len(cubes)==design['cubes']==sum(len(b['cubes']) for b in bones.values())
+    hidden=enclosed_faces(cubes,m['outliner'])
     assert len(groups)==design['bones']==len(bones)
     assert len({c['name'] for c in cubes})==len(cubes) and len({c['uuid'] for c in cubes})==len(cubes)
     assert set(groups)==set(bones)
@@ -36,10 +37,13 @@ for name in sorted(expected):
             assert q['size']==[b-a for a,b in zip(c['from'],c['to'])]
             if any(c['rotation']):assert q['rotation']==[-c['rotation'][0],-c['rotation'][1],c['rotation'][2]] and q['pivot']==[-c['origin'][0],*c['origin'][1:]]
             assert set(c['faces'])=={'north','south','west','east','up','down'}
-            assert all(f['texture']==0 for f in c['faces'].values())
+            visible={side for side in c['faces'] if (c['uuid'],side) not in hidden}
+            assert visible and set(q['uv'])==visible, 'Missing exterior or redundant interior face'
             for side,face in c['faces'].items():
+                assert face['texture']==(0 if side in visible else None)
                 u,v,u2,v2=face['uv']
                 assert all(0<=n<=64 for n in (u,v,u2,v2)) and u!=u2 and v!=v2,'Invalid UV rectangle'
+                if side not in visible:continue
                 wanted={'uv':[u2,v2],'uv_size':[u-u2,v-v2]} if side in ['up','down'] else {'uv':[u,v],'uv_size':[u2-u,v2-v]}
                 assert q['uv'][side]==wanted,'Bedrock face rectangle differs from source'
     points=[v for c in cubes for v in vertices(c)];minimum=min(v[1] for v in points)
@@ -91,7 +95,8 @@ for name in sorted(expected):
     assert all(pixels[y*257+1+x*4+3]==255 for y in range(64) for x in range(64))
     for cube in cubes:
         if cube['name'].startswith(('eye_','pupil_')):continue
-        face=cube['faces']['north'];u,v,u2,v2=map(int,face['uv'])
+        face=next(f for f in cube['faces'].values() if f['texture']==0)
+        u,v,u2,v2=map(int,face['uv'])
         sampled={pixels[y*257+1+x*4:y*257+4+x*4] for y in range(min(v,v2),max(v,v2)) for x in range(min(u,u2),max(u,u2))}
         assert len(sampled)>=4,'Skin/horn faces need actual texture variation: '+name+'/'+cube['name']
     assert len({tuple(f['uv']) for c in cubes for f in c['faces'].values()})>12,'All faces share flat palette swatches'

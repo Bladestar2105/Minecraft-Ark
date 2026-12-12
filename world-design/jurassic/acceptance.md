@@ -1,5 +1,12 @@
 # Jurassic archipelago: acceptance protocol
 
+The [latest model and cache measurements](reports/optimized-models-20261212.json)
+supplement the earlier observations. A separate protocol-only Multiverse
+trial covered 16 portal crossings, inventory and Ender chest groups, map
+identity, a permission denial, restarts and respawn. The two-viewer Java
+packet test covered ordinary cleanup and the departure of a Creative guest
+for another world. The table counts only rendered observations.
+
 The [package refresh](reports/packages-20261212.json) adds single-model
 observations on Java 26.3 with Paper build 273. A Creative viewer saw each
 of the nine species separately in a modified copy of the test world.
@@ -20,13 +27,13 @@ NOT RUN indicates a missing test. No row implies device sign-off.
 | Load final pack with no nearby custom entities | OBSERVED · local Java pack | NOT RUN | NOT RUN | NOT RUN |
 | One stationary custom model | OBSERVED · single land models, separate aquatic view | NOT RUN | NOT RUN | NOT RUN |
 | Each animation in isolation | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| One egg, then multiple nests | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Gallimimus herd and optional Rex scene | OBSERVED · cleanup warnings | NOT RUN | NOT RUN | NOT RUN |
-| Driver, passenger, dismount and owner rights | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| One egg, then multiple nests | OBSERVED · 1, 8 and 32 in the site milestone | NOT RUN | NOT RUN | NOT RUN |
+| Gallimimus herd and optional Rex scene | OBSERVED · stationary retest without passenger warnings | NOT RUN | NOT RUN | NOT RUN |
+| Driver, passenger, dismount and owner rights | OBSERVED · [Triceratops with public riding enabled](https://github.com/Bladestar2105/Minecraft-Ark/releases/download/jurassic-models-2026-12-12/java-triceratops-273.zip), both seating orders | NOT RUN | NOT RUN | NOT RUN |
 | Death, respawn and correct inventory/world | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| World change, reconnect and repeated join | OBSERVED · world change only | NOT RUN | NOT RUN | NOT RUN |
-| Cold pack cache, then warm cache | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Fast movement and inter-island travel | OBSERVED · teleports and short Muerta boat exit | NOT RUN | NOT RUN | NOT RUN |
+| World change, reconnect and repeated join | OBSERVED · three Java launches on the same local server | NOT RUN | NOT RUN | NOT RUN |
+| Cold pack cache, then warm cache | OBSERVED · one local HTTP download followed by two cached joins | NOT RUN | NOT RUN | NOT RUN |
+| Fast movement and inter-island travel | OBSERVED · teleports, Muerta channel, 991.2-block Sorna–Tacaño crossing | NOT RUN | NOT RUN | NOT RUN |
 | Five Gallimimus scene camera views | OBSERVED · terrain only | NOT RUN | NOT RUN | NOT RUN |
 
 A Java protocol bot can establish connectivity and server behavior. It cannot

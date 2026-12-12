@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-12",
+  "baseline_commit": "a40b079996b24e873e87bcffce50a9f89955f95c",
+  "server": "Paper 26.3-273-main@f9a9898",
+  "java": "Temurin 25.0.5+8",
+  "arkdinos_sha256": "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6",
+  "versions": {
+    "betterModel": "3.8.0",
+    "bridge": "1.0.10+task-publication",
+    "geyser": "2.12.2-b1333",
+    "packetEvents": "2.15.0",
+    "extension": "1.0.10"
+  },
+  "assets": [
+    {
+      "model": "ark_brachiosaurus",
+      "bbmodel_before_sha256": "f9f0d9ef96edc0d6faad8260d5a11e7f943ce641faf3b4fa40800ce2a7cbb92e",
+      "bbmodel_after_sha256": "48b011e5442894140480d588f272b5736273a382c2788d4a57d875f6a28d96c8",
+      "before_cubes": 127,
+      "after_cubes": 126,
+      "faces_removed": 47,
+      "compared": 48
+    },
+    {
+      "model": "ark_dilophosaurus",
+      "bbmodel_before_sha256": "b00918ca8d56cb1997832fed8c77ef9cc1b79594e8ab4f3321ea08202e6172fe",
+      "bbmodel_after_sha256": "e8f9166889e53db8f083044991eaca9aecafa171bc406407ad0e3c2f320a053b",
+      "before_cubes": 262,
+      "after_cubes": 261,
+      "faces_removed": 75,
+      "compared": 112
+    },
+    {
+      "model": "ark_gallimimus",
+      "bbmodel_before_sha256": "80c31e8546a4bbf1077922062bd6f5e4f9d96151792ec178bc15f58fc366187b",
+      "bbmodel_after_sha256": "d7694fc3c20b58c455979f56950d5c989cea54ea09022f2c9c6aba060d5c2d00",
+      "before_cubes": 179,
+      "after_cubes": 179,
+      "faces_removed": 26,
+      "compared": 80
+    },
+    {
+      "model": "ark_mosasaurus",
+      "bbmodel_before_sha256": "02e1b4f675eaa8610940c08af56551dc027bbdc565fe2628f72c673487dc1d1c",
+      "bbmodel_after_sha256": "8d2f05f6624523b77e216b970a1b0baac598047def8e24ba07071a68e44d3072",
+      "before_cubes": 311,
+      "after_cubes": 307,
+      "faces_removed": 120,
+      "compared": 48
+    },
+    {
+      "model": "ark_pteranodon",
+      "bbmodel_before_sha256": "748fc5ae77ff487062b76043e63f15e9f858cae69811c54c5459949bf9812216",
+      "bbmodel_after_sha256": "f46b5e6d233aa234cadcb3ee718c0145cfe1ba071bd06689c2530a39d9e8f99a",
+      "before_cubes": 151,
+      "after_cubes": 151,
+      "faces_removed": 45,
+      "compared": 128
+    },
+    {
+      "model": "ark_stegosaurus",
+      "bbmodel_before_sha256": "532c9b7359bab13c08975677802f64ff0ad4232703fda1b86531c89b31f730e8",
+      "bbmodel_after_sha256": "cf6c340b5e2bdd7da0d8beaf15df5290bf7204307250cca73c933e4e11374cd4",
+      "before_cubes": 193,
+      "after_cubes": 191,
+      "faces_removed": 44,
+      "compared": 96
+    },
+    {
+      "model": "ark_trex",
+      "bbmodel_before_sha256": "04ecfb30c69baab4229668b65ad779fb067bdae8fd869c0a197b66a46abe46ed",
+      "bbmodel_after_sha256": "76183da90914d989b95fd9c7adb7530b1bdebc5a32fc415db2f09b38b405d121",
+      "before_cubes": 200,
+      "after_cubes": 197,
+      "faces_removed": 61,
+      "compared": 48
+    },
+    {
+      "model": "ark_triceratops",
+      "bbmodel_before_sha256": "ae4fb77e318d57b1c9e530396ad123acf1ed88c07218406a91e127db049dcc46",
+      "bbmodel_after_sha256": "eac2bc7babc65f7cf22629c94063a4da817a7ba4f5bfb09bd15deac163683c17",
+      "before_cubes": 168,
+      "after_cubes": 168,
+      "faces_removed": 42,
+      "compared": 96
+    },
+    {
+      "model": "ark_velociraptor",
+      "bbmodel_before_sha256": "6b2f1bca7313f932f880b519bd8bcb3ebd9407a9b834db878cadfa2771d115fc",
+      "bbmodel_after_sha256": "84d5170c8b58724ae6a2b09ca83d860aad47caa7beeabb36e662074eee862a53",
+      "before_cubes": 171,
+      "after_cubes": 171,
+      "faces_removed": 39,
+      "compared": 48
+    }
+  ],
+  "compiled": {
+    "ArkDinos.zip": {
+      "before": {
+        "cuboids": 7048,
+        "faces": 24505,
+        "#1": 2860,
+        "#0": 21645,
+        "invalidFaces": 0
+      },
+      "after": {
+        "cuboids": 7037,
+        "faces": 24006,
+        "#1": 2860,
+        "#0": 21146,
+        "invalidFaces": 0
+      },
+      "delta": {
+        "cuboids": -11,
+        "faces": -499,
+        "#1": 0,
+        "#0": -499,
+        "invalidFaces": 0
+      }
+    },
+    "dinos-bedrock-pack.mcpack": {
+      "before": {
+        "geometries": 34,
+        "cuboids": 4580,
+        "faces": 27480
+      },
+      "after": {
+        "geometries": 34,
+        "cuboids": 4558,
+        "faces": 26482
+      },
+      "delta": {
+        "geometries": 0,
+        "cuboids": -22,
+        "faces": -998
+      }
+    }
+  },
+  "packs": {
+    "ArkDinos.zip": {
+      "bytes": 1949898,
+      "sha256": "e3314e4cfc76393f99c3a1326ac50ff80f4a9b1ada343c326610f1c8cc32d17a",
+      "canonical_content_sha256": "a0b9112e553a7093f1051df25072f37e28adb4e7aafb09cb2d287324f32d5f15",
+      "entries": 4044,
+      "same_content_after_restart": true
+    },
+    "dinos-bedrock-pack.mcpack": {
+      "bytes": 1047145,
+      "sha256": "6a2d8e39ec3284adf295d8aac331a9591bc396d0bc63fb10e9bc6524ea104ed4",
+      "canonical_content_sha256": "11cbcb42d540caa22f767288ac09e76a3400d8f98b03787ddc3f49338681c2a6",
+      "entries": 140,
+      "same_content_after_restart": true,
+      "header": {
+        "name": "GeyserModelEngine",
+        "description": "GeyserModelEngine For Geyser",
+        "uuid": "aca47627-bb2c-4f88-bd0e-e5ca38805645",
+        "version": [
+          0,
+          0,
+          1
+        ],
+        "min_engine_version": [
+          1,
+          21,
+          100
+        ]
+      }
+    },
+    "dino-eggs-bedrock.mcpack": {
+      "bytes": 11276,
+      "sha256": "06b106d234fb70dde7c7a87476df2a4780c65c1d13aaec9f613504616511dd16",
+      "canonical_content_sha256": "f76ea6c282c3238d8a35f6fa3cfab2d85a2ef66dc526776c37498cbfd2bb0b67",
+      "entries": 31,
+      "same_content_after_restart": true,
+      "header": {
+        "name": "ARK Dinosaur Eggs",
+        "description": "Nine original species egg sprites",
+        "uuid": "4b6d5dd8-9250-48cf-bc87-48251cfaf744",
+        "version": [
+          1,
+          3,
+          0
+        ],
+        "min_engine_version": [
+          1,
+          21,
+          0
+        ]
+      }
+    }
+  },
+  "comparison_client": {
+    "version": "Java 26.3",
+    "image_pairs": 17,
+    "configurations": {
+      "optA": {
+        "canonical": "b74cf26edeec9494bb72b030544c84aedef1a7b24583df898f79de85fbb26616",
+        "sha256": "a35369715b74bbf76d370d8202c1d0c2352757730f2a79c1627c6924f1cc0f7c",
+        "arkdinos": "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
+      },
+      "optB": {
+        "canonical": "a0b9112e553a7093f1051df25072f37e28adb4e7aafb09cb2d287324f32d5f15",
+        "sha256": "f86b2991d7112e6c707e2a8849857ab5742204f62076a50980d40320d96806ed",
+        "arkdinos": "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
+      },
+      "mosaA": {
+        "canonical": "b74cf26edeec9494bb72b030544c84aedef1a7b24583df898f79de85fbb26616",
+        "sha256": "c77428acb6cb4a76d671821a2b20692a63a67c0f2e9cb47f8c5c8582d8ebf555",
+        "arkdinos": "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda"
+      }
+    },
+    "source_pairs_identical": 704,
+    "method": "Original and exported geometry at 320 by 240. Four angles and four fractions per clip. The 34 Java client images are separate observations."
+  },
+  "native_gameplay": {
+    "report_sha256": "8f9a5a28f82d7bf867f1ba37cab17ef5410e02ab19797d263332915e97dca1b5",
+    "passed": [
+      "Installed candidate and real Geyser registries expose all nine models and both resource packs",
+      "Actual Gallimimus uses its own model, calibrated single rider and running animation",
+      "Actual trex driver and passenger keep their native vehicles through real model rebuild",
+      "Actual triceratops driver and passenger keep their native vehicles through real model rebuild",
+      "Actual stegosaurus driver and passenger keep their native vehicles through real model rebuild",
+      "Actual brachiosaurus driver and passenger keep their native vehicles through real model rebuild",
+      "Actual candidate growth and all nine model registrations survive a clean server restart"
+    ],
+    "probes": {
+      "java": {
+        "passed": 9,
+        "report_sha256": "c867a22f96d7f3195f07eec1f43e712377e76ad16a40fbb3093ac76c6230697c"
+      },
+      "target": {
+        "passed": 3,
+        "report_sha256": "2c0bebb8eeffa20b55ae0336291bf28e3b640e9e6bdcc0e6ba8486ba2e50e10b"
+      },
+      "geyser": {
+        "passed": 14,
+        "report_sha256": "e9240b1170af176b38d81b4a0aa11e621875cdda8d4260fb04022c0dfd3af6b1"
+      }
+    },
+    "bridge_race_report_sha256": "fce00202680917bade1cc8b085eb2d623275063e3ab13ae8663fa3de9a259375"
+  },
+  "native_encounter": {
+    "contactFinal": {
+      "passed": 11,
+      "report_sha256": "e668417ac2d1df8d98f5e3e297f4f3c6b3743c3c66d5253f8476733eb60487db"
+    },
+    "lifecycle": {
+      "passed": 23,
+      "report_sha256": "2c4fac21fcdc76056bc4a66f251906154c780e8a47a418b4236575e2062ae199"
+    }
+  },
+  "passenger_regression": [
+    {
+      "plugin_sha256": "7ce3c3adc1a0f7a6ab50bea222b6a5230f5ae3e739c0ef46c346c4960d14ceda",
+      "server_version": "This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)",
+      "paper_sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "model_plugins": {
+        "bettermodel-3.8.0-paper.jar": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
+        "packetevents-spigot-2.15.0.jar": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+        "GeyserModelEngine-1.0.10.jar": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+        "geyserutils-spigot-1.0-SNAPSHOT.jar": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542"
+      },
+      "report_sha256": "0f1c299a9ae1fda2f2dbf47536e9b55312dd3964c8158b762afb0324d36b68a4",
+      "passed": false,
+      "checks_passed": 15,
+      "server_exit": 0,
+      "ticks": 440,
+      "viewers": {
+        "survival": {
+          "mount_packets": 21,
+          "carrier_count": 9,
+          "display_count": 97,
+          "unknown_carriers": 9,
+          "remaining": 0
+        }
+      }
+    },
+    {
+      "plugin_sha256": "6fef98f6cc67b68ea719eb254212ce8adb7a801506989b77e1bfdacae93e915e",
+      "server_version": "This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)",
+      "paper_sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "model_plugins": {
+        "bettermodel-3.8.0-paper.jar": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
+        "packetevents-spigot-2.15.0.jar": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+        "GeyserModelEngine-1.0.10.jar": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+        "geyserutils-spigot-1.0-SNAPSHOT.jar": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542"
+      },
+      "report_sha256": "056abeb695b10cc1f6fa5e3058bd0d4031e262a70d23dbcd75bf940f329ab38c",
+      "passed": false,
+      "checks_passed": 19,
+      "server_exit": 0,
+      "ticks": 440,
+      "viewers": {
+        "survival": {
+          "mount_packets": 25,
+          "carrier_count": 9,
+          "display_count": 97,
+          "unknown_carriers": 0,
+          "remaining": 0
+        },
+        "creative": {
+          "mount_packets": 18,
+          "carrier_count": 9,
+          "display_count": 97,
+          "unknown_carriers": 9,
+          "remaining": 0
+        }
+      }
+    },
+    {
+      "plugin_sha256": "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6",
+      "server_version": "This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)",
+      "paper_sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "model_plugins": {
+        "bettermodel-3.8.0-paper.jar": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
+        "packetevents-spigot-2.15.0.jar": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+        "GeyserModelEngine-1.0.10.jar": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+        "geyserutils-spigot-1.0-SNAPSHOT.jar": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542"
+      },
+      "report_sha256": "2fde89abc5db62f5ddbf7533c86a78ce9160642944fa39dc7eb610093d037816",
+      "passed": true,
+      "checks_passed": 31,
+      "server_exit": 0,
+      "ticks": 440,
+      "viewers": {
+        "survival": {
+          "mount_packets": 23,
+          "carrier_count": 9,
+          "display_count": 97,
+          "unknown_carriers": 0,
+          "remaining": 0
+        },
+        "creative": {
+          "mount_packets": 18,
+          "carrier_count": 9,
+          "display_count": 97,
+          "unknown_carriers": 0,
+          "remaining": 0
+        }
+      }
+    }
+  ],
+  "rendered_chase": {
+    "arkdinos_sha256": "652dbfec59f525fb041b5dd7079b18cf43dd1ae703d698d0e9e6bdb8715f41e6",
+    "frames": 26,
+    "temporary_after": 0,
+    "unknown_passenger_warnings": 0
+  },
+  "client_pack_requests": [
+    {
+      "name": "cold",
+      "launch_to_list_seconds": 10.093,
+      "http_gets": 1,
+      "exact_files": 1,
+      "png_sha256": "863772c070bf2466bc6d4265a9a94f553a7a0f743819283edfbc495e3b17cce2"
+    },
+    {
+      "name": "warm",
+      "launch_to_list_seconds": 9.061,
+      "http_gets": 0,
+      "exact_files": 1,
+      "png_sha256": "e0ed1a1574fc06e4744257af5dfb2f98ef54842f48cd2e224c824d7f0837ceed"
+    },
+    {
+      "name": "warm2",
+      "launch_to_list_seconds": 9.122,
+      "http_gets": 0,
+      "exact_files": 1,
+      "png_sha256": "0565ecc265b704f7fb7d311cacad5f3f948640bf267532ebe9d7c73073375edc"
+    }
+  ],
+  "portal_protocol": {
+    "world_uuid": "fc71ba33-ea10-46e4-92cd-cf07b3bb48b0",
+    "successful_portal_crossings": 16,
+    "blocked_portal_requests": 1,
+    "connections": 4,
+    "restarts_between_verified_sessions": 2,
+    "server_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "report_sha256": "8fd51cc14b94b42a8cc3793083cd68828c31a7e63bf7198eda18dc087520ffda"
+  },
+  "limits": [
+    "Comparison photos use the same earlier plugin for both asset sets. Client positions match. Motion and lighting can differ.",
+    "Portal trials used ArkJurassic and ArkAtlas without the dinosaur stack. Cache checks used the final Java pack on localhost.",
+    "The two initial failed protocol cases are deliberate controls. A fresh Bedrock rebuild changed manifest identifiers. A restart of the same installation preserved content.",
+    "No frame-rate claim, production migration, Bedrock renderer or physical console test."
+  ]
+}

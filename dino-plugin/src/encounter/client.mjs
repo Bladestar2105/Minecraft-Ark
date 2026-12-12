@@ -7,6 +7,30 @@ const vi = value => { const out = []; do { let byte = value & 127; value >>>= 7;
 const readVi = (buffer, start = 0) => { let value = 0; for (let n = 0; n < 5; n++) { if (start + n >= buffer.length) return null; const byte = buffer[start + n]; value |= (byte & 127) << (7 * n); if (!(byte & 128)) return { value, end: start + n + 1 }; } throw Error('Invalid VarInt'); };
 const string = value => { const bytes = Buffer.from(value); return Buffer.concat([vi(bytes.length), bytes]); };
 const uuidString = raw => { const s = raw.toString('hex'); return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}`; };
+// Protocol 777. Record the order on the receiving side, after all plugin rewrites.
+const visible = new Set(), mounts = [];
+function observeModels(id, body) {
+  if (id === 0x54) visible.clear(); // respawn / world change
+  if (id === 0x01) visible.add(readVi(body).value);
+  if (id === 0x4e || id === 0x6d) { // remove entities / set passengers
+    const vehicle = id === 0x6d ? readVi(body) : null;
+    const count = readVi(body, vehicle?.end ?? 0);
+    const ids = [];
+    let offset = count.end;
+    for (let i = 0; i < count.value; i++) {
+      const item = readVi(body, offset);
+      ids.push(item.value);
+      offset = item.end;
+    }
+    if (offset !== body.length) throw Error('Unexpected protocol 777 entity list');
+    if (vehicle) mounts.push({vehicle: vehicle.value, known: visible.has(vehicle.value), passengers: ids});
+    else for (const entity of ids) visible.delete(entity);
+  }
+  // An ordered system chat marker avoids racing the last bundle with a timer.
+  if (id === 0x7c && body.includes('ark-scene-finished')) {
+    console.log('WIRE ' + JSON.stringify({mounts, visible: [...visible]}));
+  }
+}
 class Client extends EventEmitter {
   constructor(name) {
     super(); this.name = name; this.phase = 'login'; this.buffer = Buffer.alloc(0); this.compression = -1; this.entities = new Map();
@@ -44,6 +68,7 @@ class Client extends EventEmitter {
       if (id === 20) this.send(9);
       if (id === 3) { this.send(3); this.phase = 'play'; this.tick = setInterval(() => { this.send(0x21, Buffer.from([1])); this.send(0x0d); }, 50); }
     } else {
+      if (process.argv[4] === '--watch-mounts') observeModels(id, body);
       if (id === 0x2d) this.send(0x1c, body);
       if (id === 0x49) { const token = readVi(body); this.send(0, Buffer.concat([vi(token.value), body.subarray(token.end, token.end + 24), body.subarray(token.end + 48, token.end + 56)])); this.send(0x2c); }
       if (id === 0x32) { this.send(0x2c); this.joined = true; }
@@ -60,7 +85,7 @@ class Client extends EventEmitter {
   close() { clearInterval(this.tick); this.socket.destroy(); }
 }
 
-const client=new Client('SceneNative');
+const client=new Client(process.argv[5] ?? 'SceneNative');
 setInterval(()=>{if(client.failure){console.error(client.failure);process.exit(1);}if(client.joined&&!client.reported){client.reported=true;console.log('JOINED');}},100);
 let input='';process.stdin.setEncoding('utf8');process.stdin.on('data',chunk=>{input+=chunk;let end;while((end=input.indexOf('\n'))>=0){const line=input.slice(0,end);input=input.slice(end+1);if(!line)continue;const request=JSON.parse(line);if(request.action==='interact'){const deadline=Date.now()+10000;const send=()=>{if(client.entities.has(request.uuid)){client.interact(client.entities.get(request.uuid));console.log('INTERACT_SENT');}else if(Date.now()<deadline)setTimeout(send,50);else{console.error('Target entity not received');process.exit(1)}};send();}}});
 process.on('SIGTERM',()=>{client.close();process.exit(0)});
