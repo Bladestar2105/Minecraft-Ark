@@ -55,9 +55,9 @@ public final class BedrockSeatProbe {
             when(plugins.isPluginEnabled("Geyser-Spigot")).thenReturn(true);
             Object seats = baseline ? null : Class.forName("de.ark.dinos.BedrockSeats").getDeclaredConstructor(JavaPlugin.class).newInstance(plugin);
             Entity markerAtClose = baseline ? null : markerSeat(geyser, seats, Arrays.asList(args).contains("marker-baseline"));
-            String[] species = {"trex", "triceratops", "stegosaurus", "brachiosaurus", "velociraptor", "pteranodon", "dilophosaurus"};
+            String[] species = {"trex", "triceratops", "stegosaurus", "brachiosaurus", "velociraptor", "pteranodon", "dilophosaurus", "gallimimus"};
             // Independent adult acceptance values: species back height + 1.62001 - 0.6.
-            float[] expected = {4.9277824f, 3.829385f, 3.92626f, 6.39501f, 2.509677f, 2.639064f, 2.39007975f};
+            float[] expected = {4.9277824f, 3.829385f, 3.92626f, 6.39501f, 2.509677f, 2.639064f, 2.39007975f, 3.11376f};
             Entity mountedAtClose = null;
             for (int i = 0; i < species.length; i++) {
                 var session = mock(GeyserSession.class);

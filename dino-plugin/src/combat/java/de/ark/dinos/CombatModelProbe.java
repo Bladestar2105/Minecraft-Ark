@@ -108,7 +108,7 @@ final class CombatModelProbe implements AutoCloseable {
     String strikeBoxes(Mob mob) {
         var tracker=tracker(mob);
         return tracker.bones().stream().filter(bone->java.util.Set.of("head","jaw","tail").contains(bone.name().name()))
-                .map(bone->bone.name().name()+":"+bone.getGroup().getHitBox()+":point="+bone.getGroup().getHitBoxPoint()+":position="+bone.hitBoxPosition()+":scale="+bone.hitBoxScale()).toList().toString();
+                .map(bone->bone.name().name()+":"+bone.getGroup().getHitBox()+":point="+bone.getGroup().getHitboxPosition()+":position="+bone.hitBoxPosition()+":scale="+bone.hitBoxScale()).toList().toString();
     }
 
     @Override public void close() {

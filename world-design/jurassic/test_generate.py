@@ -1,8 +1,11 @@
+import base64
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import tempfile
 import unittest
+import zlib
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("jurassic_generate", HERE / "generate.py")
@@ -11,6 +14,36 @@ spec.loader.exec_module(generate)
 
 
 class DefinitionTests(unittest.TestCase):
+    def test_island_gate_preserves_every_original_block_and_sign_pixel(self):
+        source = json.loads((generate.GATE / "gate-model.json").read_bytes())
+        payload = generate.gate_payload()
+        blocks = [[-x, y, 4-z, payload["palette"][index]] for x, y, z, index in payload["blocks"]]
+        self.assertEqual(blocks, source["blocks"])
+        self.assertEqual(len(blocks), 1456)
+        occupied = {(x, y, z) for x, y, z, _ in payload["blocks"]}
+        self.assertFalse(any(abs(x) <= 6 and 1 <= y <= 15 for x, y, z in occupied))
+        self.assertEqual(len(payload["tiles"]), 56)
+        for tile, original in zip(payload["tiles"], source["mapSign"]["tiles"], strict=True):
+            self.assertEqual(set(tile), {"x", "y", "z", "pixels"})
+            x, y, z = tile["x"], tile["y"], tile["z"]
+            self.assertNotIn((x, y, z), occupied)
+            self.assertEqual([x-480, y+113, z-376], original["position"])
+            pixels = zlib.decompress(base64.b64decode(tile["pixels"]))
+            self.assertEqual(len(pixels), 128*128)
+            self.assertEqual(hashlib.sha256(pixels).hexdigest(), original["sha256"])
+
+    def test_one_new_district_per_film_and_registered_sources(self):
+        config, sites = generate.load()
+        self.assertEqual(config["generator_version"], "5")
+        districts = [s for s in sites["landmarks"] if s["kind"] == "district"]
+        self.assertEqual(len(districts), 7)
+        self.assertEqual(len({s["source_ids"][0] for s in districts}), 7)
+        sources = (HERE / "references.md").read_text()
+        for s in districts:
+            self.assertTrue(s["interpretation"] and "design_addition" in s["source_ids"])
+            self.assertIn(s["source_ids"][0], sources)
+            self.assertEqual(s["access"][0], [s["position"][0], s["position"][1]+s["extent"][1]//2])
+
     def test_unique_ids_and_safe_border(self):
         config, landmarks = generate.load()
         self.assertEqual(config["border"]["size"], 32768)
@@ -34,6 +67,19 @@ class DefinitionTests(unittest.TestCase):
         config["profile"] = "world_2015"
         with self.assertRaises(ValueError):
             generate.validate(config, landmarks)
+
+    def test_camera_contract_rejects_bad_ids_coordinates_or_aim(self):
+        for key, invalid in (("id", "ground_flight"), ("id", "unknown"), ("look_at", [8234, 3020]),
+                             ("look_at", [8234, 320, 3020]), ("position", [8085, 319, 3060]),
+                             ("look_at", [17000, 81, 3020]), ("position", [True, 93, 3060]),
+                             ("look_at", [8085, 93, 3060]), ("yaw", -104), ("pitch", 5.1),
+                             ("yaw", float("nan")), ("pitch", False)):
+            with self.subTest(key=key, invalid=invalid):
+                config, sites = generate.load()
+                meadow = next(s for s in sites["landmarks"] if s["id"] == "nublar_gallimimus")
+                meadow["cameras"][0][key] = invalid
+                with self.assertRaisesRegex(ValueError, "camera"):
+                    generate.validate(config, sites)
 
     def test_manifest_never_claims_generated_from_plan(self):
         config, landmarks = generate.load()

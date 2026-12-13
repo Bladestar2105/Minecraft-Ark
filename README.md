@@ -1,15 +1,16 @@
 # Minecraft ARK 🦕
 
-A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/246 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
+A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/277 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
 
 [Official wiki](https://github.com/Bladestar2105/Minecraft-Ark/wiki) · [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Home-DE) · [All-in-One guide](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One) · [Fixed world download](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/world-2026-11-06)
 
 The separate [Jurassic Archipelago test world](world-design/jurassic/README.md)
 adds reproducible generation, shared landmark data, Gallimimus and multi-world
-maps. This is an intermediate reference delivery; the complete six-island world
-and official-client/device acceptance remain open. It does not replace the fixed
-world download or existing player saves. [Checked versions](world-design/jurassic/versions.json)
-distinguish source pins, observed runtime and the current upstream release.
+maps. The [December field tests](world-design/jurassic/RESULTS.md) cover the
+Nublar valley, six islands' landmark areas and rendered Java views. Full-island
+and device acceptance remain open. The opt-in save leaves the fixed download
+and existing player saves unchanged. [Checked versions](world-design/jurassic/versions.json)
+distinguish source pins, test runtimes and dated upstream checks.
 
 - 20,480 × 20,480 survival blocks, seed `20261103`, 1,638,400 pregenerated chunks.
 - 16 villages/64 houses, 12 dinosaur habitats, trader/witch/pirate camps, boss arenas, quests and an atlas with 55 locations.

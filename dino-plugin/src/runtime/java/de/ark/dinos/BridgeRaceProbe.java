@@ -25,12 +25,18 @@ final class BridgeRaceProbe {
         var field=GeyserModelEngine.class.getDeclaredField(name);field.setAccessible(true);return field;
     }
 
-    private static void worker(Runnable action) throws InterruptedException {
+    private static int worker(Runnable action) throws InterruptedException {
         var failure=new java.util.concurrent.atomic.AtomicReference<Throwable>();
-        var thread=new Thread(()->{try{action.run();}catch(Throwable error){failure.set(error);}},"bridge-publication-probe");
+        var checks=new AtomicInteger();
+        var thread=new Thread(()->{
+            manager.checks.set(checks);
+            try{action.run();}catch(Throwable error){failure.set(error);}
+            finally{manager.checks.remove();}
+        },"bridge-publication-probe");
         thread.start();thread.join(5000);
         if(thread.isAlive())throw new AssertionError("Forced first tick did not finish");
         if(failure.get()!=null)throw new AssertionError(failure.get());
+        return checks.get();
     }
 
     private static ScheduledExecutorService inlineFirstPool() {
@@ -62,8 +68,8 @@ final class BridgeRaceProbe {
         field("schedulerPool").set(plugin,inlineFirstPool());
         try{data.runEntityTask();}finally{field("schedulerPool").set(plugin,originalPool);}
         var replacement=data.getEntityTask();replacement.cancel();
-        int before=manager.checks.get();worker(old::runAsync);int oldChecks=manager.checks.get()-before;
-        before=manager.checks.get();worker(replacement::runAsync);int newChecks=manager.checks.get()-before;
+        int oldChecks=worker(old::runAsync);
+        int newChecks=worker(replacement::runAsync);
         return "replaced="+(old!=replacement)+";oldChecks="+oldChecks+";newChecks="+newChecks+";viewers="+data.getViewers().size();
     }
 
@@ -73,13 +79,18 @@ final class BridgeRaceProbe {
     }
 
     private static final class ProbeManager extends EntityTaskManager {
-        final AtomicInteger checks=new AtomicInteger();
+        // The manager is global, but only the forced worker tick belongs to this measurement.
+        final ThreadLocal<AtomicInteger> checks=new ThreadLocal<>();
         private final Player viewer;
         ProbeManager(GeyserModelEngine plugin,Player viewer) {super(plugin);this.viewer=viewer;refreshBedrockPlayers();}
         @Override public void refreshBedrockPlayers() {
             try{var field=EntityTaskManager.class.getDeclaredField("bedrockPlayers");field.setAccessible(true);field.set(this,List.of(viewer));}
             catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
         }
-        @Override public void checkViewers(re.imc.geysermodelengine.managers.model.entity.EntityData model,Set<Player> viewers) {checks.incrementAndGet();super.checkViewers(model,viewers);}
+        @Override public void checkViewers(re.imc.geysermodelengine.managers.model.entity.EntityData model,Set<Player> viewers) {
+            var counter=checks.get();
+            if(counter!=null&&model==data)counter.incrementAndGet();
+            super.checkViewers(model,viewers);
+        }
     }
 }

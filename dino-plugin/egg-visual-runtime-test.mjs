@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Disposable loopback Paper246 fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
@@ -136,10 +137,7 @@ try {
  const modelCache=process.env.DINO_MODEL_STACK_CACHE??`${root}output/live-dependency-stack-20261110/private/server`;
  if(protectedHatches)await configureHatchProtection({directory,modelCache,report,root});
  if(!process.env.DINO_EGG_FALLBACK){
-  for(const name of ['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar','floodgate-spigot.jar','geyserutils-spigot-1.0-SNAPSHOT.jar'])await copyFile(`${modelCache}/plugins/${name}`,`${directory}/plugins/${name}`);
-  await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`,`${directory}/plugins/geyser-spigot.jar`);
-  await copyFile(process.env.DINO_GME_JAR??`${modelCache}/plugins/GeyserModelEngine-1.0.9.jar`,`${directory}/plugins/GeyserModelEngine-1.0.9.jar`);
-  for(const name of ['BetterModel','GeyserModelEngine','Geyser-Spigot','floodgate'])await cp(`${modelCache}/plugins/${name}`,`${directory}/plugins/${name}`,{recursive:true});
+  await installModelStack(modelCache, directory, report);
   const generated=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;
   await rm(generated,{recursive:true,force:true});await rm(`${generated}.zip`,{force:true});
   const gc=`${directory}/plugins/Geyser-Spigot/config.yml`;
@@ -150,7 +148,7 @@ try {
 
  await writeFile(`${directory}/plugins/ArkDinos/config.yml`,`survival-worlds:\n  - ${worldName}\nprototype-worlds:\n  - ${worldName}\nwild-spawning:\n  enabled: false\n`);
  await mkdir(`${directory}/fixture-classes`);
- execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',`${plugin}.deps/*`,'-d',`${directory}/fixture-classes`,`${plugin}src/care/java/de/ark/dinos/CareFixture.java`]);
+ execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',fixtureClasspath(),'-d',`${directory}/fixture-classes`,`${plugin}src/care/java/de/ark/dinos/CareFixture.java`]);
  execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/CareFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/care/resources`,'.']);
  await writeFile(`${directory}/eula.txt`,'eula=true\n');
  await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=${worldName}\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\n`);

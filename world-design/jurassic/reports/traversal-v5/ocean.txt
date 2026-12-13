@@ -1,0 +1,10 @@
+site,island,anchor_x,anchor_z,sea_x,sea_z,radius
+matanceros_bay,matanceros,-10300,8900,-10300,8894,6
+muerta_mangrove_station,muerta,-3900,10800,-3900,10794,6
+tacano_basin_trail,tacano,1300,-8100,0,0,-1
+nublar_east_dock,nublar,11700,6500,11700,6494,6
+sorna_coastal_landing,sorna,-6000,-500,-6000,-494,6
+sorna_aviary,sorna,-10784,-9450,-10782,-9450,2
+sorna_river_dock,sorna,-8500,-10300,-8500,-10306,6
+sorna_river_crane,sorna,-8900,-10100,-8900,-10129,29
+sorna_rescue_beach,sorna,-13500,-4500,-13505,-4517,18

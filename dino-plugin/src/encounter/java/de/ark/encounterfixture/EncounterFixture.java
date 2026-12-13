@@ -48,6 +48,8 @@ public final class EncounterFixture extends JavaPlugin implements Listener {
     @Override public void onEnable() {
         dinos = (JavaPlugin) Bukkit.getPluginManager().getPlugin("ArkDinos");
         Bukkit.getPluginManager().registerEvents(this, this);
+        // ArkJurassic binds its own world after startup via /jurassic open.
+        if (Bukkit.getPluginManager().isPluginEnabled("ArkJurassic")) return;
         world = new WorldCreator(NamespacedKey.minecraft("jurassic_archipelago")).generator(new ChunkGenerator() {
             @Override public void generateNoise(WorldInfo info, Random random, int x, int z, ChunkData data) {
                 data.setRegion(0, data.getMinHeight(), 0, 16, 79, 16, Material.STONE);
@@ -119,6 +121,7 @@ public final class EncounterFixture extends JavaPlugin implements Listener {
         Object encounter = field(dinos, "encounter");
         List<UUID> actors = (List<UUID>) field(encounter, "actors");
         var value = new LinkedHashMap<String, Object>();
+        value.put("world_uuid", world.getUID().toString());
         value.put("phase", field(encounter, "phase").toString());
         value.put("actor_ids", actors.stream().map(UUID::toString).toList());
         value.put("token", field(encounter, "token"));
@@ -182,6 +185,14 @@ public final class EncounterFixture extends JavaPlugin implements Listener {
     }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         try {
+            if (world == null) {
+                var generator = Bukkit.getPluginManager().getPlugin("ArkJurassic");
+                World bound = Bukkit.getWorld("jurassic_archipelago");
+                if (generator == null || bound == null || bound.getGenerator() == null
+                        || bound.getGenerator() != generator.getDefaultWorldGenerator("jurassic_archipelago", null))
+                    throw new IllegalStateException("Expected an open ArkJurassic world");
+                world = bound;
+            }
             switch (args[0]) {
                 case "load" -> {
                     for (int i = 0; i < 8; i++) anchor(8210 + i % 4 * 24, 3020 + i / 4 * 26);

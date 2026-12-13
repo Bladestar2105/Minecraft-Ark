@@ -18,12 +18,14 @@ import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.protocol.teleport.RelativeFlag;
 import com.github.retrooper.packetevents.util.Vector3d;
+import io.papermc.paper.event.player.PlayerUntrackEntityEvent;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.event.ModelEventListener;
 import kr.toxicity.model.api.event.PluginEndReloadEvent;
 import kr.toxicity.model.api.event.PluginStartReloadEvent;
 import kr.toxicity.model.api.animation.AnimationIterator;
 import kr.toxicity.model.api.animation.AnimationProgress;
+import kr.toxicity.model.api.animation.keyframe.KeyframeRuntimeContext;
 import kr.toxicity.model.api.animation.AnimationKeyframe;
 import kr.toxicity.model.api.animation.TimedStorage;
 import kr.toxicity.model.api.data.blueprint.BlueprintAnimation;
@@ -49,10 +51,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -614,7 +618,8 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
             if (pose != null) {
                 var scales = new HashMap<BoneName, Vector3f>();
                 for (var entry : pose.animator().entrySet()) {
-                    var movement = entry.getValue().keyframe().get(0).animate(new BoneMovement(), new BoneMovement());
+                    var movement = entry.getValue().keyframe().get(0).animate(
+                            model.tracker.keyframeContext(), new BoneMovement(), new BoneMovement());
                     scales.put(entry.getKey(), new Vector3f(movement.scale()));
                 }
                 model.detailScales = Map.copyOf(scales);
@@ -688,11 +693,11 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
         @Override public float time() { return source.time(); }
         @Override public boolean skipInterpolation() { return source.skipInterpolation(); }
         @Override public boolean globalRotation() { return source.globalRotation(); }
-        @Override public BoneMovement animate(BoneMovement movement, BoneMovement dest) {
-            source.animate(movement, dest);
+        @Override public BoneMovement animate(KeyframeRuntimeContext context, BoneMovement movement, BoneMovement dest) {
+            var result = source.animate(context, movement, dest);
             var scale = model.detailScales.get(bone);
-            if (scale != null) dest.scale().mul(scale);
-            return dest;
+            if (scale != null) result.scale().mul(scale);
+            return result;
         }
     }
 
@@ -780,6 +785,35 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
                 plugin.getLogger().warning("Dinosaur animation unavailable: " + error.getMessage());
             }
         }
+    }
+
+    // A cross-world teleport resets the client's entity list before normal untracking.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void changingWorld(PlayerTeleportEvent event) {
+        if (event.getTo() == null || event.getFrom().getWorld() == event.getTo().getWorld()) return;
+        for (Model model : models.values().toArray(Model[]::new)) {
+            if (model.mob.getWorld() == event.getFrom().getWorld()) unpairModel(model, event.getPlayer());
+        }
+    }
+
+    // Paper untracks a viewer before sending the native remove packet. BetterModel
+    // must restore that viewer's passenger list while the carrier is still known.
+    @EventHandler
+    public void untrack(PlayerUntrackEntityEvent event) {
+        Model model = models.get(event.getEntity().getUniqueId());
+        if (model != null && model.mob == event.getEntity()) unpairModel(model, event.getPlayer());
+    }
+
+    private void unpairModel(Model model, Player viewer) {
+        // Persistent mounts outlive the viewer. Remove only this viewer from
+        // our own registry so a return to the same animal can pair it again.
+        if (model.tracker == null) return;
+        BetterModel.registry(model.mob.getUniqueId()).ifPresent(registry -> {
+            if (registry.trackers().size() == 1 && registry.tracker(model.name) == model.tracker
+                    && registry.isSpawned(viewer.getUniqueId())) {
+                registry.remove(BukkitAdapter.adapt(viewer));
+            }
+        });
     }
 
     void unload(Entity entity) {

@@ -66,6 +66,7 @@ def model_svg(model,design,box,view='perspective',animation='idle',time=0,ground
     for c in model['elements']:
         pts=poses[c['uuid']]
         for side,inds in FACES.items():
+            if c['faces'][side]['texture'] is None:continue
             face=[pts[i] for i in inds];a=[face[1][i]-face[0][i] for i in range(3)];b=[face[2][i]-face[0][i] for i in range(3)]
             normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];length=math.sqrt(sum(v*v for v in normal));normal=[v/length for v in normal]
             if sum(a*b for a,b in zip(normal,camera))<1e-8:continue

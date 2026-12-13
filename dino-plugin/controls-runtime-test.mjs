@@ -2,6 +2,7 @@
 // Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 // DINO_FLIGHT_SPEED_ONLY=1 checks real normal/sprint/released-sprint flight input without a model stack.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
@@ -108,7 +109,7 @@ async function start(){
  const offset=log.length;
  server=spawn(`${javaHome}/bin/java`,['-Xms256M','-Xmx1G','-Dterminal.jline=false','-Dterminal.ansi=false','-jar','paper.jar','--nogui'],{cwd:directory,stdio:['pipe','pipe','pipe']});
  (report.serverPids??=[]).push(server.pid);server.stdout.on('data',b=>log+=b);server.stderr.on('data',b=>log+=b);
- await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-5000))),'Paper controls fixture boot failed',90000);
+ await eventually(()=>log.slice(offset).includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-5000))),'Paper controls fixture boot failed',180000);
 }
 async function stop(){clients.forEach(c=>c.close());await command('save-all flush');server.stdin.write('stop\n');await once(server,'exit');}
 try {
@@ -116,11 +117,7 @@ try {
  await mkdir(`${directory}/plugins/ArkDinos`,{recursive:true});await copyFile(paperJar,`${directory}/paper.jar`);
  if(process.env.DINO_PTERA_MODELS==='1'||process.env.DINO_SPEED_MODELS==='1'||process.env.DINO_SECOND_RIDER_MODELS==='1') {
   const modelCache=process.env.DINO_MODEL_STACK_CACHE??`${root}output/live-dependency-stack-20261110/private/server`;
-  for(const name of ['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar','geyser-spigot.jar','floodgate-spigot.jar','geyserutils-spigot-1.0-SNAPSHOT.jar'])await copyFile(`${modelCache}/plugins/${name}`,`${directory}/plugins/${name}`);
-  await copyFile(process.env.DINO_GME_JAR??`${modelCache}/plugins/GeyserModelEngine-1.0.9.jar`,`${directory}/plugins/GeyserModelEngine-1.0.9.jar`);
-  report.bridgeSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/GeyserModelEngine-1.0.9.jar`)).digest('hex');
-  await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`,`${directory}/plugins/geyser-spigot.jar`);
-  for(const name of ['BetterModel','GeyserModelEngine','Geyser-Spigot','floodgate'])await cp(`${modelCache}/plugins/${name}`,`${directory}/plugins/${name}`,{recursive:true});
+  await installModelStack(modelCache, directory, report);
   const generated=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;await rm(generated,{recursive:true,force:true});await rm(`${generated}.zip`,{force:true});
   const geyserConfig=`${directory}/plugins/Geyser-Spigot/config.yml`;await writeFile(geyserConfig,(await readFile(geyserConfig,'utf8')).replace(/^port: .*/m,`port: ${await freePort()}`));
   for(const name of ['trex','triceratops','stegosaurus','brachiosaurus','velociraptor','pteranodon','dilophosaurus','mosasaurus']) {
@@ -135,11 +132,11 @@ try {
  report.pluginSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/ArkDinos.jar`)).digest('hex');
  await writeFile(`${directory}/plugins/ArkDinos/config.yml`,'survival-worlds:\n  - ark_model_test\n  - ark\nprototype-worlds:\n  - ark_model_test\nwild-spawning:\n  enabled: false\n'+(process.env.DINO_WILDLIFE_ONLY==='1'?'  per-player: 2\n  world-limit: 4\n  nearby-limit: 2\n':''));
  await mkdir(`${directory}/fixture-classes`);
- execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',`${plugin}.deps/*`,'-d',`${directory}/fixture-classes`,`${plugin}src/controls/java/de/ark/dinos/ControlsFixture.java`]);
+ execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',fixtureClasspath(),'-d',`${directory}/fixture-classes`,`${plugin}src/controls/java/de/ark/dinos/ControlsFixture.java`]);
  execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/ControlsFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/controls/resources`,'.']);
  await writeFile(`${directory}/eula.txt`,'eula=true\n');
  await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=ark_model_test\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\nallow-flight=true\n`);
- await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');await command('fill -16 3 -16 32 3 32 stone');
+ await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');
  let alice=new Client('ControlsOwner'),bob=new Client('ControlsOther');clients.push(alice,bob);await eventually(()=>alice.joined&&bob.joined,'Controls clients did not join',30000);
  await command('gamemode survival @a');await command('effect give @a resistance 9999 4 true');await command('tp @a 0 4 3');await delay(500);
  await eventually(async()=>/Successfully filled/.test(await command('fill -16 3 -16 32 3 32 stone')),'Controls fixture platform chunks did not load');

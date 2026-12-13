@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { EventEmitter, once } from 'node:events';
 import { spawn, execFileSync } from 'node:child_process';
-import { access, mkdir, mkdtemp, readFile, writeFile, copyFile, symlink, cp, rm } from 'node:fs/promises';
+import { access, mkdir, mkdtemp, readdir, readFile, writeFile, copyFile, symlink, cp, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -130,10 +131,7 @@ try {
   for (const item of ['libraries', 'versions', 'cache']) await symlink(`${paperCache}/${item}`, `${directory}/${item}`);
   await mkdir(`${directory}/plugins`, { recursive: true });
   await copyFile(paperJar, `${directory}/paper.jar`);
-  for (const name of fallback==='without-models'?[]:fallback==='without-bridge'?['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar']:['bettermodel-3.6.0-paper.jar', 'packetevents-spigot-2.14.0.jar', 'GeyserModelEngine-1.0.9.jar', 'geyser-spigot.jar', 'floodgate-spigot.jar', 'geyserutils-spigot-1.0-SNAPSHOT.jar']) await copyFile(`${cache}/plugins/${name}`, `${directory}/plugins/${name}`);
-  if(!fallback&&process.env.DINO_GME_JAR)await copyFile(process.env.DINO_GME_JAR,`${directory}/plugins/GeyserModelEngine-1.0.9.jar`);
-  if(!fallback)report.bridgeSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/GeyserModelEngine-1.0.9.jar`)).digest('hex');
-  if (!fallback) await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`, `${directory}/plugins/geyser-spigot.jar`);
+  await installModelStack(cache, directory, report, fallback);
   if (gameplay) {
     report.protectionSha256={};
     for(const name of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.21.jar','GriefPrevention.jar']) {
@@ -146,19 +144,11 @@ try {
     await mkdir(`${directory}/plugins/ArkDinos`, {recursive:true});
     await writeFile(`${directory}/plugins/ArkDinos/config.yml`, 'survival-worlds:\n  - ark\nprototype-worlds:\n  - ark\nwild-spawning:\n  enabled: false\n');
   }
-  for (const name of ['BetterModel', 'GeyserModelEngine', 'Geyser-Spigot', 'floodgate']) await cp(`${cache}/plugins/${name}`, `${directory}/plugins/${name}`, { recursive: true });
+
   if (!fallback) execFileSync('python3', ['-c',
     // PNG previews are untracked; use the installer's embedded-texture extraction on a fresh checkout.
     'import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); from install_plugins import dino_item_files,dino_model_files; root=Path(sys.argv[2]); server=Path(sys.argv[3]); models=dino_model_files(root); files=dino_item_files(root)+(models if sys.argv[4]=="1" else [(name,content) for name,content in models if name.endswith(".png") and "/ark_egg_" not in name]); [(p.parent.mkdir(parents=True,exist_ok=True),p.write_bytes(content)) for name,content in files for p in [server/name.removeprefix("data/")]]',
     `${root}scripts`, root, directory, gameplay?'1':'0']);
-  if (!fallback) {
-    const receiver = `${directory}/plugins/Geyser-Spigot/extensions/geyserutils-geyser-1.0-SNAPSHOT.jar`;
-    if (process.env.DINO_GEYSER_UTILS_EXTENSION) await copyFile(process.env.DINO_GEYSER_UTILS_EXTENSION, receiver);
-    const expectedReceiver = JSON.parse(await readFile(`${root}dependencies-runtime.json`, 'utf8')).find(item => item.project === 'geyser-utils-geyser');
-    const receiverHash = crypto.createHash('sha256').update(await readFile(receiver)).digest('hex');
-    assert.equal(receiverHash, expectedReceiver.sha256, 'Native model fixture must run the pinned GeyserUtils receiver');
-    report.geyserUtilsExtensionSha256 = receiverHash;
-  }
   const generatedPack = `${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;
   await rm(generatedPack, { recursive: true, force: true });
   await rm(`${generatedPack}.zip`, { force: true });
@@ -195,7 +185,16 @@ try {
   if(!gameplay)await copyFile(`${root}dino-models/models/ark_trex/ark_trex.bbmodel`,`${directory}/plugins/BetterModel/models/shared_fixture.bbmodel`);
   if(process.env.DINO_SAVED_MODEL_WORLD)await cp(process.env.DINO_SAVED_MODEL_WORLD,`${directory}/ark`,{recursive:true});
   await mkdir(`${directory}/fixture-classes`);
-  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp', `${plugin}.deps/*:${directory}/plugins/GeyserModelEngine-1.0.9.jar`, '-d', `${directory}/fixture-classes`, ...(gameplay ? [`${plugin}src/runtime/java/de/ark/dinos/ModelGameplayFixture.java`] : [...['DinoModels', 'BetterModelAdapter', 'BetterModelCleanup', 'DinoPassengerOrder', 'BedrockSeats', 'DinoGrowth', 'DinoSizes', 'ModelBounds', 'EggAssets'].map(name => `${plugin}src/main/java/de/ark/dinos/${name}.java`), ...(!fallback?[`${plugin}src/runtime/java/de/ark/dinos/BridgeRaceProbe.java`]:[]), `${plugin}src/runtime/java/de/ark/dinos/${fallback?'ModelFallbackFixture':'ModelFixture'}.java`])]);
+  const mainJava = `${plugin}src/main/java/de/ark/dinos`;
+  const testJava = `${plugin}src/runtime/java/de/ark/dinos`;
+  const sources = gameplay ? [`${testJava}/ModelGameplayFixture.java`] :
+    (await readdir(mainJava)).filter(file => file.endsWith('.java')).sort().map(file => `${mainJava}/${file}`);
+  if (!gameplay) {
+    if (!fallback) sources.push(`${testJava}/BridgeRaceProbe.java`);
+    sources.push(`${testJava}/${fallback ? 'ModelFallbackFixture' : 'ModelFixture'}.java`);
+  }
+  execFileSync(`${javaHome}/bin/javac`, ['--release', '25', '-sourcepath', '', '-cp',
+    fixtureClasspath(fallback ? undefined : directory), '-d', `${directory}/fixture-classes`, ...sources]);
   await mkdir(`${directory}/fixture-resources`);
   await copyFile(`${plugin}src/main/resources/egg-assets.properties`,`${directory}/fixture-resources/egg-assets.properties`);
   let fixtureYaml = 'name: ModelFixture\nversion: 1.0.0\nmain: de.ark.dinos.ModelFixture\napi-version: \'26.3\'\ndepend: [BetterModel, packetevents, GeyserModelEngine]\ncommands:\n  dm: {}\n';
@@ -272,7 +271,7 @@ try {
     const registered=(await command('dm model-registrations')).trim().split(';');
     report.modelRegistrations=registered;
     assert.deepEqual(registered,species.map(name=>`${name}:java=true,bedrock=true`));
-    assert.match(log,/Using BetterModel handler!/);return {paper:log.match(/This server is running Paper version ([^ ]+)/)?.[1],betterModel:'3.6.0',bridge:'1.0.9',geyser:'2.12.1-b1298',packetEvents:'2.14.0',registered};
+    assert.match(log,/Using BetterModel handler!/);return {paper:log.match(/This server is running Paper version ([^ ]+)/)?.[1],...report.modelVersions,registered};
   });
   if(process.env.DINO_MODEL_NAMES_ONLY) {
     await (await import('./name-runtime-checks.mjs')).default({check,command,alice,clients,Client,eventually,delay,inspect,species,nativeIds,readVi,spawns,report});
