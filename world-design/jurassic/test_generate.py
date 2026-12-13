@@ -34,7 +34,7 @@ class DefinitionTests(unittest.TestCase):
 
     def test_one_new_district_per_film_and_registered_sources(self):
         config, sites = generate.load()
-        self.assertEqual(config["generator_version"], "4")
+        self.assertEqual(config["generator_version"], "5")
         districts = [s for s in sites["landmarks"] if s["kind"] == "district"]
         self.assertEqual(len(districts), 7)
         self.assertEqual(len({s["source_ids"][0] for s in districts}), 7)

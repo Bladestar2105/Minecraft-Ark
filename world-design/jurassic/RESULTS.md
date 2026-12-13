@@ -1,5 +1,126 @@
 # Native site surveys and rendered Java views
 
+## Generator 5 · 13 December 2026
+
+The [two tour cars](README.md#generator-5-and-the-two-tour-cars) use the
+same island definitions and terrain implementation as the generator 5 survey.
+Use ArkJurassic 0.1.0 SHA-256
+`a4f9551ca187a68718eb3aa9de5ebd203e2789ccc8232c4dd2edfd37d9af8c74`
+for the two four-seat vehicles and the sheltered boarding area.
+The [player instructions](README.md#generator-5-and-the-two-tour-cars)
+include both stop coordinates. The [vehicle references](references.md#generator-5-tour-cars)
+describe how the numbered bodies were designed.
+
+### Island fixes and scope
+
+The [terrain scan](reports/traversal-v5/README.md) checked six padded island
+rectangles, including their coastlines. It covered 959,853 distinct land
+chunks, the 20 trails, the Sorna boat route and the 46 catalogued places.
+The scan evaluated generator heights and audited the generated surfaces of
+specific routes. It did not save every chunk. Intervening terrain generates
+on demand. A complete 4,194,304-chunk prebuild and physical device acceptance
+remain open.
+
+The first vehicle trial stopped at overhanging leaves near (8007, 3216).
+The generator now paves after placing trees, keeps the road clear above the
+surface and builds structures last. Three steep approaches have gentler grades.
+A viaduct crosses the Nublar gorge. The eastern Sorna aviary berth now connects
+to the deck. A new river bend provides a continuous navigable channel near the
+old pier. Two overlapping survey rectangles keep the bend and both banks in
+the saved area within the existing 30,000-chunk landmark budget. The Peña ridge
+reaches the generator ceiling on 15,566 columns, down from 1,108,217.
+
+### Java travel
+
+The [Java client comparison](reports/traversal-v5/island-visits.json)
+covers two isolated saves on Paper 26.3 build 277. A rendered Java 26.3 client
+visited every landmark on each pass. The 57 listed approaches correspond to
+55 distinct positions. The player walked at 53 and swam at two in Survival
+on Peaceful with saturation, ending each test at 20 HP. Teleports separated
+locations. The second pass included seven Spectator flights totalling 2,011.73
+horizontal blocks. The first run logged a watchdog dump on Tacaño. Waiting
+for terrain before each leg and increasing the server view distance from five
+to seven chunks coincided with a clean repeat. These are local observations
+under varying host load.
+
+The three additional uninterrupted Survival routes covered 628.54 blocks on
+the viaduct, through the aviary to its eastern pier and in the river. In the
+wet forest a spruce root directly north of the approach still requires a turn.
+From (-8000, -7042), walk three blocks west before heading north.
+
+The reference and landmark surveys and the second island visit used the
+earlier generator 5 build `5917f2e1`. Its checkpoint test completed all
+16,384 FULL reference chunks in 388.04 seconds including restart. The
+two-car plugin preserves the seed, definitions and generator implementation.
+The original survey archive retains its original plugin checksum.
+
+The [survey report](reports/sites-v5-20261213.json) confirms **40,936 unique
+FULL chunks** in the union of the reference and the 29,204 landmark chunks.
+Its 41 bounded jobs took 1,373 seconds on a busy local machine. The saved
+blocks passed 134 feature checks. The gate matched all 1,456 materials.
+The [manifest](world-manifest.json) records the source archive, which
+predates the two-car update. The separate local play ZIP includes the
+two-car plugin. After extraction on a fresh isolated server, the saved
+UUID reopened with the same definition and implementation hashes. ArkDinos,
+ArkAtlas and ArkJurassic loaded together. The test found 56 sign frames and
+zero car parts before visitors arrived. A guest joined, boarded car 05
+with `/parktour 5` and dismounted with `/parktour stop`. The two parked cars had 204
+display parts. After disconnect the world contained zero car parts and the
+server shut down cleanly.
+
+### Two-car trials
+
+The [multiplayer log](reports/traversal-v5/multiplayer.json) separates two
+local Java protocol tests. In the first, the earlier parking arrangement
+left car 04 on a step. Both cars completed the ride with four occupants
+each through 482 samples. The ninth client could replace someone who left,
+but could not enter a full car. The two cars crossed the gate in both
+directions. The passengers received eight arrival messages.
+
+The final stop is six blocks closer to the visitor centre. Both cars now
+park on level ground. The [clearance sweep](reports/traversal-v5/sweep.txt)
+checks both paths, including the terminal, at all 19,638 vehicle positions.
+The convoy stops before moving into an obstruction. In the second protocol
+test a stone block at (8200, 93, 4896) stopped both cars. Eight riders
+received the stop message and the block remained intact. Reboarding worked
+after the tester cleared the road. No temporary seats or panels remained
+after the players left the world.
+
+The [test-client check](reports/traversal-v5/teleport-check.json) identifies
+the cause of movement warnings during scripted boarding. A protocol client
+treated relative teleports like absolute coordinates. Repeating the test with
+the corrected acknowledgement eliminated the warnings. This change only
+affected the test harness.
+
+### Riding in car 04
+
+The [client trace](reports/traversal-v5/tour-client.json) records the
+7,420-block trip on the two-car build. One Java 26.3 client rendered the
+ride. Eight protocol clients joined the boarding test. One disconnected
+and another took the vacant seat. All 1,513 occupancy checks during
+the drive found four guests in each car. The two cars crossed the gate
+northbound and southbound without teleporting the riders. The local
+passenger had 20 HP through the last sample. The moving portion took
+490.64 seconds. Both cars parked empty after the trip.
+
+Earlier views showed the seat sliding relative to the body and the body
+turning almost black at the lagoon. The seat and body now use block
+displays with the same interpolation. The outdoor panels use sky light.
+The repeat showed the paint on the hill and at the lagoon. All
+4,763 client samples found the 100 body blocks of the passenger's car
+within four blocks. On a steep descent the 14-block sampling sphere
+contained only the lead car in 5 samples. The count measures proximity.
+The camera can still be facing away from either car.
+
+In the separate exterior run a spectator watched eight protocol guests
+cross the gate. One guest left car 04 and another disconnected. Both
+vehicles kept moving after the last two guests in 04 dismounted. The four
+guests in 05 kept their seats. The final dismount removed the convoy.
+Closing all clients at once in the first exterior run produced four chat
+delivery warnings after the test. Waiting for each logout in the repeat
+avoided those warnings. The local clients used offline identities and
+could not access account or Realms services. No console was involved.
+
 ## Generator 4 · 13 December 2026
 
 This pass extends generator 3 with the original Jurassic Ark gate, two

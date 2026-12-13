@@ -26,6 +26,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
     private final Gson json=new GsonBuilder().create();
     private final JurassicGenerator generator=new JurassicGenerator();
     private World world;
+    private TourCar tour;
     private Job job;
     private boolean active,inflight,disabled;
     private int verifyCursor,verifyTarget;
@@ -51,6 +52,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
     }
     @Override public void onDisable() {
         disabled=true;
+        if (tour!=null) tour.close("Park geschlossen.");
         pause();
     }
     @Override public ChunkGenerator getDefaultWorldGenerator(String name,String id) {
@@ -115,6 +117,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
             }
             getServer().getPluginManager().registerEvents(new ArrivalProtection(world),this);
             new GateSign(this, world, generator.gate).bind();
+            tour=new TourCar(this,world,generator.terrain);
             job=validated;
         } catch(IOException | RuntimeException error) {
             if(world!=null) Bukkit.unloadWorld(world,false);
@@ -198,6 +201,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
             value.put("world_folder",world.getWorldPath().toAbsolutePath().normalize().toString());
             value.put("min_height",world.getMinHeight());value.put("max_height",world.getMaxHeight());
             value.put("loaded_chunks",world.getLoadedChunks().length);value.put("entities",world.getEntityCount());
+            value.put("tour",tour.status());
         }
         value.put("mspt",Bukkit.getAverageTickTime());value.put("tps",Bukkit.getTPS());
         value.put("running_ms",runningMillis+(active?System.currentTimeMillis()-runStart:0));
@@ -207,6 +211,13 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
         return value;
     }
     @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args) {
+        if (command.getName().equals("parktour")) {
+            if (!(sender instanceof org.bukkit.entity.Player player)) return false;
+            if (args.length>1 || args.length==1 && !java.util.Set.of("start","stop","4","5").contains(args[0])) return false;
+            if (tour==null) player.sendMessage("Der Park ist geschlossen.");
+            else tour.command(player,args.length==0?"start":args[0]);
+            return true;
+        }
         if(!sender.hasPermission("ark.jurassic.admin")) return true;
         try {
             if(args.length==0) return false;

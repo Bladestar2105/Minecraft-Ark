@@ -49,7 +49,8 @@ final class ArrivalProtection implements Listener {
         if (y < 90 || y > 115) return false;
         // Structures.visitorCenter: entrance path, pools, rotunda, wings and southern lab.
         int dx = Math.abs(x - 8200), dz = z - 5000;
-        return dx <= 8 && dz >= -79 && dz <= -57
+        return dx <= 5 && dz >= -99 && dz <= -80 && y <= 95 // tour boarding bays
+                || dx <= 8 && dz >= -79 && dz <= -57
                 || dx <= 33 && dz >= -56 && dz <= -6
                 || dx <= 68 && dz >= -5 && dz <= 44
                 || dx <= 27 && dz >= 45 && dz <= 64;

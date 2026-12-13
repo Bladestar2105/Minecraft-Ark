@@ -1,5 +1,26 @@
 # Jurassic archipelago: acceptance protocol
 
+The [generator 5 comparison](RESULTS.md#generator-5--13-december-2026)
+records the island visits and two-car trials separately. The [access log](reports/traversal-v5/island-visits.json)
+distinguishes uninterrupted movement from travel between test points.
+Use a fresh save when changing generator versions.
+
+### Convoy checks
+
+1. Start the bound park without visitors. Check `jurassic status` for zero
+   vehicles, seats in use and parts. Walk up to the boarding bays and check
+   for two cars with distinct number plates.
+2. Seat four riders in each car. Check the first rider starts one countdown,
+   a duplicate request does not reserve a second seat and neither car accepts
+   a fifth. Leave one seat, rejoin and disconnect a different player. Fill
+   the vacancy. Check eight distinct passenger mounts at departure.
+3. Stay on board without teleporting. Record the two vehicles at the gate
+   on both passes, the health of the rendered passenger, the seated counts
+   and the final dismount. Check both parked cars disappear after everyone
+   leaves. Repeat a shorter trip with a single rider and exit by sneaking.
+4. In a separate disposable fixture, obstruct the road ahead of the cars.
+   Check for a safe stop with the obstructing block still in place.
+
 The [generator 4 pass](RESULTS.md#generator-4--13-december-2026) covers the
 tour gate and new sets. Keep these measurements separate from the previous
 device and gameplay runs. No new console acceptance is implied.

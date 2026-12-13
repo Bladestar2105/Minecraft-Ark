@@ -39,7 +39,20 @@ def survey_plan(sites):
         # records additionally need the bends and approaches outside the box.
         dx, dz = (n // 2 for n in site["extent"])
         x0, z0, x1, z1 = x - dx, z - dz, x + dx, z + dz
+        if site["id"] == "sorna_river_route":
+            # The downstream bend runs south of the long main reach. Keep the
+            # complete channel and both banks without surveying a huge dry corner.
+            downstream = [(rx, rz) for rx, rz in site["route"] if rx >= x1]
+            xs, zs = zip(*downstream)
+            bend = chunk_bounds(min(xs)-32, min(zs)-32, max(xs)+32, max(zs)+32)
+            if bend[2]-bend[0] >= 128 or bend[3]-bend[1] >= 128:
+                raise ValueError("Oversized downstream survey rectangle")
+            areas.append(bend)
+            covered.update(chunks(bend))
+            z0 = min(z0, zs[0]-32)
         for ax, az in site["access"]:
+            if site["id"] == "sorna_river_route" and ax > x1:
+                continue
             margin = 16 if site["id"] == "nublar_tour_road" else 0
             x0, z0 = min(x0, ax - margin), min(z0, az - margin)
             x1, z1 = max(x1, ax + margin), max(z1, az + margin)

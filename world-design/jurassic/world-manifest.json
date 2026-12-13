@@ -3,8 +3,8 @@
   "world": "jurassic_archipelago",
   "seed": 19930611,
   "profile": "classic_adventure",
-  "generator_version": "4",
-  "definition_sha256": "451ba25bb8c3edd7e67075e13beb029630cfc2b1893b943456ce1aff0868590d",
+  "generator_version": "5",
+  "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
   "border": {
     "center": [
       0,
@@ -12,7 +12,7 @@
     ],
     "size": 32768
   },
-  "implementation_sha256": "2c6fd68344bb7a5c89390f1d994c99a6bef0fbf69c859013acdb75749c8a4006",
+  "implementation_sha256": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
   "full_square_chunks": 4194304,
   "generated_regions": [
     {
@@ -248,24 +248,24 @@
       "filename": "jurassic_archipelago-isolated-save.tar.gz",
       "kind": "complete_isolated_native_save",
       "level_name": "fixture",
-      "bytes": 37172650,
-      "sha256": "d5f317eb92b95fa66fa2136311b051eecab49a8d45752476868122de0b1f4646"
+      "bytes": 36712005,
+      "sha256": "53915df3b6322257c626ab97257794f9ebb8d9d535e29d132a5107b864a44aa1"
     },
     {
       "filename": "jurassic_archipelago-reference.tar.gz",
       "kind": "native_dimension_fragment",
-      "bytes": 36658405,
-      "sha256": "b4dea40ee702f0caf411b6162f77901d9465c719f702481f1109aeee224d4561"
+      "bytes": 36205904,
+      "sha256": "98650465ea1fab1645676344f93efd665ddd05d10f69ccede69223e1a00237b2"
     },
     {
       "filename": "jurassic_archipelago-survey-isolated-save.tar.gz",
-      "bytes": 100085284,
-      "sha256": "629deab909f17fb2ccd888da3fcd86edc853d100414b26c6f0ad9aff714c7f5e",
+      "bytes": 97652800,
+      "sha256": "a81417511c1d7b2294b70ea4463e0de9c8ee8aed596ed8893356c96af9b5b21c",
       "level_name": "fixture",
       "kind": "survey_isolated_native_save"
     }
   ],
-  "native_plugin_sha256": "45ca2f3978424caa79d3dabac7e5363ae91491414004fbaa6ec8e4eefc317c83",
+  "native_plugin_sha256": "5917f2e1b12a119e298d64a6eb52441dd63aaf05c609dc9ff4906bc25bfc3e76",
   "limitations": [
     "The Nublar reference and all catalogue rectangles have FULL chunks. Unvisited areas between them generate on demand.",
     "Block samples confirm selected features. Complete routes, interiors and whole islands still require gameplay review.",
@@ -273,7 +273,7 @@
     "Film likeness, gameplay and device acceptance remain pending.",
     "Dynamic dinosaur encounters are not baked into the terrain archive."
   ],
-  "world_uuid": "7fc3af36-12cd-4a5f-a95b-efef0a327fd5",
+  "world_uuid": "5aa86549-7ffc-4bfd-b103-4eb36ca50be3",
   "survey": {
     "bounds_format": "inclusive chunk coordinates [minX,minZ,maxX,maxZ]",
     "imported_reference_bounds": [
@@ -434,9 +434,15 @@
         -570
       ],
       [
+        -559,
+        -648,
+        -530,
+        -633
+      ],
+      [
         -644,
-        -644,
-        -532,
+        -637,
+        -557,
         -620
       ],
       [
@@ -524,8 +530,8 @@
         669
       ]
     ],
-    "unique_survey_chunks": 29991,
-    "verified_unique_full_chunks": 41723,
+    "unique_survey_chunks": 29204,
+    "verified_unique_full_chunks": 40936,
     "verified_anchors": 46,
     "verified_footprints": 46
   }

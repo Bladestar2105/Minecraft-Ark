@@ -595,6 +595,16 @@ final class Structures {
                 }
             }
         }
+        // The eastern end opens onto deep water. Give boats a berth beside the walkway.
+        box(201,base,-152,214,base,-148,DARK_OAK_PLANKS);
+        box(212,base,-158,216,base,-142,OAK_PLANKS);
+        for (int dz : new int[]{-158,-142}) {
+            box(212,0,dz,212,base+2,dz,STRIPPED_DARK_OAK_LOG);
+            block(212,base+3,dz,SEA_LANTERN);
+        }
+        for (int dx : new int[]{204,210}) {
+            for (int dz : new int[]{-152,-148}) box(dx,0,dz,dx,base+1,dz,STRIPPED_DARK_OAK_LOG);
+        }
     }
 
     private void airstrip() {

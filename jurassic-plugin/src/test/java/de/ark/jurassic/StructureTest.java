@@ -100,7 +100,10 @@ public final class StructureTest {
             check(ArrivalProtection.sheltered(location.x(),floor+location.y(),location.z()),
                     "Unprotected visitor route at "+location);
         }
-        check(!ArrivalProtection.sheltered(8200,floor+1,4900),"Road outside visitor center sheltered");
+        check(ArrivalProtection.sheltered(8200,92,4906) && ArrivalProtection.sheltered(8200,92,4916),
+                "Unprotected tour boarding bays");
+        check(!ArrivalProtection.sheltered(8200,91,4900) && !ArrivalProtection.sheltered(8206,92,4916),
+                "Boarding shelter extends outside the stop");
         check(!ArrivalProtection.sheltered(8250,floor+1,4950),"Forest beside approach sheltered");
     }
 
@@ -271,6 +274,12 @@ public final class StructureTest {
                 }
             }
             if (site.kind().equals("aviary")) {
+                for (int x=201;x<=216;x++) {
+                    check(set.get(new Point(x,aboveWater,-150))==(x<212 ? DARK_OAK_PLANKS : OAK_PLANKS),
+                            "Missing aviary berth at "+x);
+                    check(!set.containsKey(new Point(x,aboveWater+1,-150))
+                            && !set.containsKey(new Point(x,aboveWater+2,-150)), "Obstructed aviary berth at "+x);
+                }
                 for (int x=-200;x<=200;x++) {
                     int z=-x*3/4, h=Math.min(24,aboveWater+(200-Math.abs(x))/2);
                     check(set.get(new Point(x,h,z))==DARK_OAK_PLANKS,"Walk missing at "+x);

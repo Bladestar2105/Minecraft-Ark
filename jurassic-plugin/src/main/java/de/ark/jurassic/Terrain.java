@@ -76,7 +76,11 @@ final class Terrain {
                 double distance = lineDistance(x, z, ridge.points());
                 land += ridge.height() * Math.exp(-distance*distance/(ridge.width()*ridge.width()));
             }
-            if (island.style().equals("cliffs")) land += 70;
+            if (island.style().equals("cliffs")) {
+                land += 70;
+                // Leave room for trees above Peña without shearing all high ridges off at 288.
+                if (land>260) land=260+28*(1-Math.exp((260-land)/28));
+            }
             if (island.style().equals("mangrove"))
                 land=66+(land-72)*.43+9*(noise(x,z,56,54)-.5);
             double shore = smooth((coast+220)/320);
@@ -134,11 +138,14 @@ final class Terrain {
             if(site.id().equals("sorna_rescue_beach")) {
                 double shore=smooth((x-site.x()+5)/67.0);
                 double sand=61+5*shore+noise(x,z,20,43);
+                // A low spit connects the landing point to dry sand without closing the channel.
+                double spit=square((x-site.x()-14)/42.0)+square((z-site.z())/22.0);
+                sand=Math.max(sand,61+3.4*smooth((1-spit)*1.5));
                 height+=(sand-height)*smooth((48-distance)/68);
                 continue;
             }
             if(!builtKind(site.kind()) && !site.id().equals("sorna_forest_falls")) continue;
-            double base=rawHeight(site.x(),site.z());
+            double base=site.id().equals("pena_cliff_landing") ? 288 : rawHeight(site.x(),site.z());
             if(site.kind().equals("dock")) {
                 int inland=switch(site.id()) {
                     case "sorna_coastal_landing" -> site.z()-z;
@@ -166,7 +173,42 @@ final class Terrain {
             double weight = smooth((27-distance)/21)*smooth((9190-z)/45.0);
             height += (65+84*smooth((z-8998)/145.0)-height)*weight;
         }
+        // Ease the three steep approaches within a narrow strip, feathering the cut into the hillside.
+        if (x>=7540 && x<=7720 && z>=3090 && z<=3320) {
+            height=ramp(height,x,z,0,(x-7540)/180.0,76,166);
+        } else if (x>=11510 && x<=11600 && Math.abs(z-6500)<=35) {
+            height=ramp(height,x,z,5,(x-11510)/90.0,117,70);
+        } else if (z<=-8840 && z>=-9140 && x>=-11240 && x<=-10930) {
+            height=ramp(height,x,z,9,(-8840-z)/300.0,222,60);
+        } else if (x>=7920 && x<=8310 && z>=3160 && z<=3270) {
+            // Level the width of the tour road on the south face of the Gallimimus valley.
+            int center=3180+(int)Math.round((x-8090)*(x<8090 ? -120.0/280 : 30.0/320));
+            double weight=smooth((14-Math.abs(z-center))/10.0)*smooth(Math.min(x-7920,8310-x)/30.0);
+            if (weight>0) height+=(rawHeight(x,center)-height)*weight;
+        }
         return (int)Math.round(height);
+    }
+
+    private static double ramp(double height,int x,int z,int trail,double t,double start,double end) {
+        double distance=lineDistance(x,z,TerrainData.TRAILS[trail]);
+        double weight=smooth((28-distance)/23)*smooth(Math.min(t,1-t)*16);
+        return height+(start+(end-start)*smooth(t)-height)*weight;
+    }
+
+    static int gorgeOffset(int x,int z) {
+        return z-2580-(int)Math.round((x-6990)*180.0/370);
+    }
+
+    static boolean viaduct(int x,int z) {
+        return x>=7230 && x<=7340 && Math.abs(gorgeOffset(x,z))<=3;
+    }
+
+    // Road decks do not raise the terrain below them. The arrival trail spans the Nublar gorge.
+    static int roadHeight(int x,int z,int ground) {
+        int y=Math.max(ground,TerrainData.SEA+1);
+        if (viaduct(x,z))
+            y=Math.max(y,154-(int)Math.round((x-7230)*15.0/110));
+        return y;
     }
     static boolean builtKind(String kind) {
         return switch(kind) {
@@ -213,7 +255,8 @@ final class Terrain {
         return false;
     }
     boolean road(int x, int z) {
-        double width=2.3+1.4*noise(x,z,9,59);
+        if (viaduct(x,z)) return true;
+        double width=Math.max(2.6,2.3+1.4*noise(x,z,9,59));
         for(int[][] trail:TerrainData.TRAILS)
             if(near(x,z,trail,4) && lineDistance(x,z,trail)<width) return true;
         for(Site s:TerrainData.SITES)

@@ -203,6 +203,17 @@ sparse gameplay scenery, not copied settlements asserted to appear in a film.
 - Film-scale terrain and client sight distance are evaluated separately. Camera
   views must still communicate the scene with the actual tested view distance.
 
+## Generator 5 tour cars
+
+The [Jurassic Park Motor Pool Explorer reference](https://jpmotorpool.com/reference/explorer/explorer_guide.php)
+documents the vehicle silhouette, paint, glazing and door numbers.
+The [tour vehicle history](https://jurassicwiki.com/wiki/Tour_Vehicle_%28Film_Universe%29)
+identifies the numbered cars on the visitors' trip. The park uses 04 and 05.
+The block-built shells, four seats, ten-block spacing, automatic departure
+and loop through this park are original gameplay adaptations. The models use
+Minecraft materials and text. No studio artwork or licensed vehicle meshes
+are bundled.
+
 ## Visual evidence labels
 
 Every delivered image is labeled as one of: `heightmap`, `source-model render`,

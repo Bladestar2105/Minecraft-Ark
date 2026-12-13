@@ -62,14 +62,16 @@ final class JurassicGenerator extends ChunkGenerator {
     }
     @Override public void generateSurface(WorldInfo world, Random ignored, int cx, int cz, ChunkData data) {
         Painter p=new Painter(cx,cz,data,jungleLeaves,spruceLeaves);
+        int[] roads=null;
+        int count=0;
         for(int z=0;z<16;z++) for(int x=0;x<16;x++) {
             int wx=cx*16+x,wz=cz*16+z,h=p.height(terrain,wx,wz);
-            double density=Terrain.random(wx,wz,21);
             if(terrain.road(wx,wz)) {
-                p.block(wx,Math.max(h,TerrainData.SEA+1),wz,h<=TerrainData.SEA ? Material.DARK_OAK_PLANKS :
-                        density<.28 ? Material.COARSE_DIRT : density<.4 ? Material.ROOTED_DIRT : Material.GRAVEL);
+                if (roads==null) roads=new int[256];
+                roads[count++]=(h<<8)|(z<<4)|x;
             } else if(h>TerrainData.SEA+4 && !Terrain.actorPad(wx,wz) && !terrain.reserved(wx,wz,0)
                     && (Math.abs(wx-8192)>2 || Math.abs(wz-3072)>2)) {
+                double density=Terrain.random(wx,wz,21);
                 boolean field=terrain.field(wx,wz);
                 double patch=Terrain.noise(wx,wz,11,22);
                 if(field && Math.abs(wx+5000)<550 && Math.abs(wz+4000)<275 && density<.56+.42*patch) {
@@ -87,6 +89,11 @@ final class JurassicGenerator extends ChunkGenerator {
             for(int gx=Math.floorDiv(cx*16-9,13);gx<=Math.floorDiv(cx*16+24,13);gx++)
                 tree(p,gx,gz);
         if(Math.abs(cx*16+8-8185)<42 && Math.abs(cz*16+8-3062)<22) fallenTree(p);
+        // A neighbouring tree may overhang a steep road. Pave after vegetation but before buildings.
+        for (int i=0;i<count;i++) {
+            int cell=roads[i];
+            pave(p,cx*16+(cell&15),cz*16+((cell>>4)&15),cell>>8);
+        }
         for(Terrain.Site site:TerrainData.SITES) {
             if(Math.abs(cx*16+8-site.x())>site.width()/2+24 || Math.abs(cz*16+8-site.z())>site.depth()/2+24) continue;
             Structures.paint(p,terrain,site);
@@ -99,6 +106,30 @@ final class JurassicGenerator extends ChunkGenerator {
                 }
             }
             if (site.id().equals("nublar_brachiosaurus")) lagoonGrove(p,site);
+        }
+    }
+
+    private static void pave(Painter p,int x,int z,int ground) {
+        int y=Terrain.roadHeight(x,z,ground);
+        double density=Terrain.random(x,z,21);
+        p.box(x,y+1,z,x,y+4,z,Material.AIR);
+        if (!Terrain.viaduct(x,z)) {
+            p.block(x,y,z,ground<=TerrainData.SEA ? Material.DARK_OAK_PLANKS :
+                    density<.28 ? Material.COARSE_DIRT : density<.4 ? Material.ROOTED_DIRT : Material.GRAVEL);
+            return;
+        }
+        // Twin masonry piers, capped timber girders and guardrails outside the five-wide lane.
+        int edge=Math.abs(Terrain.gorgeOffset(x,z));
+        int span=x%20;
+        if (span<=2 && y>ground+3) {
+            if (edge==2 || edge==1) p.box(x,ground,z,x,y-3,z,Material.STONE_BRICKS);
+            p.block(x,y-2,z,Material.POLISHED_ANDESITE);
+        }
+        p.block(x,y-1,z,Material.STRIPPED_DARK_OAK_WOOD);
+        p.block(x,y,z,Material.DARK_OAK_PLANKS);
+        if (edge==3) {
+            p.block(x,y+1,z,Material.DARK_OAK_LOG);
+            if (span==1) p.block(x,y+2,z,Material.SEA_LANTERN);
         }
     }
     // Keep an open approach from the south and frame the water with a staggered canopy.

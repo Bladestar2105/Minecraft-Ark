@@ -52,6 +52,15 @@ class SiteSurveyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Uncovered site footprint"):
             survey.survey_plan(sites)
 
+    def test_downstream_bend_and_banks_are_in_the_river_survey(self):
+        river = next(s for s in generate.load()[1]["landmarks"] if s["id"] == "sorna_river_route")
+        areas = survey.survey_plan([river])
+        covered = set.union(*(survey.chunks(bounds) for bounds in areas))
+        downstream = river["route"][river["route"].index(river["position"]):]
+        for x, z in survey.centerline(downstream):
+            for dx, dz in ((0, 0), (0, 16), (0, -16), (16, 0), (-16, 0)):
+                self.assertIn(((x+dx)//16, (z+dz)//16), covered)
+
     def test_chunk_bounds_floor_at_negative_edges_and_reject_out_of_border(self):
         self.assertEqual(survey.chunk_bounds(-17, -16, -1, 0), (-2, -1, -1, 0))
         for bounds in ((-16385, 0, 0, 0), (0, 0, 0, 16384), (1, 0, 0, 0)):

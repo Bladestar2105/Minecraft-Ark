@@ -1,0 +1,1 @@
+tour=7410.258 poses=19638 chunks=583 cells=434401 maxLongitudinalStep=1 blockedCells=0 blockedPoses=0 bases={COARSE_DIRT=119390, CUT_SANDSTONE=2438, GRASS_BLOCK=3, GRAVEL=261146, ROOTED_DIRT=51424} obstacles={}
