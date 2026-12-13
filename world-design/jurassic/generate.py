@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Validate/compile shared definitions. World blocks are written only by Paper."""
 import argparse
+import base64
 import hashlib
 import json
 import math
+import runpy
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+GATE = HERE.parent / "jurassic-gate"
 
 
 def identity(config, landmarks):
@@ -17,9 +21,31 @@ def identity(config, landmarks):
 
 def implementation_identity():
     code=ROOT / "jurassic-plugin/src/main/java/de/ark/jurassic"
-    return hashlib.sha256(b"".join((code / name).read_bytes() for name in
+    sources = [code / name for name in
         ("Terrain.java", "Structures.java", "Details.java", "NublarDetails.java",
-         "SornaDetails.java", "IslandDetails.java", "JurassicGenerator.java"))).hexdigest()
+         "SornaDetails.java", "IslandDetails.java", "ClassicSites.java", "WorldSites.java",
+         "GateModel.java", "GateSign.java", "JurassicGenerator.java")]
+    sources.extend(GATE / name for name in ("gate-model.json", "glyphs.json", "sign_maps.py"))
+    sources.append(HERE / "generate.py")
+    return hashlib.sha256(b"".join(path.read_bytes() for path in sources)).hexdigest()
+
+
+def gate_payload():
+    """Port the project model, never its spawn coordinates, map IDs or entity UUIDs."""
+    model = json.loads((GATE / "gate-model.json").read_bytes())
+    sign, colors = runpy.run_path(str(GATE / "sign_maps.py"))["build_sign"](model)
+    if model["mapSign"] != sign or model["front"] != "-Z" or model["bounds"]["max"][2] != 8:
+        raise ValueError("Check the gate orientation or regenerate the sign masks")
+    palette = sorted({row[3] for row in model["blocks"]})
+    # Centre the nine rows on the road. Paper rotates directional block states.
+    blocks = [[-x, y, 4-z, palette.index(state)] for x, y, z, state in model["blocks"]]
+    tiles = []
+    for tile in sign["tiles"]:
+        x, y, z = tile["position"]
+        pixels = colors[tile["mapId"]]
+        tiles.append(dict(x=x+480, y=y-113, z=z+376,
+                          pixels=base64.b64encode(zlib.compress(pixels, 9)).decode("ascii")))
+    return dict(palette=palette, blocks=blocks, tiles=tiles)
 
 
 def validate_cameras(meadow):
@@ -270,6 +296,7 @@ def compile_definitions():
     resources.mkdir(parents=True, exist_ok=True)
     for name in ("archipelago.json", "landmarks.json"):
         (resources / name).write_bytes((HERE / name).read_bytes())
+    (resources / "nublar-gate.json").write_text(json.dumps(gate_payload(), separators=(",", ":")))
     print(f"Compiled {len(landmarks['landmarks'])} shared sites; definitions {identity(config, landmarks)}")
 
 

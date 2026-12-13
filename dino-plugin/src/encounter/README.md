@@ -9,7 +9,7 @@ world. `EncounterFixture.jar` is a test helper, not a production plugin.
 python3 dino-plugin/encounter-runtime-test.py \
   --java-home /path/to/jdk25 \
   --paper-cache /path/to/cached-server \
-  --paper-jar /path/to/paper-26.3-273.jar \
+  --paper-jar /path/to/paper-26.3-277.jar \
   --output output/scene-checks
 ```
 

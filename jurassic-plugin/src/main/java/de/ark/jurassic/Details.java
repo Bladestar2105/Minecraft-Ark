@@ -6,7 +6,10 @@ import org.bukkit.Material;
 record Details(JurassicGenerator.Painter painter, Terrain terrain, Terrain.Site site) {
     static void paint(JurassicGenerator.Painter p, Terrain terrain, Terrain.Site site) {
         Details details = new Details(p, terrain, site);
-        if (site.id().startsWith("sorna_")) SornaDetails.paint(details);
+        if (site.kind().equals("district")) {
+            if (site.id().startsWith("sorna_") || site.id().startsWith("nublar_")) ClassicSites.paint(details);
+            else WorldSites.paint(details);
+        } else if (site.id().startsWith("sorna_")) SornaDetails.paint(details);
         else if (site.id().startsWith("nublar_")) NublarDetails.paint(details);
         else IslandDetails.paint(details);
     }

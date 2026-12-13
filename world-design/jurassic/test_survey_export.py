@@ -73,7 +73,7 @@ class SurveyExportTests(unittest.TestCase):
         statuses = {s["id"]: s["status"] for s in manifest["landmarks"]}
         self.assertEqual(statuses["nublar_gallimimus"], "generated")
         self.assertEqual(set(statuses.values()), {"generated"})
-        self.assertEqual(len(statuses),37)
+        self.assertEqual(len(statuses),46)
         self.assertTrue(all(i["status"]=="partially_generated" for i in manifest["islands"]))
         quests = json.loads((self.destination / "quest-landmarks.json").read_text())
         self.assertEqual({s["id"]: s["status"] for s in quests["landmarks"]}, statuses)

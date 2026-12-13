@@ -147,7 +147,25 @@ SIGNATURES = {
     "nublar_arrival_falls": [(0, 0, "white_concrete"), (-12, -36, "water")],
     "nublar_brachiosaurus": [(0, 0, "grass_block"),
                              (-29, -4, "water"), (-33, -6, "clay")],
-    "nublar_main_gate": [(-13, 0, "chiseled_stone_bricks"), (13, 0, "chiseled_stone_bricks")],
+    "nublar_main_gate": [(side*x, z, "campfire") for side in (-1, 1) for x, z in ((9, 3), (8, 2), (8, 1))]
+                        + [(0, 12, "cut_sandstone"), (-19, 0, "dark_oak_log"), (8, 9, "lantern"),
+                           (14, 0, "iron_chain")],
+    "nublar_theatre": [(0, -12, "light_blue_concrete"), (-9, -5, "red_terracotta")],
+    "nublar_dining": [(0, -10, "cake"), (0, -14, "green_terracotta")],
+    "nublar_perimeter": [(-21, -6, "jungle_planks"), (-21, -11, "jungle_log"),
+                         (23, -19, "waxed_weathered_cut_copper"), (0, -27, "yellow_concrete"),
+                         (21, -21, "cartography_table")],
+    "sorna_high_hide": [(0, -4, "waxed_oxidized_cut_copper"), (0, -4, "polished_deepslate"),
+                        (12, -4, "spruce_log"), (-24, 11, "cartography_table"),
+                        (19, -4, "waxed_exposed_cut_copper")],
+    "sorna_refuge": [(20, -4, "spruce_planks"), (17, -12, "barrel"), (-23, 0, "birch_planks"),
+                     (-23, -4, "orange_concrete"), (-30, 26, "yellow_wool")],
+    "matanceros_resort": [(0, -28, "sea_lantern"), (-43, -27, "blue_concrete"), (-36, 23, "cyan_concrete"),
+                          (43, -37, "water"), (32, -27, "glass"), (29, -39, "sea_lantern")],
+    "pena_evacuation": [(-43, -25, "red_concrete"), (43, -25, "yellow_concrete"), (37, 24, "orange_concrete")],
+    "tacano_sanctuary": [(0, -28, "waxed_lightning_rod"), (-43, -25, "honey_block"), (43, -25, "black_stained_glass")],
+    "muerta_research": [(0, -28, "waxed_oxidized_copper"), (-43, -25, "waxed_exposed_copper"),
+                        (43, -25, "sea_lantern"), (-52, 15, "black_stained_glass"), (-49, 41, "light_blue_stained_glass")],
     "nublar_tour_road": [(0, 0, "gravel")],
     "nublar_visitor_center": [(0, 3, "bone_block"), (0, 0, "polished_andesite")],
     "nublar_kitchen": [(7, 0, "smoker")],
@@ -255,6 +273,24 @@ def tour_profile(samples, route):
                 largest_step=largest_step, two_air_blocks_above=True)
 
 
+def check_gate(samples, x, z, blocks):
+    """Audit the whole nine-row model and the free opening under the arch."""
+    column = samples[x, z][1]
+    grade = max((y for y, m in column.items() if m in {"coarse_dirt", "gravel"}), default=None)
+    if grade is None:
+        raise ValueError("Missing gate threshold")
+    for dx, dy, dz, state in blocks:
+        material = state.split("[")[0].removeprefix("minecraft:")
+        if samples[x-dx, z+4-dz][1].get(grade+dy) != material:
+            raise ValueError(f"Gate model mismatch at {x-dx}, {grade+dy}, {z+4-dz}")
+    for dx in range(-6, 7):
+        for dz in range(-4, 5):
+            passage = samples[x+dx, z+dz][1]
+            if any(passage.get(grade+dy) != "air" for dy in range(1, 16)):
+                raise ValueError(f"Gate passage obstructed at {x+dx}, {z+dz}")
+    return dict(grade=grade, model_materials=len(blocks), clear_width=13, clear_height=15, depth=9)
+
+
 def check_ravine(column):
     water = max((y for y, block in column.items() if block == "water"), default=None)
     if water is None or any(block != "air" for y, block in column.items() if y > water):
@@ -268,11 +304,17 @@ def audit(regions, requested, sites, grades):
     for site in sites:
         x, z = site["position"]
         positions.update(tuple(p) for p in [site["position"], *site["access"]])
+        if site["id"] == "nublar_main_gate":
+            model = json.loads((generate.GATE / "gate-model.json").read_bytes())["blocks"]
+            positions.update((x-dx, z+4-dz) for dx, _, dz, _ in model)
         if site["id"] == "nublar_tour_road":
             # Continue past the catalogued access point to the paved entrance.
             visitor = next(s for s in sites if s["id"] == "nublar_visitor_center")
             vx, vz = visitor["position"]
-            tour = list(centerline([*site["access"], [vx, vz - 75]]))
+            gate = next(s for s in sites if s["id"] == "nublar_main_gate")
+            if gate["access"][-1] != site["access"][0]:
+                raise ValueError("Gate is disconnected from the visitor-centre road")
+            tour = list(centerline([*gate["access"], *site["access"][1:], [vx, vz - 75]]))
             positions.update(tour)
         if site["id"] == "sorna_trailer_camp":
             positions.add((x - 8, z - 50))
@@ -295,6 +337,8 @@ def audit(regions, requested, sites, grades):
             blocks = samples[ax, az][1]
             access.append([ax, y, az, blocks[y], blocks.get(y + 1), blocks.get(y + 2)])
         results[site["id"]] = dict(center=samples[x, z][0], access=access, signatures=signatures)
+        if site["id"] == "nublar_main_gate":
+            results[site["id"]]["gate"] = check_gate(samples, x, z, model)
         if site["id"] == "sorna_trailer_camp":
             pool = check_ravine(samples[x - 8, z - 50][1])
             results[site["id"]]["open_ravine_pool"] = [x - 8, pool, z - 50]

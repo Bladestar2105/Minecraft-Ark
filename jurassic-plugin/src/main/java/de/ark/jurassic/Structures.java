@@ -134,6 +134,7 @@ final class Structures {
             block(d,0,12,SEA_LANTERN);
         }
         skeleton();
+        visitorWings();
         // Kitchen (+50,+30), control (-50,+30), lab (-5,+50) follow the interior records.
         for(int dx : new int[]{40,57}) {
             box(dx,1,20,dx+2,2,39,IRON_BLOCK);
@@ -153,6 +154,60 @@ final class Structures {
         for(int dz=22;dz<=38;dz+=4) box(-66,3,dz,-66,5,dz+2,CYAN_STAINED_GLASS);
         incubators(-17,50);
         incubators(1,50);
+    }
+
+    // Both north wings connect to the existing glass galleries at the side doors.
+    private void visitorWings() {
+        for (int side : new int[]{-1,1}) {
+            int a=70*side, inner=side<0?-70:54;
+            room(a,-27,20,16,11,SMOOTH_SANDSTONE,DARK_OAK_PLANKS);
+            box(inner,0,-3,inner+16,0,3,CUT_SANDSTONE);
+            for (int dz : new int[]{-3,3}) box(inner,1,dz,inner+16,6,dz,GLASS);
+            box(inner,7,-3,inner+16,7,3,DARK_OAK_PLANKS);
+            box(a-3,0,-11,a+3,0,3,CUT_SANDSTONE);
+            for (int dx : new int[]{a-3,a+3}) box(dx,1,-10,dx,6,3,GLASS);
+            box(a-3,7,-10,a+3,7,3,DARK_OAK_PLANKS);
+            box(inner,1,-2,inner+16,5,2,AIR);
+            box(a-2,1,-11,a+2,5,2,AIR);
+            for (int i=0;i<3;i++) block(a,7,-i*4,SEA_LANTERN);
+        }
+        // Auditorium with an amber-lit screen and a double helix across it.
+        box(-86,0,-40,-54,0,-15,POLISHED_DEEPSLATE);
+        box(-85,1,-41,-55,10,-41,BLACK_CONCRETE);
+        box(-83,2,-40,-57,9,-40,YELLOW_TERRACOTTA);
+        for (int i=-11;i<=11;i++) {
+            int dy=(int)Math.round(3*Math.sin(i*Math.PI/6));
+            box(-70+i,6-Math.abs(dy),-39,-70+i,6+Math.abs(dy),-39,ORANGE_STAINED_GLASS);
+            block(-70+i,6-dy,-39,SEA_LANTERN);
+            block(-70+i,6+dy,-39,LIGHT_BLUE_CONCRETE);
+        }
+        for (int row=0; row<4; row++) for (int side : new int[]{-1,1}) {
+            int dx=-70+side*9, dz=-33+row*4;
+            box(dx-5,1,dz,dx+5,1,dz+1,RED_WOOL);
+            box(dx-5,2,dz+1,dx+5,2,dz+1,RED_TERRACOTTA);
+            for (int offset=-4;offset<=4;offset+=4) block(dx+offset,1,dz,DARK_OAK_SLAB);
+        }
+        // Dining room with a lit mural, serving counter, banquettes and palm planters.
+        box(52,1,-42,88,9,-42,BLUE_TERRACOTTA);
+        for (int dx=-17;dx<=17;dx++) {
+            int h=4+(int)Math.round(2*Math.cos(dx*.46));
+            box(70+dx,1,-41,70+dx,h,-41,GREEN_TERRACOTTA);
+            block(70+dx,h+1,-41,LIME_TERRACOTTA);
+        }
+        box(56,1,-38,84,1,-36,POLISHED_GRANITE);
+        for (int dx=58;dx<=82;dx+=6) block(dx,2,-37,CAKE);
+        for (int dx : new int[]{58,64,76,82}) for (int dz : new int[]{-29,-20}) {
+            box(dx-1,1,dz-1,dx+1,1,dz+1,SMOOTH_QUARTZ);
+            for (int side : new int[]{-1,1}) box(dx-1,1,dz+2*side,dx+1,1,dz+2*side,SPRUCE_SLAB);
+            box(dx,7,dz,dx,10,dz,DARK_OAK_FENCE);
+            block(dx,6,dz,SHROOMLIGHT);
+        }
+        for (int dx : new int[]{53,87}) for (int dz : new int[]{-33,-16}) {
+            box(dx-1,1,dz-1,dx+1,1,dz+1,TERRACOTTA);
+            box(dx,2,dz,dx,5,dz,JUNGLE_LOG);
+            box(dx-2,6,dz-1,dx+2,6,dz+1,JUNGLE_LEAVES);
+            box(dx-1,7,dz-2,dx+1,7,dz+2,JUNGLE_LEAVES);
+        }
     }
 
     private void skeleton() {
@@ -204,37 +259,57 @@ final class Structures {
         }
     }
 
+    // The model supplies the doors, arch and stonework. Keep the 13-wide lane
+    // clear to the threshold, with a guide strip between the two wheel tracks.
     private void gate() {
-        box(-8,0,-18,8,0,18,GRAVEL);
-        box(-8,1,-18,8,1,18,AIR);
+        for (int dz=-18; dz<=18; dz++) {
+            int width = 6 - Math.max(0, Math.abs(dz)-9)/3;
+            for (int dx=-width; dx<=width; dx++) {
+                Material road = dx==0 ? CUT_SANDSTONE : Math.abs(dx)==2 ? COARSE_DIRT : GRAVEL;
+                block(dx,0,dz,road);
+            }
+        }
         for (int side : new int[]{-1,1}) {
-            int a=side*13;
-            for(int i=0;i<3;i++) {
-                int w=5-i;
-                box(a-w,1+i*8,-w,a+w,8+i*8,w,STONE_BRICKS);
-                box(a-w,8+i*8,-w,a+w,8+i*8,w,CHISELED_STONE_BRICKS);
+            for (int i=12; i<=26; i+=7) {
+                int dx = i*side;
+                box(dx,0,0,dx,8,0,DARK_OAK_LOG);
+                block(dx,9,0,POLISHED_BLACKSTONE_SLAB);
+                for (int y : new int[]{2,5,8}) block(dx,y,0,SMOOTH_BASALT);
             }
-            box(a-3,25,-3,a+3,25,3,POLISHED_BLACKSTONE);
-            block(a,26,0,CAMPFIRE);
-            for (int i=0;i<3;i++) {
-                int h=6+i*7;
-                box(a-1,h,-6,a+1,h,-4,POLISHED_BLACKSTONE);
-                block(a,h+1,-6,CAMPFIRE);
+            for (int dx=9; dx<=25; dx++) for (int dz=-17; dz<=17; dz++) {
+                if (Math.abs(dz)<=5 || Math.abs(dz)+dx<19) continue;
+                double n=Terrain.random(side*dx,dz,94);
+                if (n<.22) block(side*dx,1,dz,FERN);
+                else if (n<.37) block(side*dx,1,dz,MOSSY_COBBLESTONE);
+                else if (n<.58) box(side*dx,1,dz,side*dx,n<.47?1:2,dz,JUNGLE_LEAVES);
             }
-            box(side*9,1,4,side*9,16,15,DARK_OAK_LOG);
-            for (int h : new int[]{2,9,15})
-                box(side*8,h,4,side*8,h,15,BLACK_CONCRETE);
-            for (int i=0;i<=10;i++) block(side*8,3+i,5+i,STRIPPED_DARK_OAK_WOOD);
+            palm(side*17,10,side==1?13:10,side);
+            palm(side*21,-10,side==1?11:15,-side);
+            for (int sign : new int[]{-1,1}) {
+                int dx=side*8,dz=sign*9;
+                block(dx,1,dz,MOSSY_STONE_BRICKS);
+                block(dx,2,dz,LANTERN);
+            }
         }
-        // The stepped timber arch carries an amber sun with a dark claw motif.
-        for(int i=-12;i<=12;i++) {
-            int h=21-Math.abs(i)/4;
-            box(i,h,-2,i,h+4,2,DARK_OAK_PLANKS);
-            block(i,h,-3,RED_TERRACOTTA);
-            block(i,h+4,-3,RED_TERRACOTTA);
-            if(Math.abs(i)<=3) box(i,h+1,-3,i,h+3,-3,YELLOW_TERRACOTTA);
+    }
+
+    private void palm(int dx, int dz, int height, int tilt) {
+        for (int dy=1; dy<=height; dy++) {
+            int offset=dy/5*tilt;
+            block(dx+offset,dy,dz,JUNGLE_LOG);
+            if (dy%5==0) block(dx+offset-tilt,dy,dz,JUNGLE_LOG);
         }
-        for(int i=-2;i<=2;i+=2) block(i,23,-3,BLACK_CONCRETE);
+        int center=dx+height/5*tilt;
+        block(center,height+1,dz,JUNGLE_LEAVES);
+        for (int ax=-1; ax<=1; ax++) for (int az=-1; az<=1; az++) {
+            if (ax==0 && az==0) continue;
+            int length=ax*az==0?5:4;
+            for (int i=1; i<=length; i++) {
+                int y=height+2-Math.abs(i-2);
+                block(center+ax*i,y,dz+az*i,JUNGLE_LEAVES);
+                if (i<length) block(center+ax*i,y-1,dz+az*i,JUNGLE_LEAVES);
+            }
+        }
     }
 
     private void landing(boolean arrival) {

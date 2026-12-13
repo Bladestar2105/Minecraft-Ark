@@ -68,7 +68,7 @@ public final class StructureTest {
             todo.add(new Point(x,0,z-1)); todo.add(new Point(x,0,z+1));
         }
         for (Point target : new Point[]{new Point(0,0,0), new Point(50,0,30),
-                new Point(-50,0,30), new Point(-5,0,50)}) {
+                new Point(-50,0,30), new Point(-5,0,50), new Point(-70,0,-27), new Point(70,0,-27)}) {
             check(seen.contains(target),"No two-block-high path from the forecourt to "+target);
         }
     }
@@ -148,6 +148,83 @@ public final class StructureTest {
             check(!blocks.containsKey(new Point(x,y,z)), "Obstructed access at " + id);
     }
 
+    // Follow straight runs from the registered trail entrance. Sloping runs change one block per step.
+    private static void walk(Terrain.Site site, Map<Point,Material> blocks, Point... corners) {
+        int[] entry=site.access()[0];
+        Point start=new Point(entry[0]-site.x(),0,entry[1]-site.z());
+        int grade=TERRAIN.height(site.x(),site.z());
+        for (Point end : corners) {
+            int dx=end.x()-start.x(), dy=end.y()-start.y(), dz=end.z()-start.z();
+            int distance=Math.abs(dx)+Math.abs(dz);
+            check((dx==0 || dz==0) && (dy==0 || Math.abs(dy)==distance),
+                    site.id()+" invalid walking segment "+start+" to "+end);
+            for (int i=0;i<=distance;i++) {
+                int x=start.x()+i*Integer.signum(dx), y=start.y()+i*Integer.signum(dy);
+                int z=start.z()+i*Integer.signum(dz);
+                Point floor=new Point(x,y,z);
+                Material support=blocks.get(floor);
+                // The fixture only paints structures. Short stretches cross the graded clearing.
+                boolean ground=support==null && y==0 && TERRAIN.height(site.x()+x,site.z()+z)==grade;
+                check(ground || (support!=null && support!=WATER),site.id()+" missing floor at "+floor);
+                // A step also needs clearance above the lower tread while moving to the higher one.
+                int clearance=(dy>0 && i<distance) || (dy<0 && i>0) ? 3 : 2;
+                for (int h=1;h<=clearance;h++)
+                    check(!blocks.containsKey(new Point(x,y+h,z)),site.id()+" route blocked at "+floor);
+            }
+            start=end;
+        }
+    }
+
+    private static void districtRoutes(Terrain.Site site, Map<Point,Material> blocks) {
+        Point fork=new Point(0,0,16), plaza=new Point(0,0,0);
+        switch (site.id()) {
+            case "nublar_perimeter" -> {
+                walk(site,blocks,new Point(0,0,-31));
+                walk(site,blocks,fork,new Point(-21,0,16),new Point(-21,0,7),
+                        new Point(-21,10,-3),new Point(-21,10,-6));
+                walk(site,blocks,fork,new Point(23,0,16),new Point(23,0,-1),
+                        new Point(23,12,-13),new Point(23,12,-19));
+            }
+            case "sorna_high_hide" -> {
+                walk(site,blocks,fork,new Point(4,0,16),new Point(4,0,13),
+                        new Point(4,11,2),new Point(4,11,-4),new Point(0,11,-4));
+                walk(site,blocks,fork,new Point(-24,0,16),new Point(-24,0,12));
+                walk(site,blocks,fork,new Point(19,0,16),new Point(19,0,-2));
+            }
+            case "sorna_refuge" -> {
+                walk(site,blocks,fork,new Point(-23,0,16),new Point(-23,0,12),
+                        new Point(-23,2,10),new Point(-23,2,0));
+                walk(site,blocks,fork,new Point(20,0,16),new Point(20,0,9),
+                        new Point(20,3,6),new Point(20,3,-12));
+            }
+            case "matanceros_resort" -> {
+                walk(site,blocks,new Point(0,0,-28));
+                walk(site,blocks,plaza,new Point(-43,0,0),new Point(-43,0,-27));
+                walk(site,blocks,plaza,new Point(29,0,0),new Point(29,0,-16),
+                        new Point(29,-6,-22),new Point(29,-6,-39));
+                walk(site,blocks,plaza,new Point(-38,0,0),new Point(-38,0,24));
+            }
+            case "pena_evacuation" -> {
+                walk(site,blocks,new Point(0,0,-26));
+                walk(site,blocks,plaza,new Point(-43,0,0),new Point(-43,0,-25));
+                walk(site,blocks,plaza,new Point(33,0,0),new Point(33,0,-25));
+                walk(site,blocks,plaza,new Point(43,0,0),new Point(43,0,24));
+            }
+            case "tacano_sanctuary" -> {
+                walk(site,blocks,new Point(0,0,-28));
+                walk(site,blocks,plaza,new Point(-38,0,0),new Point(-38,0,-25));
+                walk(site,blocks,plaza,new Point(36,0,0),new Point(36,0,-25));
+                walk(site,blocks,plaza,new Point(43,0,0),new Point(43,0,32));
+            }
+            case "muerta_research" -> {
+                walk(site,blocks,new Point(0,0,-28));
+                walk(site,blocks,plaza,new Point(-43,0,0),new Point(-43,0,-25));
+                walk(site,blocks,plaza,new Point(43,0,0),new Point(43,0,-39));
+                walk(site,blocks,plaza,new Point(-43,0,0),new Point(-43,0,39),new Point(-49,0,39));
+            }
+        }
+    }
+
     public static void main(String[] args) {
         arrivalAreas();
         newApproaches();
@@ -160,6 +237,9 @@ public final class StructureTest {
                 && center.get(new Point(1,1,50))==SEA_LANTERN,"Missing illuminated lab incubator");
         check(center.equals(paint("nublar_visitor_center",6,true)), "Chunk order changes visitor center");
         var gate=paint("nublar_main_gate",2,false);
+        check(gate.get(new Point(0,0,12))==CUT_SANDSTONE && gate.get(new Point(-19,7,0))==DARK_OAK_LOG,
+                "Missing gate approach or cable posts");
+        check(gate.equals(paint("nublar_main_gate",2,true)), "Chunk order changes gate approach");
         for(int z=-17;z<=17;z++) for(int x=-5;x<=5;x++) for(int y=1;y<=7;y++)
             check(!gate.containsKey(new Point(x,y,z)), "Gate obstructs the tour road");
         var landing=paint("nublar_arrival_falls",5,false);
@@ -172,6 +252,7 @@ public final class StructureTest {
             int radius=Math.max(site.width(),site.depth())/32+2;
             var set=paint(site.id(),radius,false);
             check(!set.isEmpty(),site.id()+" has no blocks");
+            if (site.kind().equals("district")) districtRoutes(site,set);
             if (site.kind().equals("nest")) {
                 check(set.get(new Point(0,0,0))==BROWN_TERRACOTTA
                         && set.get(new Point(0,1,0))==TURTLE_EGG,"Missing nest at "+site.id());
@@ -198,6 +279,6 @@ public final class StructureTest {
                 }
             }
         }
-        System.out.println("StructureTest: footprints, connected rooms, chunk order, road, cascade, docks, nests and aviary passed");
+        System.out.println("StructureTest: footprints, connected rooms, district routes, chunk order, road, cascade, docks, nests and aviary passed");
     }
 }

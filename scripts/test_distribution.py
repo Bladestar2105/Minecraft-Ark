@@ -431,16 +431,21 @@ class DistributionTests(unittest.TestCase):
                     download(item, root / "rejected", root=root)
                 self.assertFalse((root / "rejected" / item["name"]).exists())
 
-    def test_project_bundle_contains_every_dinosaur_source_and_runtime_check(self):
+    def test_project_bundle_contains_dinosaur_and_island_sources_and_checks(self):
         root = Path(__file__).resolve().parents[1]
         names = set(package.source_files(root))
         required = {str(path.relative_to(root))
                     for pattern in ('dino-plugin/src/**/*.java', 'dino-plugin/src/**/*.yml',
                                     'dino-plugin/src/**/*.properties', 'dino-plugin/*-test.py',
                                     'dino-plugin/*-test.mjs', 'dino-plugin/*-checks.mjs',
-                                    'world-design/*fence*.py', 'dino-models/verify_*.py')
+                                    'world-design/*fence*.py', 'dino-models/verify_*.py',
+                                    'jurassic-plugin/src/**/*.java', 'jurassic-plugin/src/**/*.yml',
+                                    'world-design/jurassic/*.py', 'world-design/jurassic/*.json',
+                                    'world-design/jurassic-gate/gate-model.json',
+                                    'world-design/jurassic-gate/glyphs.json',
+                                    'world-design/jurassic-gate/sign_maps.py')
                     for path in root.glob(pattern)}
-        self.assertFalse(required - names, f'Missing runnable dinosaur sources: {sorted(required - names)}')
+        self.assertFalse(required - names, f'Missing runnable sources: {sorted(required - names)}')
 
     def test_bundle_keeps_both_pinned_dependencies_and_refuses_cross_patch_path(self):
         from build_plugins import PATCHES, download

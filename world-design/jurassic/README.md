@@ -1,7 +1,7 @@
 # Jurassic Archipelago — reproducible test world
 
 **Intermediate delivery for six islands.** The playable survey save includes the
-2,048-square Nublar reference, all 37 registered landmark footprints and their
+2,048-square Nublar reference, all 46 registered landmark footprints and their
 access coordinates. Intervening chunks load on demand. See the [native results
 and Java views](RESULTS.md), [coverage manifest](world-manifest.json) and
 [device matrix](acceptance.md). Whole islands still need traversal and visual review.
@@ -58,10 +58,11 @@ server thread. Async generation modifies only ChunkData. No permanent
 plugin chunk tickets are retained. Pause stops new submissions. Wait for
 `job.inflight:false` before a clean checkpoint. Resume rechecks the completed
 prefix in slices of sixteen, rewinding at the first unsaved chunk. It also audits
-a completed job. Repeated requests use saved native chunks and create no entities.
+a completed job. Repeated requests reuse saved chunks. Only the two sign chunks
+need persistent frames. Their map IDs are local to the save.
 
-Generator 3 requires a fresh save or its own generated archive. Keep the
-November and earlier December saves with their original JARs. All three builds
+Generator 4 requires a fresh save or its own generated archive. Keep the
+November and earlier December saves with their original JARs. The builds
 report plugin version 0.1.0, but their hashes and bindings differ.
 Binding includes UUID, seed, generator version, definition SHA and implementation
 SHA. Existing unbound worlds and changed identities are refused. Previously
@@ -70,10 +71,34 @@ a generation job starts automatically. Configure reopening in
 `plugins/ArkJurassic/config.yml`. **No played-terrain migration is implemented.**
 Use a reviewed migration or another isolated world; do not remove binding guards.
 
+### Generator 4 and the tour gate
+
+The [source register](references.md#generator-4-additions) lists the film
+locations, adaptations and deliberate limits. Nine more sites appear in the
+atlas. The two new visitor centre rooms connect via the existing side galleries.
+The seven new districts have a southern entrance and a trail from an existing
+road or landing. Gyrospheres, transport equipment and the gate leaves are static.
+
+Start at the visitor centre forecourt (8200, 4925), follow the road north
+via (8180, 4710), (8150, 4550) and (8050, 4470), then approach the south face
+at (8000, 4340). The gate spans the road at (8000, 4300). The Java command
+below puts an operator on that approach inside the isolated world.
+
+```text
+/execute in minecraft:jurassic_archipelago run tp @s 8000.5 84 4340.5 180 -14
+```
+
+The build compiles the original gate and map artwork from `../jurassic-gate`.
+No spawn-world save or migration script is used. **Keep ArkJurassic enabled.**
+Paper persists locked map identities and the supporting frames. The plugin
+renders the 56 map faces on load. The stored map pixels alone do not contain
+the lettering. Back up the entire save, including its map data.
+
 ### Generator 3 and the playtest fixes
 
 The regular terrain pass builds [thirteen new sets](references.md#generator-3-additions)
-on the six islands. Extract the **generator 3** survey into an empty server
+on the six islands. These additions continue in generator 4.
+Extract the **generator 4** survey into an empty server
 directory and keep its included `plugins/ArkJurassic.jar`. Install ArkDinos
 and, for map tests, ArkAtlas from this revision, one JAR per plugin.
 The [test results](RESULTS.md) identify these builds by SHA-256. The optimized

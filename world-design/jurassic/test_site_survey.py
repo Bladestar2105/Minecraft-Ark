@@ -13,6 +13,20 @@ from test_native_render import chunk_nbt, write_region
 
 
 class SiteSurveyTests(unittest.TestCase):
+    def test_gate_requires_model_materials_and_full_clearance(self):
+        blocks = json.loads((generate.GATE / "gate-model.json").read_bytes())["blocks"]
+        samples = {}
+        for x, y, z, state in blocks:
+            column = samples.setdefault((-x, 4-z), (None, dict.fromkeys(range(1, 16), "air")))[1]
+            column[y] = state.split("[")[0].removeprefix("minecraft:")
+        self.assertEqual(survey.check_gate(samples, 0, 0, blocks)["model_materials"], 1456)
+        samples[6, -4][1][15] = "jungle_leaves"
+        with self.assertRaisesRegex(ValueError, "passage obstructed"):
+            survey.check_gate(samples, 0, 0, blocks)
+        samples[9, 3][1][6] = "air"
+        with self.assertRaisesRegex(ValueError, "model mismatch"):
+            survey.check_gate(samples, 0, 0, blocks)
+
     def test_survey_covers_anchors_access_and_signature_offsets_including_child_rooms(self):
         config, definitions = generate.load()
         sites = definitions["landmarks"]

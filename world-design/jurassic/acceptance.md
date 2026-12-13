@@ -1,5 +1,9 @@
 # Jurassic archipelago: acceptance protocol
 
+The [generator 4 pass](RESULTS.md#generator-4--13-december-2026) covers the
+tour gate and new sets. Keep these measurements separate from the previous
+device and gameplay runs. No new console acceptance is implied.
+
 The [Java retest](RESULTS.md#generator-3-and-the-java-retest) covers two
 generator versions. The long journey and nest runs used the corrected plugins
 on generator 2. The later landmark and Multiverse runs used generator 3.

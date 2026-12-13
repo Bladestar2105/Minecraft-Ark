@@ -79,10 +79,10 @@
   {
     "project": "dungeons-and-taverns",
     "name": "Dungeons and Taverns v6.1.0.zip",
-    "version_id": "B1bgkN74",
-    "version": "6.1.0",
-    "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/B1bgkN74/Dungeons%20and%20Taverns%20v6.1.0.zip",
-    "sha512": "04ce962d540aec13f25c1fb56dc305d4caa515b9245b0b801d235aaf0fe9e1d1dbc6b4c5764c5e64c2587fabff6dfbd6708095532e2dbf187d0d27079a9c637a",
+    "version_id": "oEMI4EMf",
+    "version": "6.2.0",
+    "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/oEMI4EMf/Dungeons%20and%20Taverns%20v6.2.0.zip",
+    "sha512": "baadb520b0c5b8c6265291841927ad0ff7de58c814b7592e219ce7d6fa72ddb5a67f5e657413eeaa5818c3146e16087712976dae9b3dfa0d3cbae9e3672d072b",
     "kind": "datapack"
   },
   {
@@ -178,10 +178,10 @@
   },
   {
     "project": "packetevents",
-    "name": "packetevents-spigot-2.15.0.jar",
-    "version": "2.15.0",
-    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.0/packetevents-spigot-2.15.0.jar",
-    "sha256": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295",
+    "name": "packetevents-spigot-2.15.1.jar",
+    "version": "2.15.1",
+    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar",
+    "sha256": "7574f06ce5bbe2fc6c342c220465eeba4bae95b1aa9765d7ae2c636f370ddd53",
     "kind": "plugin"
   },
   {

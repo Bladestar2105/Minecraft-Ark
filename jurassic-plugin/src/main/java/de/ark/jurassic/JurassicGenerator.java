@@ -18,7 +18,8 @@ import org.bukkit.generator.WorldInfo;
 
 final class JurassicGenerator extends ChunkGenerator {
     final Terrain terrain = new Terrain();
-    private BlockData jungleLeaves,spruceLeaves,mangroveLeaves,oakLeaves,trunk,tallBase,tallTip;
+    GateModel gate;
+    private BlockData jungleLeaves,spruceLeaves,mangroveLeaves,oakLeaves,trunk,tallBase,tallTip,cable;
 
     private static Leaves foliage(Material material) {
         Leaves leaves=(Leaves) material.createBlockData();
@@ -26,6 +27,7 @@ final class JurassicGenerator extends ChunkGenerator {
         return leaves;
     }
     void initialize() {
+        gate = new GateModel(terrain);
         jungleLeaves=foliage(Material.JUNGLE_LEAVES);
         spruceLeaves=foliage(Material.SPRUCE_LEAVES);
         oakLeaves=foliage(Material.OAK_LEAVES);
@@ -33,6 +35,9 @@ final class JurassicGenerator extends ChunkGenerator {
         Orientable log=(Orientable) Material.DARK_OAK_LOG.createBlockData();
         log.setAxis(Axis.X);
         trunk=log;
+        Orientable chain=(Orientable) Material.IRON_CHAIN.createBlockData();
+        chain.setAxis(Axis.X);
+        cable=chain;
         Bisected grass=(Bisected) Material.TALL_GRASS.createBlockData();
         grass.setHalf(Bisected.Half.BOTTOM);
         tallBase=grass.clone();
@@ -56,7 +61,7 @@ final class JurassicGenerator extends ChunkGenerator {
         }
     }
     @Override public void generateSurface(WorldInfo world, Random ignored, int cx, int cz, ChunkData data) {
-        Painter p=new Painter(cx,cz,data);
+        Painter p=new Painter(cx,cz,data,jungleLeaves,spruceLeaves);
         for(int z=0;z<16;z++) for(int x=0;x<16;x++) {
             int wx=cx*16+x,wz=cz*16+z,h=p.height(terrain,wx,wz);
             double density=Terrain.random(wx,wz,21);
@@ -85,6 +90,14 @@ final class JurassicGenerator extends ChunkGenerator {
         for(Terrain.Site site:TerrainData.SITES) {
             if(Math.abs(cx*16+8-site.x())>site.width()/2+24 || Math.abs(cz*16+8-site.z())>site.depth()/2+24) continue;
             Structures.paint(p,terrain,site);
+            if (site == gate.site) {
+                gate.paint(p);
+                for (int side : new int[]{-1,1}) for (int dx=13; dx<26; dx++) {
+                    if (dx==19) continue;
+                    for (int h : new int[]{2,5,8})
+                        p.block(site.x()+side*dx,gate.grade+h,site.z(),cable);
+                }
+            }
             if (site.id().equals("nublar_brachiosaurus")) lagoonGrove(p,site);
         }
     }
@@ -198,9 +211,18 @@ final class JurassicGenerator extends ChunkGenerator {
 
     static final class Painter {
         final int cx,cz; final ChunkData data;
-        Painter(int cx,int cz,ChunkData data){this.cx=cx;this.cz=cz;this.data=data;}
+        final BlockData jungle, spruce;
+        Painter(int cx,int cz,ChunkData data){this(cx,cz,data,null,null);}
+        Painter(int cx,int cz,ChunkData data,BlockData jungle,BlockData spruce) {
+            this.cx=cx;this.cz=cz;this.data=data;this.jungle=jungle;this.spruce=spruce;
+        }
+        private BlockData persistent(Material m) {
+            return m == Material.JUNGLE_LEAVES ? jungle : m == Material.SPRUCE_LEAVES ? spruce : null;
+        }
         int height(Terrain t,int x,int z){return Math.clamp(t.height(x,z),data.getMinHeight()+2,data.getMaxHeight()-32);}
         void block(int x,int y,int z,Material m) {
+            BlockData leaves=persistent(m);
+            if(leaves!=null) { block(x,y,z,leaves); return; }
             if(Math.floorDiv(x,16)==cx && Math.floorDiv(z,16)==cz && y>=data.getMinHeight() && y<data.getMaxHeight())
                 data.setBlock(Math.floorMod(x,16),y,Math.floorMod(z,16),m);
         }
@@ -210,8 +232,12 @@ final class JurassicGenerator extends ChunkGenerator {
         }
         void box(int x0,int y0,int z0,int x1,int y1,int z1,Material m) {
             int ax=Math.max(x0,cx*16),bx=Math.min(x1,cx*16+15),az=Math.max(z0,cz*16),bz=Math.min(z1,cz*16+15);
-            if(ax<=bx && az<=bz) data.setRegion(ax-cx*16,Math.max(y0,data.getMinHeight()),az-cz*16,
-                    bx-cx*16+1,Math.min(y1+1,data.getMaxHeight()),bz-cz*16+1,m);
+            if(ax>bx || az>bz) return;
+            BlockData leaves=persistent(m);
+            int bottom=Math.max(y0,data.getMinHeight()), limit=Math.min(y1+1,data.getMaxHeight());
+            if(bottom>=limit) return;
+            if(leaves==null) data.setRegion(ax-cx*16,bottom,az-cz*16,bx-cx*16+1,limit,bz-cz*16+1,m);
+            else data.setRegion(ax-cx*16,bottom,az-cz*16,bx-cx*16+1,limit,bz-cz*16+1,leaves);
         }
     }
 }

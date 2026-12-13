@@ -1,4 +1,104 @@
-# Native site survey and rendered Java views · 12 December 2026
+# Native site surveys and rendered Java views
+
+## Generator 4 · 13 December 2026
+
+This pass extends generator 3 with the original Jurassic Ark gate, two
+rooms in the visitor centre and seven districts. The [film inventory](references.md#generator-4-additions)
+distinguishes the production references from the invented geography.
+Use the [generator 4 instructions](README.md#generator-4-and-the-tour-gate) and
+the matching ArkJurassic 0.1.0 binary, SHA-256
+`45ca2f3978424caa79d3dabac7e5363ae91491414004fbaa6ec8e4eefc317c83`.
+The generator binds a fresh save. The deployed world, its release identity,
+existing saves and the original spawn gate remain untouched.
+
+The Paper 26.3 build 273 reference run on Temurin 25.0.5+8 stopped and
+restarted at a checkpoint. It recovered a deliberately overstated progress
+counter and completed the 16,384 reference chunks. The saved files contained
+the expected native FULL status for every reference chunk. Repeating the
+open operation with a different seed or implementation is rejected by the binding checks.
+
+The [survey save](reports/sites-v4-20261213.json) contains 41,723 verified
+FULL chunks across six islands. The 29,991 chunks intersecting landmark
+rectangles overlap the initial reference. The survey includes 46 locations,
+134 material checks and 57 approach columns. The nine new entries all have
+two blocks of air above the approach surface. The original river and aviary
+access points include water approaches. Intervening terrain generates as
+players travel. This is partial coverage of the 4,194,304-chunk border.
+
+The Java structure tests follow 25 routes inside the new districts. They check
+the ground, steps, overhead space and both new entrances from the rotunda.
+Separate terrain tests sample the seven connecting trails up to the district
+entrances. The old riverbank near Matanceros had a five-block step and flooded
+sections. The graded approach now rises at most one block per sample.
+
+A rendered Minecraft Java 26.3 client on macOS started at the visitor centre
+forecourt, followed five waypoints to the gate and crossed it in both directions
+using movement input. The seven uninterrupted segments covered 804.5 horizontal
+blocks in 741 intermediate position samples plus segment endpoints. The player reached the southern approach with
+20/20 health. The test used Survival on Peaceful with saturation, on foot.
+Client auto-jump was enabled for the approach and the controller never
+issued a manual jump. Both gate crossings were level at Y=84.
+The server view and simulation distances were 10 and 7 chunks.
+Host load varied. The largest distance between samples was 7.30 blocks on
+the approach. No teleport interrupted the walk. On rejoining after restart
+Paper logged one movement warning at the saved coordinates. The client
+appeared at the recorded finish position. No displacement was observed.
+
+The [gate and client measurements](reports/gate-v4-20261213.json) compare
+the stopped Java save to the original project gate. All 1,456 block states
+matched after the 180-degree turn. Eight fires were lit. The 13 × 15 × 9
+passage was clear. All 686 road samples from the north approach to the
+forecourt had two blocks of headroom and steps of at most one block.
+The same 56 frames and maps survived a clean restart. In both client sessions,
+the SHA-256 hashes of all 56 received colour arrays matched the original
+128 × 128 tiles at their expected positions. The plugin supplies 917,504
+pixels at runtime. Zero stored native pixels is expected for these custom
+renderers. The map display needs the plugin after a restart.
+
+A separate Java client visited the seven districts, auditorium and restaurant
+in Spectator mode. The first runs requested four heights before their chunks
+were generated. They also exposed clouds or unloaded terrain in some views.
+The final run waited for the surrounding 13 × 13 chunks before querying the
+height and comparing the biome key, surface and block above. It completed
+without those warnings. The camera log includes daylit views inside the
+underwater gallery and the filling station. These were isolated test worlds
+using the same JAR, seed and definitions as the survey.
+
+These are static sets. No automated vehicle, moving auditorium or erupting
+volcano was tested. The new sites do not constitute a complete traversal of
+the archipelago. The earlier multiplayer, mounted travel, dinosaur and
+inventory results below apply to the versions named there. A physical
+Switch, Bedrock clients and production deployment remain outside this run.
+
+### Package update and gate retest · 13 December 2026
+
+The [stable Paper build](https://fill.papermc.io/v3/projects/paper/versions/26.3/builds/277)
+and compiler API are now 26.3/277. The server JAR has SHA-256
+`7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425`.
+All 12 shared Java library pins still match Paper's embedded library list.
+The eight plugin JARs rebuilt byte-for-byte with API 277 and
+[PacketEvents 2.15.1](https://github.com/retrooper/packetevents/releases/tag/v2.15.1).
+The Paper builds available for Minecraft 26.4 were still alpha.
+
+The extracted survey package passed 382 file checks and reopened world
+`7fc3af36-12cd-4a5f-a95b-efef0a327fd5` on 277. ArkJurassic, ArkAtlas,
+ArkDinos, BetterModel 3.8.0, PacketEvents 2.15.1, GeyserUtils-Spigot and the
+patched GeyserModelEngine 1.0.10 started together. Loading the two sign chunks
+found 56 frames. The test released both tickets and shut down without errors.
+
+Build 277 [changed map updates](https://github.com/PaperMC/Paper/pull/14534).
+The [separate client retest](reports/gate-277-20261213.json) used only
+ArkJurassic and fresh Java 26.3 profiles. Seven views before restart and
+three after it matched all 917,504 pixels and 56 tile positions each time.
+The original walking test and island survey above remain build 273 results.
+
+The runtime manifest selects [Dungeons and Taverns 6.2.0](https://modrinth.com/datapack/dungeons-and-taverns/version/oEMI4EMf)
+for fresh installs of the main world. Its installed name preserves the
+world's enabled pack ID. The isolated island package uses its own generator.
+It does not include that datapack. CI checks the publisher hashes, pack
+formats and world generation files separately with `scripts/verify_datapacks.py`.
+
+## Previous baseline · 12 December 2026
 
 This revision builds on PR #17 at `4ce28ea91365b7d6a466b7ab0c9bf9d79f81f796`.
 It leaves the deployed server, inventories and fixed world release unchanged.

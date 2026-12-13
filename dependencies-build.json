@@ -1,8 +1,8 @@
 [
   {
-    "name": "paper-api-26.3.build.273-stable.jar",
-    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.273-stable/paper-api-26.3.build.273-stable.jar",
-    "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+    "name": "paper-api-26.3.build.277-stable.jar",
+    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.277-stable/paper-api-26.3.build.277-stable.jar",
+    "sha256": "22b7a285faddef87baf2c26f5b309973181a1e7823553c1c2dbcd2711e300cce"
   },
   {
     "name": "adventure-api-5.2.0.jar",
@@ -80,9 +80,9 @@
     "sha256": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e"
   },
   {
-    "name": "packetevents-spigot-2.15.0.jar",
-    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.0/packetevents-spigot-2.15.0.jar",
-    "sha256": "dbb8c7220f8ba5ef693e1d3c2296d42845d6a6d707a39ad5ab8599cceee92295"
+    "name": "packetevents-spigot-2.15.1.jar",
+    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar",
+    "sha256": "7574f06ce5bbe2fc6c342c220465eeba4bae95b1aa9765d7ae2c636f370ddd53"
   },
   {
     "project": "skinsrestorer",

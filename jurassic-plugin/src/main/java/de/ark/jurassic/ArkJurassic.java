@@ -21,7 +21,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.server.ServerLoadEvent;
 
-/** No automatic creation/import, block commands, entities, or permanent tickets. */
+/** No automatic creation/import or permanent tickets. Only the bound world gets gate frames. */
 public final class ArkJurassic extends JavaPlugin implements Listener {
     private final Gson json=new GsonBuilder().create();
     private final JurassicGenerator generator=new JurassicGenerator();
@@ -114,6 +114,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
                 write(world.getWorldPath().resolve("ark-jurassic.json"),binding());
             }
             getServer().getPluginManager().registerEvents(new ArrivalProtection(world),this);
+            new GateSign(this, world, generator.gate).bind();
             job=validated;
         } catch(IOException | RuntimeException error) {
             if(world!=null) Bukkit.unloadWorld(world,false);

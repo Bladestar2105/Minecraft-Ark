@@ -1,6 +1,6 @@
 # Jurassic archipelago: source register
 
-Research checked on 2026-11-22. This is a reconstruction reference register,
+Research first checked on 2026-11-22 and expanded on 2026-12-13. This is a reconstruction reference register,
 not evidence that a location has been built or accepted. Actual coordinates,
 compressed distances and connections are this project's design decisions.
 
@@ -26,6 +26,9 @@ not the entire fictional island. No fan map or game mechanic establishes canon.
 | `film_tlw1997` | *The Lost World: Jurassic Park* (1997), released film; [Amblin film page](https://amblin.com/movie/lost-world-the-jurassic-park/) | Studio synopsis identifies Isla Sorna / Site B as the abandoned second island and contrasts preservation with exploitation. | Does not place scenes at Minecraft coordinates or establish a two-region island map. |
 | `film_jp2001` | *Jurassic Park III* (2001), released film; [Amblin film page](https://amblin.com/movie/jurassic-park-iii/) | Studio synopsis locates Grant's aerial tour and stranding on Sorna, InGen's former breeding ground. | No precise runway, river or aviary layout is supplied. |
 | `film_jw2015` | *Jurassic World* (2015), released film; [Amblin film page](https://amblin.com/movie/jurassic-world/) | Studio describes a working successor park, 22 story years after the original. | Later-era infrastructure is not evidence of the intact 1993 park's layout. |
+| `film_fk2018` | [Fallen Kingdom](https://amblin.com/movie/jurassic-world-fallen-kingdom/) | Evacuation of Nublar. | The outpost on Peña is an adaptation. |
+| `film_dominion2022` | [Dominion](https://amblin.com/movie/jurassic-world-dominion/) | Dinosaurs and human settlements coexist. | The research valley on Tacaño is a new location. |
+| `film_rebirth2025` | [Rebirth](https://amblin.com/movie/jurassic-world-rebirth/) | A new island expedition. | Muerta and the film's island are different places. |
 | `production_imageengine2015` | [Image Engine production case study](https://image-engine.com/case-studies/jurassic-world/), production source | Identifies the original scene's Grant, Lex and Tim cresting a small hill in a green field into a Gallimimus stampede. Separately describes the 2015 truck-based recreation and hand-animated movement. | The 2015 animal count and truck scene are not prescriptions for the 1993 Minecraft encounter or its performance budget. |
 | `production_universal2015_mirror` | [Universal press kit, externally mirrored by SciFi Japan](https://scifijapan.com/jurassic-world-press-kit), dated 2015-06-03 | Page explicitly credits Universal Pictures. Its design/locations section distinguishes Hawaiian landscape photography from constructed park sets and describes 2015 Main Street and raptor arena. | External mirror, not a studio-hosted map. 2015 designs must not replace 1993 kitchen, pen or visitor-center requirements. |
 | `licensed_orbx_muertes` | [Orbx: The Five Deaths](https://orbxstudios.com/jwarchipelago/the-five-deaths/), licensed interpretation | Lists Sorna, Matanceros, Muerta, Tacaño and Peña. Explains use of the 1997 wall map, filming-location terrain and additional sources; admits limited knowledge of the outer islands. | Its east/1997 and west/2001 division and look-alike canyon are interpretive choices, not film facts. No Orbx assets are copied. |
@@ -38,6 +41,41 @@ additional island. The 1993 Gallimimus flight with Grant and the children belong
 on **Nublar**. It is not a Sorna scene. `production_imageengine2015` supports the
 scene identification; Sorna's role is independently identified by the studio
 synopses.
+
+## Generator 4 additions
+
+The 13 December 2026 pass compares seven theatrical films against the 37
+previous landmarks. Nine entries join the atlas. The existing main gate
+keeps its ID and uses the project's own [Jurassic Ark model](../jurassic-gate/gate-model.json).
+The following inventory distinguishes references from the playable layout.
+Buildings and props are static. Every floor plan, route, distance and
+relocation in this pass is our design.
+
+| Film | Existing landmarks used in the comparison | New places and visual cues | Evidence and limits |
+| --- | --- | --- | --- |
+| Jurassic Park (1993) | Visitor centre, kitchen, lab, control room, field enclosures, tree trunk, roads and dock | West auditorium with an illuminated DNA helix, east restaurant with banquettes and a landscape mural, sleeping platform in a tree, striped fence crossing and service tower | David Koepp's December script describes the [auditorium](https://www.trescom.org/hosted/scallenger/jurassictime/jtfiles/research/scripts/JURASSIC%20PARK%2012-11-1992%20%28Koepp%29.pdf#page=25), [restaurant](https://www.trescom.org/hosted/scallenger/jurassictime/jtfiles/research/scripts/JURASSIC%20PARK%2012-11-1992%20%28Koepp%29.pdf#page=37) and [tree refuge](https://www.trescom.org/hosted/scallenger/jurassictime/jtfiles/research/scripts/JURASSIC%20PARK%2012-11-1992%20%28Koepp%29.pdf#page=100). The screen and seating are fixed. The platform and service tower make the site accessible. |
+| The Lost World (1997) | Landing, two camps, nest, tall grass, village and falls | High Hide suspended between redwoods, winch, climbing steps and mapping shelter | [Set designer Lauren Polizzi](https://laurenpolizzi.com/set-design/the-lost-world-1-hkzy2) identifies the suspended observation structure and shows the SPFX drawing. Stairs and shelter are additions. |
+| Jurassic Park III (2001) | Airstrip, crash, laboratory, aviary, river, dock and rescue beach | Camouflaged supply vehicle with a bunk and stores, towboat and torn parasail beside an inlet | [Amblin](https://amblin.com/movie/jurassic-park-iii/) places the expedition on Sorna. The [plot summary](https://en.wikipedia.org/wiki/Jurassic_Park_III#Plot) distinguishes the early parasailing incident from Eric's refuge. The wreck is a [screenplay draft motif](https://controlroom.jurassicoutpost.com/app/uploads/2016/05/JurassicPark3-Draft.pdf#page=82). Their proximity is invented. |
+| Jurassic World (2015) | Matanceros bay pier | Park avenue, science atrium, shopfronts, two gyrospheres at dispatch, lagoon stands and submerged viewing gallery | The [Universal press kit](https://www.scifijapan.com/international-scifi/jurassic-world-press-kit) and [set visit](https://www.slashfilm.com/537468/jurassic-world-set-visit/) identify the attractions. These are relocated park exhibits. The later Nublar profile stays disabled. |
+| Fallen Kingdom (2018) | Peña landing shelter | Medical tent, animal transport frames, gantry, trucks and freight containers on the plateau | [Image Engine](https://image-engine.com/case-studies/jurassic-world-fallen-kingdom/) describes loading vehicles aboard the Arcadia. The island installation represents the shore operation. No eruption or reset runs. |
+| Dominion (2022) | Tacaño basin crossing | Circular observation building, amber exhibits, transit shelter and nursery | [Art Directors Guild presentation](https://assets.adg.org/media/submissions/2022-11-27_14-21-55/06_2022_ADG_AWARDS_11x8_PRESENTATION_JWD_KM_F01_112722.pdf#page=22) shows circular outpost design. The gallery and nursery reinterpret motifs from the reserve in the Dolomites. |
+| Rebirth (2025) | Muerta research boat | Ruined lab, four specimen tanks, pump manifold, signal tower and a filling station with walk-in convenience store | Designer James Clyne describes the [facility](https://www.cntraveler.com/story/jurassic-world-rebirth-filming-locations-thailand) and the [store and fridges](https://kingdomofdreamspodcast.com/episodes/254-designing-set-pieces-jurassic-world-rebirth-production-designer-james/). [ILM](https://www.ilm.com/jurassic-world-rebirth-david-vickery-interview-ilm/) identifies Île Saint-Hubert in the Atlantic. This is a themed area on Muerta. |
+
+### Gate orientation
+
+[The tour departure and approach](https://www.trescom.org/hosted/scallenger/jurassictime/jtfiles/research/scripts/JURASSIC%20PARK%2012-11-1992%20%28Koepp%29.pdf#page=45)
+inform the route from the visitor centre. [Polizzi's set photography](https://laurenpolizzi.com/set-design/jurassic-park-1-9grsr)
+and the [approach view](https://images.squarespace-cdn.com/content/v1/57fd5882e6f2e1489b27ecb7/1564855111489-EF4ZTJF6EPN7PX32YIL4/jurassic-park.jpg?format=750w)
+inform the flanking vegetation, timber posts, horizontal cables and light guide strip.
+The lettering faces south because the player approaches from positive Z here.
+The 13-block passage, eight fires and 56 tiles follow the project's gate design.
+
+### Remaining scope
+
+The six-island profile does not include separate mainland maps for the Montana
+dig, San Diego waterfront, Lockwood estate or Malta market, a separate Atlantic
+island, a fully operating 2015 park or an eruption state. The inventory focuses
+on identifiable set groups, with no claim of an exhaustive shot-by-shot survey.
 
 ## Generator 3 additions
 

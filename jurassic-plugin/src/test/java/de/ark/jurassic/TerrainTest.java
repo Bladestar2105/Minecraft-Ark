@@ -48,6 +48,25 @@ public final class TerrainTest {
 
     // Terrain-only routes from open water beside the piers to sea. Roads at sea level
     // become boardwalks, so depth alone cannot establish that the lane is clear.
+    private static void districtApproach(Terrain terrain, Terrain.Site site) {
+        int[] entry=site.access()[0];
+        int[][] trail=java.util.Arrays.stream(TerrainData.TRAILS)
+                .filter(t -> java.util.Arrays.equals(t[t.length-2],entry)).findFirst().orElseThrow();
+        int last=Math.min(288,terrain.height(trail[0][0],trail[0][1]));
+        for (int i=1;i<trail.length;i++) {
+            int[] a=trail[i-1], b=trail[i];
+            int dx=b[0]-a[0], dz=b[1]-a[1], steps=Math.max(Math.abs(dx),Math.abs(dz));
+            for (int j=1; j<=steps; j++) {
+                int x=a[0]+(int)Math.round(dx*(double)j/steps);
+                int z=a[1]+(int)Math.round(dz*(double)j/steps);
+                int h=Math.min(288,terrain.height(x,z));
+                check(terrain.road(x,z) && h>TerrainData.SEA && Math.abs(h-last)<=1,
+                      "Missing, wet or steep approach to "+site.id()+" at "+x+","+z);
+                last=h;
+            }
+        }
+    }
+
     private static void channel(Terrain terrain, int[][] route) {
         for (int i = 1; i < route.length; i++) {
             int[] a = route[i - 1], b = route[i];
@@ -105,6 +124,7 @@ public final class TerrainTest {
                         "native spawn clearance at "+x+","+z);
         }
         for (Terrain.Site site : TerrainData.SITES) {
+            if (site.kind().equals("district")) districtApproach(terrain,site);
             check(terrain.island(site.x(), site.z()) != null, "landmark inside island: " + site.id());
             for (int[] access : site.access()) {
                 if (site.kind().equals("dock")) dockApproach(terrain, site, access);

@@ -159,12 +159,19 @@ final class Terrain {
                 height+=(base-height)*smooth((21-distance)/21);
             } else height+=(base-height)*smooth((48-distance)/48);
         }
+        // A graded ramp rises out of the bay. The unmodified river bank has
+        // five-block steps. Blend back into the hill above the first bend.
+        if (z>=8998 && z<9190 && x>=-10330 && x<=-10190) {
+            double distance = Math.abs(x+10300-Math.min(70,(z-8998)*70.0/122));
+            double weight = smooth((27-distance)/21)*smooth((9190-z)/45.0);
+            height += (65+84*smooth((z-8998)/145.0)-height)*weight;
+        }
         return (int)Math.round(height);
     }
     static boolean builtKind(String kind) {
         return switch(kind) {
             case "visitor_center", "gate", "helipad", "raptor_pen", "utility", "dock", "camp",
-                    "village", "lab", "aviary", "airstrip", "crane", "rex_breakout" -> true;
+                    "village", "lab", "aviary", "airstrip", "crane", "rex_breakout", "district" -> true;
             default -> false;
         };
     }
