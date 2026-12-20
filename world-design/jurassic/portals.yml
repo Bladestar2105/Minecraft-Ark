@@ -1,0 +1,22 @@
+# Merge into Multiverse-Portals/portals.yml after checking both sites.
+portals:
+  ark_to_jurassic:
+    action:
+      type: multiverse-destination
+      value: e:jurassic_archipelago:8200.5,92,4927.5:0:180
+    check-destination-safety: true
+    location: ark:-506,114,-356:-506,117,-354
+    owner: ARK
+    safe-teleport: true
+    teleport-non-players: false
+    version: 1.3
+  jurassic_to_ark:
+    action:
+      type: multiverse-destination
+      value: e:ark:-479.5,114,-346.5:0:180
+    check-destination-safety: true
+    location: jurassic_archipelago:8194,92,4926:8194,95,4928
+    owner: ARK
+    safe-teleport: true
+    teleport-non-players: false
+    version: 1.3

@@ -1637,7 +1637,7 @@
             5,
             29
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -1883,7 +1883,7 @@
             5,
             30
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -2047,7 +2047,7 @@
             37,
             11
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -2211,7 +2211,7 @@
             21,
             7
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -2293,7 +2293,7 @@
             37,
             12
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -4307,7 +4307,7 @@
             37,
             46
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -4471,7 +4471,7 @@
             37,
             38
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -6639,7 +6639,7 @@
             5,
             30
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -6885,7 +6885,7 @@
             5,
             5
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7131,7 +7131,7 @@
             5,
             6
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7623,7 +7623,7 @@
             5,
             8
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7869,7 +7869,7 @@
             5,
             9
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8115,7 +8115,7 @@
             5,
             10
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8197,7 +8197,7 @@
             5,
             12
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8835,7 +8835,7 @@
             21,
             23
           ],
-          "texture": 0
+          "texture": null
         },
         "up": {
           "uv": [
@@ -9017,7 +9017,7 @@
             21,
             19
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9391,7 +9391,7 @@
             37,
             58
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -9427,7 +9427,7 @@
             37,
             40
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10329,7 +10329,7 @@
             5,
             25
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10821,7 +10821,7 @@
             53,
             14
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -12024,7 +12024,7 @@
             21,
             16
           ],
-          "texture": 0
+          "texture": null
         },
         "west": {
           "uv": [
@@ -12215,7 +12215,7 @@
             21,
             30
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -12589,7 +12589,7 @@
             37,
             41
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -12625,7 +12625,7 @@
             37,
             51
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -13527,7 +13527,7 @@
             5,
             10
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -14019,7 +14019,7 @@
             53,
             25
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [

@@ -38,52 +38,77 @@
         {
           "id": "crest_herd",
           "position": [
-            8060,
-            90,
-            3000
+            8085,
+            93,
+            3060
           ],
-          "yaw": -90,
-          "pitch": 8
+          "yaw": -105.03,
+          "pitch": 5.05,
+          "look_at": [
+            8234,
+            81,
+            3020
+          ]
         },
         {
           "id": "ground_flight",
           "position": [
-            8060,
-            82,
-            3090
+            8170,
+            80,
+            3010
           ],
-          "yaw": -90,
-          "pitch": 0
+          "yaw": -83.52,
+          "pitch": 0.4,
+          "look_at": [
+            8258,
+            81,
+            3020
+          ]
         },
         {
           "id": "behind_log_rex",
           "position": [
-            8220,
-            83,
-            3130
+            8175,
+            80,
+            3066
           ],
-          "yaw": 110,
-          "pitch": 2
+          "yaw": 161.73,
+          "pitch": -0.2,
+          "look_at": [
+            8140,
+            82,
+            2960
+          ]
         },
         {
           "id": "chase_side",
           "position": [
-            8192,
-            87,
-            3200
+            8236,
+            80,
+            3156
           ],
-          "yaw": 180,
-          "pitch": 5
+          "yaw": 179.16,
+          "pitch": 0.26,
+          "look_at": [
+            8234,
+            81,
+            3020
+          ]
         },
         {
           "id": "valley_panorama",
           "position": [
-            7790,
-            105,
-            2790
+            8070,
+            110,
+            3156
           ],
-          "yaw": -52,
-          "pitch": 10
+          "yaw": -135.13,
+          "pitch": 1.81,
+          "look_at": [
+            8285,
+            102,
+            2940
+          ]
         }
       ],
       "core_extent": [
@@ -91,8 +116,8 @@
         256
       ],
       "source_detail": "production_imageengine2015",
-      "encounter_status": "not_implemented",
-      "camera_height_note": "Provisional world y values; use generator terrain and native collision checks before client capture."
+      "encounter_status": "optional_arkdinos",
+      "camera_height_note": "Feet at block center, Minecraft yaw and pitch in degrees. Targets are sight lines, not entity guarantees."
     },
     {
       "id": "nublar_arrival_falls",
@@ -156,7 +181,7 @@
     {
       "id": "nublar_main_gate",
       "island": "nublar",
-      "name": "Jurassic-Park-Haupttor",
+      "name": "Jurassic-Ark-Haupttor",
       "profile": "classic_adventure",
       "source_ids": [
         "film_jp1993",
@@ -168,7 +193,7 @@
         8000,
         4300
       ],
-      "rotation": 0,
+      "rotation": 180,
       "extent": [
         52,
         36
@@ -184,7 +209,8 @@
           4340
         ]
       ],
-      "cameras": []
+      "cameras": [],
+      "design_detail": "Existing Jurassic Ark model v6. The lettering faces the visitor centre approach on the northbound tour."
     },
     {
       "id": "nublar_tour_road",
@@ -213,6 +239,18 @@
           4340
         ],
         [
+          8050,
+          4470
+        ],
+        [
+          8150,
+          4550
+        ],
+        [
+          8180,
+          4710
+        ],
+        [
           8200,
           4900
         ]
@@ -225,11 +263,15 @@
         ],
         [
           8050,
-          4510
+          4470
         ],
         [
-          8200,
-          4750
+          8150,
+          4550
+        ],
+        [
+          8180,
+          4710
         ],
         [
           8200,
@@ -356,6 +398,68 @@
       ],
       "cameras": [],
       "parent_id": "nublar_visitor_center"
+    },
+    {
+      "id": "nublar_dining",
+      "island": "nublar",
+      "name": "Panoramarestaurant",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_jp1993",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        8270,
+        4973
+      ],
+      "rotation": 0,
+      "extent": [
+        40,
+        32
+      ],
+      "kind": "room",
+      "access": [
+        [
+          8270,
+          4991
+        ]
+      ],
+      "cameras": [],
+      "parent_id": "nublar_visitor_center",
+      "design_detail": "Banquettes, serving counter and an island mural in the east gallery."
+    },
+    {
+      "id": "nublar_theatre",
+      "island": "nublar",
+      "name": "Genetikkino",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_jp1993",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        8130,
+        4973
+      ],
+      "rotation": 0,
+      "extent": [
+        40,
+        32
+      ],
+      "kind": "room",
+      "access": [
+        [
+          8130,
+          4991
+        ]
+      ],
+      "cameras": [],
+      "parent_id": "nublar_visitor_center",
+      "design_detail": "Four seating tiers and an illuminated double helix in the west gallery."
     },
     {
       "id": "nublar_rex_breakout",
@@ -512,8 +616,8 @@
       "cameras": [],
       "route": [
         [
-          9000,
-          6000
+          8590,
+          6100
         ],
         [
           9300,
@@ -524,11 +628,31 @@
           6400
         ],
         [
-          10000,
-          6600
+          9700,
+          6500
         ],
         [
-          11150,
+          9800,
+          6630
+        ],
+        [
+          10120,
+          6340
+        ],
+        [
+          10700,
+          6500
+        ],
+        [
+          10930,
+          6710
+        ],
+        [
+          11300,
+          6480
+        ],
+        [
+          11600,
           6500
         ]
       ]
@@ -890,19 +1014,23 @@
       "route": [
         [
           -11500,
-          -6300
+          -5680
         ],
         [
-          -11200,
-          -6380
+          -11100,
+          -5940
         ],
         [
           -11000,
-          -6400
+          -6302
         ],
         [
-          -10750,
-          -6800
+          -10510,
+          -6630
+        ],
+        [
+          -10400,
+          -7392
         ]
       ]
     },
@@ -1027,26 +1155,42 @@
         ],
         [
           -8500,
-          -10300
+          -10334
         ]
       ],
       "cameras": [],
       "route": [
         [
-          -11000,
-          -9300
+          -10960,
+          -9340
         ],
         [
           -10300,
           -10000
         ],
         [
-          -9300,
-          -10600
+          -9500,
+          -10000
+        ],
+        [
+          -8900,
+          -10154
+        ],
+        [
+          -8580,
+          -10276
+        ],
+        [
+          -8540,
+          -10320
+        ],
+        [
+          -8530,
+          -10333
         ],
         [
           -8500,
-          -10300
+          -10334
         ]
       ]
     },
@@ -1253,6 +1397,216 @@
       ],
       "cameras": [],
       "design_detail": "Own addition: exposed plateau, steep coast and challenging flight approach."
+    },
+    {
+      "id": "nublar_perimeter",
+      "island": "nublar",
+      "name": "Baumzuflucht und Parkgrenze",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_jp1993",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        9235,
+        3390
+      ],
+      "rotation": 0,
+      "extent": [
+        100,
+        84
+      ],
+      "kind": "district",
+      "access": [
+        [
+          9235,
+          3432
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Tree refuge and perimeter inspection tower, with a service crossing."
+    },
+    {
+      "id": "sorna_high_hide",
+      "island": "sorna",
+      "name": "Hochsitz und Feldstation",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_tlw1997",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        -5765,
+        -5810
+      ],
+      "rotation": 0,
+      "extent": [
+        100,
+        84
+      ],
+      "kind": "district",
+      "access": [
+        [
+          -5765,
+          -5768
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Raised canopy observation hide, field mapping and forest paths."
+    },
+    {
+      "id": "sorna_refuge",
+      "island": "sorna",
+      "name": "Erics Versteck und Gleitschirmfund",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_jp2001",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        -10732,
+        -6846
+      ],
+      "rotation": 0,
+      "extent": [
+        100,
+        84
+      ],
+      "kind": "district",
+      "access": [
+        [
+          -10732,
+          -6804
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Supply shelter, abandoned gear and emergency refuge on the inland trek."
+    },
+    {
+      "id": "matanceros_resort",
+      "island": "matanceros",
+      "name": "Parkpromenade und Gyrosphären",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_jw2015",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        -10075,
+        9208
+      ],
+      "rotation": 0,
+      "extent": [
+        144,
+        112
+      ],
+      "kind": "district",
+      "access": [
+        [
+          -10075,
+          9264
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Relocated resort study with visitor science pavilion, shopping arcade and gyrosphere station."
+    },
+    {
+      "id": "pena_evacuation",
+      "island": "pena",
+      "name": "Rettungs- und Verladestation",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_fk2018",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        2625,
+        3548
+      ],
+      "rotation": 0,
+      "extent": [
+        144,
+        112
+      ],
+      "kind": "district",
+      "access": [
+        [
+          2625,
+          3604
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Relocated expedition camp, field triage and animal transport staging."
+    },
+    {
+      "id": "tacano_sanctuary",
+      "island": "tacano",
+      "name": "Forschungsreservat und Bernsteingang",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_dominion2022",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        905,
+        -8060
+      ],
+      "rotation": 0,
+      "extent": [
+        144,
+        112
+      ],
+      "kind": "district",
+      "access": [
+        [
+          905,
+          -8004
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Relocated sanctuary architecture, an amber gallery and passenger transit."
+    },
+    {
+      "id": "muerta_research",
+      "island": "muerta",
+      "name": "Verlassene Forschungsstation und Tankstelle",
+      "profile": "classic_adventure",
+      "source_ids": [
+        "film_rebirth2025",
+        "design_addition"
+      ],
+      "interpretation": true,
+      "status": "planned",
+      "position": [
+        -4125,
+        10648
+      ],
+      "rotation": 0,
+      "extent": [
+        144,
+        112
+      ],
+      "kind": "district",
+      "access": [
+        [
+          -4125,
+          10704
+        ]
+      ],
+      "cameras": [],
+      "design_detail": "Reimagined research facility, filling station and radio tower. Muerta stands in for Saint-Hubert."
     }
   ]
 }

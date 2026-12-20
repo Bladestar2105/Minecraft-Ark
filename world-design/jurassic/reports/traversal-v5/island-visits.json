@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-13",
+  "environment": {
+    "client": "Minecraft Java 26.3",
+    "server": "Paper 26.3 build 277",
+    "paper_sha256": "7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425",
+    "seed": 19930611,
+    "difficulty": "peaceful",
+    "effect": "saturation",
+    "simulation_distance": 3
+  },
+  "method": [
+    "Two separate local saves. Automated keyboard movement in a graphical client, first-person screenshots and server position and health checks.",
+    "Each distinct access was entered in Survival and tested for at least 2 horizontal blocks with 20 HP at start and finish. Two entrances serve two landmarks each.",
+    "Teleports positioned the player between tests. Each flight began at the end of an access test in Spectator. Block totals sum horizontal endpoint distances per test or leg.",
+    "Offline profile and Realms requests failed. The client reverted an invalid local simulation-distance setting to its default. Server simulation distance was 3 in both runs."
+  ],
+  "coverage_per_run": {
+    "landmarks": 46,
+    "catalogue_entries": 57,
+    "distinct_accesses": 55,
+    "by_island": {
+      "Nublar": {
+        "landmarks": 18,
+        "catalogue_entries": 26,
+        "distinct_accesses": 24
+      },
+      "Sorna": {
+        "landmarks": 20,
+        "catalogue_entries": 23,
+        "distinct_accesses": 23
+      },
+      "Matanceros": {
+        "landmarks": 2,
+        "catalogue_entries": 2,
+        "distinct_accesses": 2
+      },
+      "Muerta": {
+        "landmarks": 2,
+        "catalogue_entries": 2,
+        "distinct_accesses": 2
+      },
+      "Tacaño": {
+        "landmarks": 2,
+        "catalogue_entries": 2,
+        "distinct_accesses": 2
+      },
+      "Peña": {
+        "landmarks": 2,
+        "catalogue_entries": 2,
+        "distinct_accesses": 2
+      }
+    }
+  },
+  "baseline": {
+    "generator_version": 4,
+    "plugin_sha256": "45ca2f3978424caa79d3dabac7e5363ae91491414004fbaa6ec8e4eefc317c83",
+    "definition_sha256": "451ba25bb8c3edd7e67075e13beb029630cfc2b1893b943456ce1aff0868590d",
+    "server_view_distance": 5,
+    "first_person_landmark_views": 46,
+    "survival_walks": 53,
+    "survival_swims": 2,
+    "passed_with_full_health": 55,
+    "access_blocks": 260.84,
+    "failed_directions_then_retried": 1,
+    "spectator_flights": 7,
+    "flight_blocks": 2105.96,
+    "watchdog_dumps": 1,
+    "movement_corrections": 2
+  },
+  "intermediate_before_vehicle_changes": {
+    "generator_version": 5,
+    "plugin_sha256": "5917f2e1b12a119e298d64a6eb52441dd63aaf05c609dc9ff4906bc25bfc3e76",
+    "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+    "server_view_distance": 7,
+    "first_person_landmark_views": 46,
+    "survival_walks": 53,
+    "survival_swims": 2,
+    "passed_with_full_health": 55,
+    "access_blocks": 249.11,
+    "failed_directions_then_retried": 1,
+    "spectator_flights": 7,
+    "flight_blocks": 2011.73,
+    "watchdog_dumps": 0,
+    "movement_corrections": 0
+  },
+  "observations": [
+    "A Tacaño flight triggered one watchdog dump and two corrections in the baseline. The repeat checked loaded chunks ahead of every flight segment. Server view distance also changed.",
+    "A spruce root blocked the first northward step at the Sorna forest entrance. The repeat walked 3.01 blocks west then 9.27 north at full health.",
+    "The repeat tested both aviary decks on foot and the relocated river access in water."
+  ],
+  "additional_uninterrupted_survival_routes_in_repeat": {
+    "nublar_viaduct": {
+      "start_xyz": [
+        7244.5,
+        153.0,
+        2704.5
+      ],
+      "end_xyz": [
+        7323.472,
+        142.0,
+        2742.485
+      ],
+      "horizontal_blocks": 87.63,
+      "health_samples": 14,
+      "minimum_health": 20
+    },
+    "sorna_aviary_and_east_berth": {
+      "start_xyz": [
+        -11199.5,
+        65.0,
+        -9149.5
+      ],
+      "end_xyz": [
+        -10785.38,
+        65.0,
+        -9449.484
+      ],
+      "horizontal_blocks": 514.03,
+      "health_samples": 69,
+      "minimum_health": 20
+    },
+    "sorna_river": {
+      "start_xyz": [
+        -8499.5,
+        63.779,
+        -10333.5
+      ],
+      "end_xyz": [
+        -8499.5,
+        63.39,
+        -10306.617
+      ],
+      "horizontal_blocks": 26.88,
+      "health_samples": 9,
+      "minimum_health": 20
+    },
+    "total_horizontal_blocks": 628.54
+  }
+}

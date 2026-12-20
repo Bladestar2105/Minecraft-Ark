@@ -1,9 +1,30 @@
 package de.ark.dinos;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public final class WildSpawnRulesTest {
     public static void main(String[] args) {
-        check("gallimimus".equals(WildSpawnRules.species("jurassic_archipelago", "minecraft:plains", 20)), "New archipelago grassland starts Gallimimus ecology");
-        check(WildSpawnRules.species("ark", "minecraft:plains", 20).equals(WildSpawnRules.species("minecraft:plains", 20)), "Existing world keeps its wildlife mix");
+        String islands = "jurassic_archipelago";
+        var grassland = new HashSet<String>();
+        int gallimimus = 0;
+        for (int draw = 0; draw < 100; draw++) {
+            String species = WildSpawnRules.species(islands, "minecraft:plains", draw);
+            grassland.add(species);
+            if ("gallimimus".equals(species)) gallimimus++;
+            check(WildSpawnRules.species("ark", "minecraft:plains", draw).equals(WildSpawnRules.species("minecraft:plains", draw)), "Existing world keeps its wildlife mix");
+            check("mosasaurus".equals(WildSpawnRules.species(islands, "minecraft:warm_ocean", draw)), "Island seas select only Mosasaurus");
+            check(WildSpawnRules.species(islands, "minecraft:jungle", draw).equals(WildSpawnRules.species("minecraft:jungle", draw)), "Island forests keep their own mix");
+        }
+        check(gallimimus == 65, "Gallimimus dominates island grassland");
+        check(grassland.equals(Set.copyOf(CareRules.SPECIES)), "All land species can occur on the open meadow");
+        check(WildSpawnRules.sheltered(islands, 8192, 3072), "Meadow landing is safe");
+        check(WildSpawnRules.sheltered(islands, 8200, 4925), "Visitor center portal is safe");
+        check(WildSpawnRules.sheltered(islands, 8200, 4906), "Boarding bays are safe");
+        check(WildSpawnRules.sheltered(islands, 8132, 5044), "Visitor wing is safe");
+        check(!WildSpawnRules.sheltered(islands, 8192, 3000), "Meadow outside the landing supports wild encounters");
+        check(!WildSpawnRules.sheltered(islands, 8200, 4850), "Tour leaves the protected area");
+        check(!WildSpawnRules.sheltered("ark", 8200, 4925), "Island shelters have no effect in survival");
         check(WildSpawnRules.limit(0, 8, 64) == 0, "No wildlife population is created without players");
         check(WildSpawnRules.limit(2, 8, 64) == 16, "Player population sets the budget");
         check(WildSpawnRules.limit(20, 8, 64) == 64, "World hard cap bounds large servers");

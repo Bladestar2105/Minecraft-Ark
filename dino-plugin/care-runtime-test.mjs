@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Disposable loopback Paper246 fixture and direct protocol777 clients; no historical world is opened.
+// Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
 import net from 'node:net';
 import zlib from 'node:zlib';
@@ -132,12 +132,12 @@ try {
  execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/CareFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/care/resources`,'.']);
  await writeFile(`${directory}/eula.txt`,'eula=true\n');
  await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=ark_model_test\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\n`);
- await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');await command('fill -16 3 -16 32 3 32 stone');
+ await start();await command('whitelist off');await command('gamerule minecraft:spawn_mobs false');await command('difficulty normal');
  let alice=new Client('CareOwner'),bob=new Client('CareOther');clients.push(alice,bob);await eventually(()=>alice.joined&&bob.joined,'Care clients did not join',30000);
  await command('gamemode survival @a');await command('effect give @a resistance 9999 4 true');await command('tp @a 0 4 3');await delay(500);
  await eventually(async()=>/Successfully filled/.test(await command('fill -16 3 -16 32 3 32 stone')),'Care fixture platform chunks did not load');
- await check('Creative aliases yield eight owned dinosaur eggs through actual catalog selection packets',async()=>{
-  const aliases=[['BAT','trex',1],['ENDERMITE','triceratops',64],['SILVERFISH','stegosaurus',7],['VEX','brachiosaurus',2],['PHANTOM','velociraptor',3],['STRIDER','pteranodon',16],['TADPOLE','dilophosaurus',4],['TRADER_LLAMA','mosasaurus',32]];
+ await check('Creative aliases yield nine owned dinosaur eggs through actual catalog selection packets',async()=>{
+  const aliases=[['BAT','trex',1],['ENDERMITE','triceratops',64],['SILVERFISH','stegosaurus',7],['VEX','brachiosaurus',2],['PHANTOM','velociraptor',3],['STRIDER','pteranodon',16],['TADPOLE','dilophosaurus',4],['ARMADILLO','gallimimus',4],['TRADER_LLAMA','mosasaurus',32]];
   const select=async(client,material,count,slot=36,source=client)=>{const packet=fields(await command(`carefixture creative-packet ${source.name} ${material} ${count} ${slot}`));assert.match(packet.hex,/^[0-9a-f]+$/);const from=client.packets.length;client.send(0x39,Buffer.from(packet.hex,'hex'));await delay(200);return from;};
   await command('carefixture create-world ark_creative');await command('execute in minecraft:ark_creative run tp CareOwner 0 4 0');await command('gamemode creative CareOwner');
   const selected=[];
@@ -148,7 +148,7 @@ try {
   await command('carefixture create-world ark');await command('execute in minecraft:ark run tp CareOwner 0 4 0');await command('clear CareOwner');await select(alice,'BAT_SPAWN_EGG',5);item=await inventory(alice);assert.equal(item.hand,'BAT_SPAWN_EGG');assert.equal(item.eggs,'0');
   await command('execute in minecraft:ark_creative run tp CareOwner 0 4 0');await command('gamemode survival CareOwner');await food(alice,'BAT_SPAWN_EGG',5);await select(alice,'PHANTOM_SPAWN_EGG',7);item=await inventory(alice);assert.equal(item.hand,'BAT_SPAWN_EGG');assert.equal(item.amount,'5');assert.equal(item.eggs,'0');
   await command('gamemode creative CareOwner');
-  for(const [index,[alias,species]]of aliases.slice(0,7).entries()){
+  for(const [index,[alias,species]]of aliases.slice(0,-1).entries()){
    await command('clear CareOwner');await select(alice,alias+'_SPAWN_EGG',1);const x=-12+index*4;await command(`execute in minecraft:ark_creative run setblock ${x} 3 12 stone`);
    assert.match(await command(`carefixture place CareOwner ${x} 4 12`),/cancelled=false;block=SNIFFER_EGG/);assert.match(await command(`carefixture ready ark_creative ${x} 4 12`),/block=AIR;nest=false/);
    const baby=await inspect('care_hatch');assert.equal(baby.species,species);assert.equal(baby.owner,alice.uuid);await command('execute in minecraft:ark_creative run tag @e[tag=care_hatch] remove care_hatch');
@@ -157,10 +157,11 @@ try {
   await command('execute in minecraft:ark_creative run fill -18 5 -18 18 15 18 water');await command('execute in minecraft:ark_creative run tp CareOwner 0 9 0 0 0');await delay(150);alice.useItem();await eventually(async()=>/mosa=1/.test(await command('carefixture mosa-count ark_creative')),'Creative Mosa alias must spawn through the actual use-item packet');assert.equal((await inventory(alice)).eggs,'32');assert.equal((await inspect('care_mosa')).owner,'null');
   await command('execute in minecraft:ark_creative run kill @e[tag=care_mosa]');await command('execute in minecraft:overworld run tp CareOwner 0 4 3');await command('gamemode survival @a');await command('clear @a');return selected;
  });
- await check('All seven tameable species accept their complete recipe and breed one correctly owned species egg',async()=>{
-  const recipes=[['trex','BEEF','BONE',12],['triceratops','WHEAT','TORCHFLOWER_SEEDS',8],['stegosaurus','WHEAT','TORCHFLOWER_SEEDS',8],['brachiosaurus','WHEAT','TORCHFLOWER_SEEDS',8],['velociraptor','BEEF','BONE',5],['pteranodon','COD','SEAGRASS',5],['dilophosaurus','BEEF','BONE',5]],results=[];
+ await check('All eight tameable species accept their complete recipe and breed one correctly owned species egg',async()=>{
+  const recipes=[['trex','BEEF','BONE',12],['triceratops','WHEAT','TORCHFLOWER_SEEDS',8],['stegosaurus','WHEAT','TORCHFLOWER_SEEDS',8],['brachiosaurus','WHEAT','TORCHFLOWER_SEEDS',8],['velociraptor','BEEF','BONE',5],['pteranodon','COD','SEAGRASS',5],['dilophosaurus','BEEF','BONE',5],['gallimimus','WHEAT','TORCHFLOWER_SEEDS',5]],results=[];
   for(const [species,primary,finisher,feeds]of recipes){
    const first='qa_tame_'+species,second='qa_pair_'+species;await spawnDino(first,species,0);await tame(alice,first,primary,finisher);const tamed=await inspect(first);assert.equal(tamed.owner,alice.uuid);assert.equal(tamed.feeds,'0');
+   await command(`tp @e[tag=${first},limit=1] 0 4 0`);
    await spawnDino(second,species,3,alice.uuid);await command('clear CareOwner');await food(alice,primary,3);await click(alice,first);await click(alice,second);const egg=await inventory(alice);assert.equal(egg.eggs,'1');assert.equal(egg.eggSpecies,species);assert.equal(egg.eggOwner,alice.uuid);assert.equal(egg.eggModel,'arkdinos:egg_'+species);
    await click(alice,first);assert.equal((await inventory(alice)).amount,'1','Breeding cooldown must retain the remaining food');assert.equal((await inventory(alice)).eggs,'1');results.push({species,feeds,primary,finisher,tamed,egg});await command(`kill @e[tag=${first}]`);await command(`kill @e[tag=${second}]`);
   }
@@ -386,6 +387,7 @@ try {
  await check('Dilophosaurus tames with meat and bone, breeds an inventory egg and hatches the correct native species',async()=>{
   await spawnDino('care_dilo','dilophosaurus',-5);await tame(alice,'care_dilo','BEEF','BONE');
   assert.equal((await inspect('care_dilo')).type,'RAVAGER');
+  await command('tp @e[tag=care_dilo,limit=1] -5 4 0');
   await spawnDino('care_dilo_mate','dilophosaurus',-2,alice.uuid);
   await command(`clear ${alice.name}`);await food(alice,'BEEF',2);await click(alice,'care_dilo');await click(alice,'care_dilo_mate');
   assert.equal((await inventory(alice)).eggSpecies,'dilophosaurus');
@@ -396,6 +398,7 @@ try {
   await command(`carefixture click ${alice.name} 6 LEFT`);await delay(150);assert.equal((await inventory(alice)).eggSpecies,'dilophosaurus');
  });
  await check('Old five-minute care durations migrate to normal timing once, retaining elapsed age and native size',async()=>{
+  await command('tag @e[tag=care_hatch] remove care_hatch');
   await command(`carefixture egg ${alice.name} triceratops`);await command(`carefixture place ${alice.name} 10 4 14`);
   const migrated=fields(await command('carefixture legacy-nest ark_model_test 10 4 14 180000 300000'));
   assert.equal(migrated.duration,'1200000');assert.equal(migrated.owner,alice.uuid);assert.ok(Math.abs(Number(migrated.hatchAt)-Date.now()-1080000)<3000);
@@ -416,8 +419,8 @@ try {
   await command('carefixture legacy-growth care_main 780000');await command('carefixture restore care_main');const main=await inspect('care_main');assert.ok(Math.abs(Number(main.adultAt)-Date.now()-780000)<3000);assert.ok(main.growthDuration==='0' || main.growthDuration==='900000');
   await command(`execute in minecraft:overworld run tp ${alice.name} 0 5 0`);
  });
- await check('Eighth creative egg creates only a wild aquatic Mosa and respects gamemode, world, space and protection',async()=>{
-  await command(`clear ${alice.name}`);await command(`gamemode creative ${alice.name}`);await command(`carefixture menu ${alice.name}`);await command(`carefixture click ${alice.name} 7 LEFT`);await delay(150);
+ await check('Ninth creative egg creates only a wild aquatic Mosa and respects gamemode, world, space and protection',async()=>{
+  await command(`clear ${alice.name}`);await command(`gamemode creative ${alice.name}`);await command(`carefixture menu ${alice.name}`);await command(`carefixture click ${alice.name} 8 LEFT`);await delay(150);
   const item=await inventory(alice);assert.equal(item.eggSpecies,'mosasaurus');assert.equal(item.eggModel,'arkdinos:egg_mosasaurus');assert.match(item.lore,/wilden Mosasaurus/);
   await command(`tp ${alice.name} 0 5 0 0 0`);assert.match(await command(`carefixture wild-egg ${alice.name}`),/mosa=0/);assert.equal((await inventory(alice)).eggs,'1');
   await command('fill -18 5 -18 18 15 18 water');await command(`tp ${alice.name} 0 9 0 0 0`);await delay(150);

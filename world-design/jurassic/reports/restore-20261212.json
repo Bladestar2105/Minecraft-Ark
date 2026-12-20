@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source_archive": {
+    "filename": "jurassic_archipelago-survey-isolated-save.tar.gz",
+    "bytes": 94351657,
+    "sha256": "948405da4be338ab28b5be8c0e0d7181e00d9e6f2831a1d8da00085c9cd5bea1",
+    "level_name": "fixture"
+  },
+  "inputs": {
+    "paper_sha256": "c5df5fb9f6155e48380c67c6e2b2dc2581b7db1a4b665d2c3818057b7efb6692",
+    "plugin_sha256": "239c2398c46447f6637d3ca2ec5bca1d58b1d0d0add50e3b26fafc9f9f7b7283"
+  },
+  "world_uuid": "fc71ba33-ea10-46e4-92cd-cf07b3bb48b0",
+  "server_version": "This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)",
+  "new_generation_jobs_requested": 0,
+  "verified_unique_full_chunks": 41289,
+  "landmarks_matching_including_access_signatures_and_tour_centerline": 37,
+  "measured_grades_matching": 46,
+  "restore_log_sha256": "b0e06e06fc7de85debc8563f55b355415e045f0799a8bbc1b0006786fa983785"
+}

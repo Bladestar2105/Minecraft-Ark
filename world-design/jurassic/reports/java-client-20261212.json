@@ -1,0 +1,814 @@
+{
+  "date": "2026-12-12",
+  "status": "observations_only",
+  "client": "Minecraft Java Edition 26.3",
+  "client_jar_sha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+  "platform": "macOS arm64, Apple M5",
+  "java": "Temurin 25.0.5+8",
+  "server": "This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)",
+  "world_uuid": "fc71ba33-ea10-46e4-92cd-cf07b3bb48b0",
+  "paper_sha256": "c5df5fb9f6155e48380c67c6e2b2dc2581b7db1a4b665d2c3818057b7efb6692",
+  "method": "Local loopback, disposable test profile, standard game renderer and screenshot API called from a test driver. Server commands placed the cameras. The boat used forward input from the driver. No third-party client mods.",
+  "distance_chunks": {
+    "view": 16,
+    "simulation": 12
+  },
+  "server_plugins": {
+    "ArkDinos-1.2.2.jar": "f08fd024c91c49e7235df4676aeaa79545cb8ef3831d0ce0bb06f562bdb40212",
+    "ArkJurassic.jar": "239c2398c46447f6637d3ca2ec5bca1d58b1d0d0add50e3b26fafc9f9f7b7283",
+    "GeyserModelEngine-1.0.9.jar": "ec18241f9a6be0cd1dfa05664cbfb27fac8c075a641973131d22e83ae1db61d8",
+    "bettermodel-3.6.0-paper.jar": "66b2acc679ffcb81d9d7de686092d3e1daa38dc154da4cdaa9aaabc048a06aba",
+    "geyserutils-spigot-1.0-SNAPSHOT.jar": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542",
+    "packetevents-spigot-2.14.0.jar": "060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7"
+  },
+  "java_pack": {
+    "name": "ArkDinos.zip",
+    "bytes": 1956875,
+    "sha256": "f30ac03c903ef8184950e3ceb66f87c9a773f991294d4dfe5e52944edd4384e9",
+    "selection": "local resource pack, no server cache comparison"
+  },
+  "scene_settings": {
+    "wild_spawning": false,
+    "per_player": 16,
+    "nearby_limit": 16,
+    "world_limit": 32
+  },
+  "limits": [
+    "Server generation around the player could extend beyond delivered chunks.",
+    "Single-player localhost samples. FPS is instantaneous. Launch to server list includes app start, not a join-to-control measurement.",
+    "No online authentication or Realms test. Online services reported authorization errors in this local test profile.",
+    "No Bedrock, physical console, rider, full-island or multiplayer acceptance."
+  ],
+  "warning": "Received passengers for unknown entity recurred around model removal even with no rider. Rendering continued. Root cause pending packet tracing.",
+  "sessions": [
+    {
+      "id": "client",
+      "description": "Terrain and five landmark cameras",
+      "model_plugins_and_pack": false,
+      "loaded_save": "jurassic_archipelago-isolated-save.tar.gz",
+      "seconds_launch_to_server_player_list": 12.629,
+      "unknown_vehicle_warnings": 0,
+      "server_samples": 4,
+      "sampled": {
+        "mspt": {
+          "min": 1.7735049900990096,
+          "median": 2.142364812623762,
+          "max": 2.653315603960396
+        },
+        "loaded_chunks": {
+          "min": 1369,
+          "median": 1369.0,
+          "max": 1369
+        },
+        "entities": {
+          "min": 1,
+          "median": 1.0,
+          "max": 1
+        },
+        "tps_1min": {
+          "min": 19.79080260308181,
+          "median": 19.837925934779527,
+          "max": 19.86709401855902
+        }
+      },
+      "frames": [
+        {
+          "file": "client/crest_full.png",
+          "sha256": "2eeeddf796a491056b755a7940b3923a440d806ac8e3559409a579de273e2d8b",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8085.5,
+            93.0,
+            3060.5,
+            -105.03,
+            5.05
+          ]
+        },
+        {
+          "file": "client/ground_flight.png",
+          "sha256": "bb740d7542d76f7c181cf957aa86be7be22ec48080315674ea9c7d7ba5d4cb39",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8170.5,
+            80.0,
+            3010.5,
+            -83.52,
+            0.4
+          ]
+        },
+        {
+          "file": "client/behind_log_rex.png",
+          "sha256": "c003bb5617f492b495c93d3f58516e81da2750fd2b5d4b65f2bb447bf353ea79",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8175.5,
+            80.0,
+            3066.5,
+            161.73,
+            -0.2
+          ]
+        },
+        {
+          "file": "client/chase_side.png",
+          "sha256": "0542633e540d3081c3df0134169003aa12d036944f2c49e689c5bd76722d6152",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8236.5,
+            80.0,
+            3156.5,
+            179.16,
+            0.26
+          ]
+        },
+        {
+          "file": "client/valley_panorama.png",
+          "sha256": "055ff2547dcd91d1470678b6d02e26b8d5a658c4fbf8d88ab32dd5f77f5406d0",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            8070.5,
+            110.0,
+            3156.5,
+            -135.13,
+            1.81
+          ]
+        },
+        {
+          "file": "client/trunk.png",
+          "sha256": "ec4b0633bbc8d5a08656694c77b03ace2bb34300b805f87a64d59258555b040f",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            8170.5,
+            88.0,
+            3095.5,
+            -148.0,
+            8.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "description": "Herd, moving camera",
+      "model_plugins_and_pack": true,
+      "loaded_save": "jurassic_archipelago-isolated-save.tar.gz",
+      "seconds_launch_to_server_player_list": 11.609,
+      "unknown_vehicle_warnings": 12,
+      "server_samples": 3,
+      "sampled": {
+        "mspt": {
+          "min": 2.86646203960396,
+          "median": 4.032586950495049,
+          "max": 4.125372445544555
+        },
+        "loaded_chunks": {
+          "min": 1208,
+          "median": 1369,
+          "max": 1369
+        },
+        "entities": {
+          "min": 9,
+          "median": 12,
+          "max": 18
+        },
+        "tps_1min": {
+          "min": 19.704210205929655,
+          "median": 19.70802473503523,
+          "max": 19.800799391536778
+        }
+      },
+      "frames": [
+        {
+          "file": "models/chase2.png",
+          "sha256": "ee0222b56edf8de1ce96018310df69982bdcf2f0dac2da75c6745a752ced266a",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8242.5,
+            80.0,
+            3013.5,
+            -12.0,
+            0.0
+          ]
+        },
+        {
+          "file": "models/graze.png",
+          "sha256": "a9139600966a64d94e01d2ac54293ae58061bd6e068fb5d57e67100bb9f5458b",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 58,
+          "xyz_yaw_pitch": [
+            8201.5,
+            80.0,
+            3030.5,
+            -119.0,
+            4.0
+          ]
+        },
+        {
+          "file": "models/close.png",
+          "sha256": "e84a69dcd8b118c59a09454319d554a3a40f1a74295bbdaca187032520a4014b",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8202.5,
+            80.0,
+            3015.5,
+            -55.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "still",
+      "description": "Stationary control during herd and removal",
+      "model_plugins_and_pack": true,
+      "loaded_save": "jurassic_archipelago-isolated-save.tar.gz",
+      "seconds_launch_to_server_player_list": 8.07,
+      "unknown_vehicle_warnings": 9,
+      "server_samples": 26,
+      "sampled": {
+        "mspt": {
+          "min": 1.76754008,
+          "median": 2.500786702970297,
+          "max": 7.514227712871286
+        },
+        "loaded_chunks": {
+          "min": 1192,
+          "median": 1369.0,
+          "max": 1369
+        },
+        "entities": {
+          "min": 1,
+          "median": 20.0,
+          "max": 20
+        },
+        "tps_1min": {
+          "min": 19.915081054185226,
+          "median": 19.944767635608557,
+          "max": 19.95822332545033
+        }
+      },
+      "frames": [
+        {
+          "file": "still/stationary_0.png",
+          "sha256": "d4d068203e495b5577dd3fd70ff3b81e01bd1ee1e6ba4926f32b5d17404b7775",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 58,
+          "xyz_yaw_pitch": [
+            8205.5,
+            80.0,
+            3026.5,
+            -142.0,
+            -3.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "description": "Rex and landmark visits",
+      "model_plugins_and_pack": true,
+      "loaded_save": "jurassic_archipelago-survey-isolated-save.tar.gz",
+      "seconds_launch_to_server_player_list": 14.366,
+      "unknown_vehicle_warnings": 13,
+      "server_samples": 25,
+      "sampled": {
+        "mspt": {
+          "min": 0.55016826,
+          "median": 1.3066157821782176,
+          "max": 3.660692712871287
+        },
+        "loaded_chunks": {
+          "min": 665,
+          "median": 765,
+          "max": 1369
+        },
+        "entities": {
+          "min": 1,
+          "median": 1,
+          "max": 10
+        },
+        "tps_1min": {
+          "min": 19.54714495032491,
+          "median": 19.999602674560197,
+          "max": 20.00128653870714
+        }
+      },
+      "frames": [
+        {
+          "file": "gallery/rex.png",
+          "sha256": "4a329c02107c258dd45c6b02ac5faa0574f141d3d268bad57f2e32313a9c613a",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8148.5,
+            80.0,
+            2975.5,
+            151.0,
+            -5.0
+          ]
+        },
+        {
+          "file": "gallery/rex_run2.png",
+          "sha256": "109368ac3cf006d50e9728efd97fb5456558aff32700626a781b78eda2c543c6",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8161.5,
+            80.0,
+            2991.5,
+            149.0,
+            -4.0
+          ]
+        },
+        {
+          "file": "gallery/arrival_pad.png",
+          "sha256": "8e38567bdcd822d34343e30f63964f5149b766b3c26a9166485c4ca2a8b4b91d",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            6531.5,
+            234.0,
+            1640.5,
+            152.0,
+            19.0
+          ]
+        },
+        {
+          "file": "gallery/gate_front.png",
+          "sha256": "0025b5384537617be7f57dab98aa23ce34deb11569f9a435328708f0154266e7",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            8000.5,
+            87.0,
+            4271.5,
+            0.0,
+            -18.0
+          ]
+        },
+        {
+          "file": "gallery/visitor.png",
+          "sha256": "ef0350c07327e2273e7ee9d4bacca8ef4e7980b92ef777fcfb50d9606402d708",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8226.5,
+            115.0,
+            4926.5,
+            19.0,
+            10.0
+          ]
+        },
+        {
+          "file": "gallery/rotunda.png",
+          "sha256": "d41e72b215fa333e09fd99331c07e656b113d0d5e6100a23f8b04345e6513607",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            8213.5,
+            95.0,
+            4986.5,
+            43.0,
+            -5.0
+          ]
+        },
+        {
+          "file": "gallery/kitchen.png",
+          "sha256": "1ace3ea9359db593acb27783f2f5efd3c3cf6543e8981dae28a640555d6fd725",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            8253.5,
+            94.0,
+            5019.5,
+            22.25,
+            0.6
+          ]
+        },
+        {
+          "file": "gallery/control.png",
+          "sha256": "e73c82e31b0cd36bc7d2b857dcf8c7ac14d7401450511803f4a447ef55d47bc7",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 59,
+          "xyz_yaw_pitch": [
+            8150.5,
+            94.0,
+            5019.5,
+            8.0,
+            6.0
+          ]
+        },
+        {
+          "file": "gallery/hatchery.png",
+          "sha256": "6facba66619bf2f22c3dafec144db39d259bc1102222a2bd898026473a7d75af",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            8195.5,
+            94.0,
+            5039.5,
+            15.0,
+            9.0
+          ]
+        },
+        {
+          "file": "gallery/breakout.png",
+          "sha256": "18950e6c55da2c6baf79bc2fe49358f0cccb812a4b6d6121be9fbbacc15a77b8",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            9286.5,
+            107.0,
+            2837.5,
+            -16.0,
+            10.0
+          ]
+        },
+        {
+          "file": "gallery/raptor_pen.png",
+          "sha256": "cf1330ecad9b2289ce5988f2522105a5670c92c86623a2a5e3c30ad7dbc4c31f",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            7776.5,
+            130.0,
+            5364.5,
+            -35.0,
+            29.0
+          ]
+        },
+        {
+          "file": "gallery/harbour.png",
+          "sha256": "e8f5dd798d0e6c03c7dca9a2c573cef8076549859d3f0c6137982cc59af16949",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            11755.5,
+            95.0,
+            6455.5,
+            49.0,
+            19.0
+          ]
+        },
+        {
+          "file": "gallery/aviary.png",
+          "sha256": "5aa4637490e9211b63928e2c974d73ce38308b7b0a18e13bfd8d6a0e3c7ac729",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            -11074.5,
+            108.0,
+            -9202.5,
+            -142.0,
+            5.0
+          ]
+        },
+        {
+          "file": "gallery/sorna_river.png",
+          "sha256": "937fe1b54977a4af5ca8ff68ee565282196fb56d9695dbd6199cf7e142c69535",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            -8518.5,
+            82.0,
+            -10343.5,
+            -19.0,
+            20.0
+          ]
+        },
+        {
+          "file": "gallery/camp.png",
+          "sha256": "9a714d9257c86c046873cb2269effe30ae425034266d4d52d3baffdd2e962d2c",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            -4533.5,
+            216.0,
+            -6476.5,
+            -126.0,
+            8.0
+          ]
+        },
+        {
+          "file": "gallery/airstrip.png",
+          "sha256": "830c4ce3042f027de710444cc389cfe3e5b8dc99154c96996b9e7dfe70026b6c",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 43,
+          "xyz_yaw_pitch": [
+            -11501.5,
+            182.0,
+            -5709.5,
+            -180.0,
+            8.0
+          ]
+        },
+        {
+          "file": "gallery/lab.png",
+          "sha256": "af50fd0f4701e1242025575182287cd91f57e1e07b4b763c1ecbdb067bb5727b",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -10354.5,
+            183.0,
+            -7547.5,
+            40.0,
+            20.0
+          ]
+        },
+        {
+          "file": "gallery/village.png",
+          "sha256": "81bac6adf6c42919cfb759da5da39a1c40eefa93bd43e73ae9635c3bfb76136e",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -4552.5,
+            153.0,
+            -2580.5,
+            -35.0,
+            23.0
+          ]
+        },
+        {
+          "file": "gallery/forest_falls.png",
+          "sha256": "03a62dfe7bb954f66105c76f6a472e0b5d1d9ad4701e856a956e30cc2bbba48a",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -7014.5,
+            132.0,
+            -6463.5,
+            173.0,
+            2.0
+          ]
+        },
+        {
+          "file": "gallery/rescue.png",
+          "sha256": "f918be5149ae3d2c56e0e2e493689b2cd31dd5cff67700c065c439b39727dc7f",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -13515.5,
+            104.0,
+            -4497.5,
+            -90.0,
+            23.0
+          ]
+        },
+        {
+          "file": "gallery/matanceros.png",
+          "sha256": "adcee15ff910a132a11104792661c65ae385b8199d78f89b6701fe866452d1c1",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -10356.5,
+            95.0,
+            8856.5,
+            -52.0,
+            20.0
+          ]
+        },
+        {
+          "file": "gallery/muerta.png",
+          "sha256": "6c4f067a2da18b7a51ebca11b3ec736f373f014dbf922fadfcbf77b6497ee3bd",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            -3856.5,
+            89.0,
+            10764.5,
+            44.0,
+            20.0
+          ]
+        },
+        {
+          "file": "gallery/tacano.png",
+          "sha256": "d2333d822ea4747577d15e47503912258f426ff1b6e94604663b3ef82bb95063",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            1324.5,
+            87.0,
+            -8067.5,
+            143.0,
+            14.0
+          ]
+        },
+        {
+          "file": "gallery/pena.png",
+          "sha256": "2764a2f05b7cff5c5c533bd01bad904b8f8c366add9203e7f3b28950363850c6",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 30,
+          "xyz_yaw_pitch": [
+            2459.5,
+            317.0,
+            3660.5,
+            60.0,
+            17.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "description": "Muerta outlet",
+      "model_plugins_and_pack": false,
+      "loaded_save": "jurassic_archipelago-survey-isolated-save.tar.gz",
+      "seconds_launch_to_server_player_list": 11.312,
+      "unknown_vehicle_warnings": 0,
+      "server_samples": 13,
+      "sampled": {
+        "mspt": {
+          "min": 3.4604190198019804,
+          "median": 5.816784,
+          "max": 8.89953610891089
+        },
+        "loaded_chunks": {
+          "min": 1175,
+          "median": 1369,
+          "max": 1369
+        },
+        "entities": {
+          "min": 30,
+          "median": 31,
+          "max": 31
+        },
+        "tps_1min": {
+          "min": 19.814277770286836,
+          "median": 19.851263931318883,
+          "max": 19.87489322882818
+        }
+      },
+      "frames": [
+        {
+          "file": "boat/aboard.png",
+          "sha256": "10d438d489bfb8f0d83cae7c213d7c382bb02ff9bb3415c7006b540125831113",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 48,
+          "xyz_yaw_pitch": [
+            -3867.5,
+            63.11,
+            10800.5,
+            0.0,
+            2.0
+          ]
+        },
+        {
+          "file": "boat/channel_exit.png",
+          "sha256": "afc3b0c6f276dbe4883d73e00fcda7f7322fa4ed6f9bbe459c8d08e24390d593",
+          "pixels": [
+            2560,
+            1440
+          ],
+          "fps": 60,
+          "xyz_yaw_pitch": [
+            -3867.5,
+            63.11,
+            10914.01,
+            0.0,
+            2.0
+          ]
+        }
+      ],
+      "boat_trial": {
+        "mount_confirmed": true,
+        "start_xz": [
+          -3867.5,
+          10800.5
+        ],
+        "sampled_boat_z": [
+          10806.419,
+          10814.535,
+          10823.303,
+          10832.1,
+          10840.9,
+          10849.3,
+          10858.5,
+          10866.9,
+          10875.3,
+          10883.7,
+          10892.5,
+          10900.9,
+          10909.3
+        ],
+        "player_z_after_coasting": 10913.9
+      }
+    }
+  ],
+  "originals": {
+    "filename": "jurassic-java-originals.zip",
+    "sha256": "6c4c7c3701d35b03a6e8d643a08a6cde834449704fed4ebef0d99d91fc111fd2",
+    "bytes": 162177183
+  }
+}

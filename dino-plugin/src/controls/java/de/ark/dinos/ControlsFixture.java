@@ -115,7 +115,7 @@ public final class ControlsFixture extends JavaPlugin implements Listener {
                     sender.sendMessage("blocked="+blocked(guest)+";y="+guest.getY()+";vehicle="+(guest.getVehicle()==null?"none":guest.getVehicle().getType()));
                 }
                 case "manual-attack" -> sender.sendMessage("accepted="+call(module("combat"),"manualAttack",new Class<?>[]{Player.class},getServer().getPlayerExact(args[1])));
-                case "swim-clear" -> sender.sendMessage("clear="+call(module("swimming"),"ridersClear",new Class<?>[]{Mob.class,double.class},entity(args[1]),Double.parseDouble(args[2])));
+                case "swim-clear" -> sender.sendMessage("clear="+call(module("swimming"),"ridersClear",new Class<?>[]{Mob.class,double.class,double.class,double.class},entity(args[1]),0d,Double.parseDouble(args[2]),0d));
                 case "seat-motion" -> {
                     Mob mob=(Mob)entity(args[1]);int before=mob.getWorld().getLoadedChunks().length;
                     boolean clear=(boolean)call(module("seats"),"canMove",new Class<?>[]{Mob.class,org.bukkit.util.Vector.class,float.class},mob,

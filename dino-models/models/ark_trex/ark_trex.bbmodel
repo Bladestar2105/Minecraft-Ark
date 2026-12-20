@@ -617,7 +617,7 @@
             12,
             11
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -832,88 +832,6 @@
       ]
     },
     {
-      "name": "ribcage_2",
-      "type": "cube",
-      "uuid": "b6dcddc2-a10b-5640-b90a-d4bc69538499",
-      "box_uv": false,
-      "origin": [
-        0,
-        27.473503163966413,
-        -5.4
-      ],
-      "rotation": [
-        -0.0,
-        0,
-        0
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            1,
-            23,
-            13,
-            29
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            1,
-            6,
-            13,
-            12
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            1,
-            13,
-            5,
-            19
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            1,
-            20,
-            5,
-            26
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            1,
-            7,
-            13,
-            11
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            1,
-            14,
-            13,
-            18
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        -5.621,
-        21.96950316396641,
-        -5.4
-      ],
-      "to": [
-        5.621,
-        27.473503163966413,
-        -2.0
-      ]
-    },
-    {
       "name": "ribcage_2_flanks",
       "type": "cube",
       "uuid": "614ecfbc-6244-5c84-9e38-889cbdaf30c4",
@@ -1054,7 +972,7 @@
             44,
             29
           ],
-          "texture": 0
+          "texture": null
         },
         "down": {
           "uv": [
@@ -1075,88 +993,6 @@
         5.329000000000001,
         19.28350316396641,
         -1.9900733145711182
-      ]
-    },
-    {
-      "name": "ribcage_3",
-      "type": "cube",
-      "uuid": "a05b4d41-5baa-5fbf-bfac-f5050575ae96",
-      "box_uv": false,
-      "origin": [
-        0,
-        27.473503163966413,
-        -2
-      ],
-      "rotation": [
-        -0.0,
-        0,
-        0
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            1,
-            24,
-            13,
-            30
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            1,
-            7,
-            13,
-            13
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            1,
-            14,
-            9,
-            20
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            1,
-            21,
-            9,
-            27
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            1,
-            12,
-            13,
-            20
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            1,
-            19,
-            13,
-            27
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        -5.6594999999999995,
-        22.184503163966415,
-        -2
-      ],
-      "to": [
-        5.6594999999999995,
-        27.473503163966413,
-        6.0
       ]
     },
     {
@@ -1300,7 +1136,7 @@
             44,
             27
           ],
-          "texture": 0
+          "texture": null
         },
         "down": {
           "uv": [
@@ -1346,7 +1182,7 @@
             12,
             20
           ],
-          "texture": 0
+          "texture": null
         },
         "south": {
           "uv": [
@@ -1391,7 +1227,7 @@
             12,
             10
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -1403,88 +1239,6 @@
         5.467,
         27.473503163966413,
         12.13921819126833
-      ]
-    },
-    {
-      "name": "ribcage_4_flanks",
-      "type": "cube",
-      "uuid": "544a8440-0d7d-5393-8f3a-6cd402093a30",
-      "box_uv": false,
-      "origin": [
-        0,
-        25.153503163966416,
-        6
-      ],
-      "rotation": [
-        -13.315012900069023,
-        0,
-        0
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            1,
-            12,
-            15,
-            19
-          ],
-          "texture": 0
-        },
-        "south": {
-          "uv": [
-            1,
-            19,
-            15,
-            26
-          ],
-          "texture": 0
-        },
-        "east": {
-          "uv": [
-            1,
-            3,
-            8,
-            10
-          ],
-          "texture": 0
-        },
-        "west": {
-          "uv": [
-            1,
-            10,
-            8,
-            17
-          ],
-          "texture": 0
-        },
-        "up": {
-          "uv": [
-            1,
-            17,
-            15,
-            24
-          ],
-          "texture": 0
-        },
-        "down": {
-          "uv": [
-            1,
-            1,
-            15,
-            8
-          ],
-          "texture": 0
-        }
-      },
-      "from": [
-        -7.1,
-        18.555759322458908,
-        6
-      ],
-      "to": [
-        7.1,
-        25.153503163966416,
-        12.165744075129943
       ]
     },
     {
@@ -1519,7 +1273,7 @@
             44,
             10
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -1546,7 +1300,7 @@
             44,
             26
           ],
-          "texture": 0
+          "texture": null
         },
         "down": {
           "uv": [
@@ -1637,7 +1391,7 @@
             10,
             19
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -1674,7 +1428,7 @@
             13,
             22
           ],
-          "texture": 0
+          "texture": null
         },
         "south": {
           "uv": [
@@ -1756,7 +1510,7 @@
             42,
             30
           ],
-          "texture": 0
+          "texture": null
         },
         "south": {
           "uv": [
@@ -2339,7 +2093,7 @@
             41,
             19
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -3815,7 +3569,7 @@
             10,
             16
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -4097,7 +3851,7 @@
             21,
             11
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -4152,7 +3906,7 @@
             21,
             57
           ],
-          "texture": 0
+          "texture": null
         },
         "west": {
           "uv": [
@@ -4425,7 +4179,7 @@
             21,
             18
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -4489,7 +4243,7 @@
             21,
             45
           ],
-          "texture": 0
+          "texture": null
         },
         "up": {
           "uv": [
@@ -6229,7 +5983,7 @@
             37,
             50
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -6393,7 +6147,7 @@
             37,
             51
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -6557,7 +6311,7 @@
             37,
             52
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -6721,7 +6475,7 @@
             37,
             53
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -6885,7 +6639,7 @@
             37,
             54
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7049,7 +6803,7 @@
             37,
             55
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7623,7 +7377,7 @@
             37,
             47
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7787,7 +7541,7 @@
             37,
             48
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -7951,7 +7705,7 @@
             37,
             49
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8115,7 +7869,7 @@
             37,
             50
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8279,7 +8033,7 @@
             37,
             51
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -8853,7 +8607,7 @@
             37,
             61
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9017,7 +8771,7 @@
             37,
             62
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9181,7 +8935,7 @@
             37,
             37
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9345,7 +9099,7 @@
             37,
             38
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9509,7 +9263,7 @@
             37,
             39
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -9673,7 +9427,7 @@
             37,
             40
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10247,7 +10001,7 @@
             37,
             58
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10411,7 +10165,7 @@
             37,
             59
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10575,7 +10329,7 @@
             37,
             60
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10739,7 +10493,7 @@
             37,
             61
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -10903,7 +10657,7 @@
             37,
             62
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -11195,7 +10949,7 @@
             27,
             55
           ],
-          "texture": 0
+          "texture": null
         },
         "east": {
           "uv": [
@@ -11723,7 +11477,7 @@
             6,
             16
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -11805,7 +11559,7 @@
             21,
             8
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -14101,7 +13855,7 @@
             6,
             11
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -14183,7 +13937,7 @@
             21,
             19
           ],
-          "texture": 0
+          "texture": null
         }
       },
       "from": [
@@ -16579,14 +16333,11 @@
         "14616a93-5f41-573c-85d1-4bdc151adb94",
         "a1436d38-74c7-55cc-88ff-093d503e0daa",
         "4b3f1610-a9d6-5e2c-9c35-ce650050e8f8",
-        "b6dcddc2-a10b-5640-b90a-d4bc69538499",
         "614ecfbc-6244-5c84-9e38-889cbdaf30c4",
         "02df7cf7-e09c-5221-ac33-2e5f593baf33",
-        "a05b4d41-5baa-5fbf-bfac-f5050575ae96",
         "d48d5772-1df8-57bf-8598-4b67ea183993",
         "fe8bcdd8-fd92-536c-9112-92634c2fae45",
         "0daedd2a-40b6-5280-b55a-7a90db8414fc",
-        "544a8440-0d7d-5393-8f3a-6cd402093a30",
         "26f7638a-275b-5b1d-adf1-c081f3391b5f",
         "9c117bb8-8efc-5a46-8f91-81fefc7ac15e",
         "0f2d51ea-0999-5fd6-b8c6-f00220ba71a3",

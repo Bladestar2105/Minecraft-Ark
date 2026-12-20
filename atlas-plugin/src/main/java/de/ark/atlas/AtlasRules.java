@@ -1,5 +1,7 @@
 package de.ark.atlas;
 
+import java.awt.Rectangle;
+import java.util.ArrayList;
 import java.util.List;
 
 final class AtlasRules {
@@ -35,6 +37,39 @@ final class AtlasRules {
     }
     static int nextZoom(int zoom) { return nextZoom(LEGACY, zoom); }
     static int nextZoom(Layout layout, int zoom) { return layout.zooms().get((layout.zooms().indexOf(zoom) + 1) % layout.zooms().size()); }
+    static final class ZoomClick {
+        private Integer previous;
+        boolean accept(int tick) {
+            // Held use sends another interaction about every four ticks. Each
+            // repeat restarts the quiet period, including suppressed clicks.
+            boolean fresh = previous == null || tick - previous >= 8;
+            previous = tick;
+            return fresh;
+        }
+    }
+
+    static final class Markers {
+        // Native cursor coordinates are half-pixels. Java draws an 8px icon
+        // and a caption up to 25 x 6px, starting 4px below its center.
+        private final List<Rectangle> occupied = new ArrayList<>();
+        boolean icon(int x, int y) { return reserve(new Rectangle(x - 8, y - 8, 16, 16)); }
+        boolean caption(int x, int y) {
+            if (x < -102 || x > 102 || y > 106) return false;
+            return reserve(new Rectangle(x - 26, y + 8, 52, 14));
+        }
+        private boolean reserve(Rectangle area) {
+            for (Rectangle other : occupied) if (other.intersects(area)) return false;
+            occupied.add(area);
+            return true;
+        }
+    }
+
+    static int mapColor(int argb, int x, int y) {
+        if ((argb >>> 24) != 0) return argb;
+        // The survey leaves unknown chunks transparent. Keep them distinct
+        // from verified colors, including black blocks and open water.
+        return (x & 15) == 0 || (y & 15) == 0 ? 0xff63543f : 0xff897459;
+    }
     static int sourceIndex(Window window, int pixel, boolean xAxis, int imageSize) {
         return sourceIndex(LEGACY, window, pixel, xAxis, imageSize);
     }

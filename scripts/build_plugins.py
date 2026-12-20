@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from fetch_world import safe_path
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLED_BRIDGE = "runtime-dependencies/GeyserModelEngine-1.0.9.jar"
+BUNDLED_BRIDGE = "runtime-dependencies/GeyserModelEngine-1.0.10.jar"
 PATCHES = {
     "geyser-model-engine-task-publication":
         ("dino-plugin/upstream-patches/GeyserModelEngineTaskPublicationFix.java", BUNDLED_BRIDGE),
@@ -82,7 +82,7 @@ def build():
     java_home = os.environ.get("JAVA_HOME")
     def java_tool(name):
         return str(Path(java_home, "bin", name)) if java_home else name
-    tests = {"jurassic": ["TerrainTest", "JobRulesTest", "GeneratorTest", "WorldBindingTest"], "dino": ["GallimimusRulesTest", "HerdRulesTest", "EncounterRulesTest", "TamingRulesTest", "RidingRulesTest", "SeatRulesTest", "SpeciesRulesTest", "FlightRulesTest", "DinoPassengerOrderTest", "DinoGrowthTest", "CareRulesTest", "EggAssetsTest", "GroundSpeedsTest", "SwimRulesTest", "DinoSizesTest", "WildSpawnRulesTest"], "atlas": ["AtlasRulesTest"],
+    tests = {"jurassic": ["TerrainTest", "StructureTest", "JobRulesTest", "GeneratorTest", "WorldBindingTest", "TourTest"], "dino": ["GallimimusRulesTest", "HerdRulesTest", "EncounterRulesTest", "TamingRulesTest", "RidingRulesTest", "SeatRulesTest", "SpeciesRulesTest", "FlightRulesTest", "DinoPassengerOrderTest", "DinoGrowthTest", "CareRulesTest", "EggAssetsTest", "GroundSpeedsTest", "SwimRulesTest", "DinoSizesTest", "WildSpawnRulesTest"], "atlas": ["AtlasRulesTest"],
              "panel": ["BridgeProtocolTest", "RuntimeSettingsTest"],
              "access": ["AccessRulesTest", "PremiumRulesTest", "PremiumIdentitiesTest"],
              "accounts": ["SessionTest", "AccountsTest", "OperatorTest", "SecretCommandTest", "CommandPolicyTest", "ModuleRegistryTest", "PrivateApiTest", "PortalInfoTest"],

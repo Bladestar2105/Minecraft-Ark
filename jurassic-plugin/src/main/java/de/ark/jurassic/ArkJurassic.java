@@ -21,11 +21,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.server.ServerLoadEvent;
 
-/** No automatic creation/import, block commands, entities, or permanent tickets. */
+/** No automatic creation/import or permanent tickets. Only the bound world gets gate frames. */
 public final class ArkJurassic extends JavaPlugin implements Listener {
     private final Gson json=new GsonBuilder().create();
     private final JurassicGenerator generator=new JurassicGenerator();
     private World world;
+    private TourCar tour;
     private Job job;
     private boolean active,inflight,disabled;
     private int verifyCursor,verifyTarget;
@@ -51,6 +52,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
     }
     @Override public void onDisable() {
         disabled=true;
+        if (tour!=null) tour.close("Park geschlossen.");
         pause();
     }
     @Override public ChunkGenerator getDefaultWorldGenerator(String name,String id) {
@@ -113,12 +115,23 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
                 world.setSpawnLocation(8192,generator.terrain.height(8192,3072)+1,3072);
                 write(world.getWorldPath().resolve("ark-jurassic.json"),binding());
             }
+            getServer().getPluginManager().registerEvents(new ArrivalProtection(world),this);
+            new GateSign(this, world, generator.gate).bind();
+            tour=new TourCar(this,world,generator.terrain);
             job=validated;
         } catch(IOException | RuntimeException error) {
             if(world!=null) Bukkit.unloadWorld(world,false);
             world=null;job=null;
             throw error;
         }
+    }
+    static int[] areaBounds(int minX,int minZ,int maxX,int maxZ) {
+        if(minX < -16384 || minZ < -16384 || maxX >= 16384 || maxZ >= 16384 || minX>maxX || minZ>maxZ)
+            throw new IllegalArgumentException("Expected ordered block coordinates inside the world border");
+        int[] bounds={minX>>4,minZ>>4,maxX>>4,maxZ>>4};
+        if(bounds[2]-bounds[0]>=128 || bounds[3]-bounds[1]>=128)
+            throw new IllegalArgumentException("Area must fit within 128 by 128 chunks");
+        return bounds;
     }
     static void validateJob(Job job) {
         if(job.bounds==null || job.bounds.length!=4 || job.bounds[0]<-1024 || job.bounds[1]<-1024
@@ -143,6 +156,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
         verifyCursor=0;verifyTarget=job.done;
         next();
     }
+    private static final int BATCH=Math.clamp(Integer.getInteger("ark.jurassic.batch",4),1,16);
     private void next() {
         if(!active || inflight || disabled) return;
         int width=job.bounds[2]-job.bounds[0]+1;
@@ -159,7 +173,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
             return;
         }
         if(job.done==job.total){pause();return;}
-        int start=job.done,count=Math.min(4,job.total-start);
+        int start=job.done,count=Math.min(BATCH,job.total-start);
         int[] xs=new int[count],zs=new int[count];
         CompletableFuture<?>[] requests=new CompletableFuture<?>[count];
         inflight=true;
@@ -187,6 +201,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
             value.put("world_folder",world.getWorldPath().toAbsolutePath().normalize().toString());
             value.put("min_height",world.getMinHeight());value.put("max_height",world.getMaxHeight());
             value.put("loaded_chunks",world.getLoadedChunks().length);value.put("entities",world.getEntityCount());
+            value.put("tour",tour.status());
         }
         value.put("mspt",Bukkit.getAverageTickTime());value.put("tps",Bukkit.getTPS());
         value.put("running_ms",runningMillis+(active?System.currentTimeMillis()-runStart:0));
@@ -196,6 +211,13 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
         return value;
     }
     @Override public boolean onCommand(CommandSender sender,Command command,String label,String[] args) {
+        if (command.getName().equals("parktour")) {
+            if (!(sender instanceof org.bukkit.entity.Player player)) return false;
+            if (args.length>1 || args.length==1 && !java.util.Set.of("start","stop","4","5").contains(args[0])) return false;
+            if (tour==null) player.sendMessage("Der Park ist geschlossen.");
+            else tour.command(player,args.length==0?"start":args[0]);
+            return true;
+        }
         if(!sender.hasPermission("ark.jurassic.admin")) return true;
         try {
             if(args.length==0) return false;
@@ -206,17 +228,21 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
                 case "resume" -> resume();
                 case "generate" -> {
                     if(world==null) throw new IllegalStateException("Use /jurassic open first");
-                    if(args.length!=2 || !(args[1].equals("reference") || args[1].equals("all"))) return false;
-                    if(inflight || job!=null && job.done<job.total) throw new IllegalStateException("An unfinished job already exists; pause/resume it");
+                    if(active || inflight || job!=null && job.done<job.total) throw new IllegalStateException("An unfinished job already exists; pause/resume it");
                     Job created=json.fromJson(json.toJson(binding()),Job.class);
-                    created.bounds=args[1].equals("reference")?TerrainData.REFERENCE.clone():new int[]{-1024,-1024,1023,1023};
+                    if(args.length==2 && args[1].equals("reference")) created.bounds=TerrainData.REFERENCE.clone();
+                    else if(args.length==2 && args[1].equals("all")) created.bounds=new int[]{-1024,-1024,1023,1023};
+                    else if(args.length==6 && args[1].equals("area"))
+                        created.bounds=areaBounds(Integer.parseInt(args[2]),Integer.parseInt(args[3]),
+                                Integer.parseInt(args[4]),Integer.parseInt(args[5]));
+                    else return false;
                     created.total=(created.bounds[2]-created.bounds[0]+1)*(created.bounds[3]-created.bounds[1]+1);
                     validateJob(created);job=created;checkpoint();resume();
                 }
                 case "probe" -> {
                     if(world==null || args.length!=3) return false;
                     int x=Integer.parseInt(args[1]),z=Integer.parseInt(args[2]);
-                    if(Math.abs(x)>=16384 || Math.abs(z)>=16384) throw new IllegalArgumentException("Probe outside border");
+                    if(x< -16384 || x>=16384 || z< -16384 || z>=16384) throw new IllegalArgumentException("Probe outside border");
                     int y=generator.surface(x,z,world.getMinHeight(),world.getMaxHeight());
                     if(!world.isChunkGenerated(Math.floorDiv(x,16),Math.floorDiv(z,16))) throw new IllegalStateException("Probe chunk has not been generated");
                     sender.sendMessage(json.toJson(Map.of("x",x,"z",z,"height",y,"ground",world.getBlockAt(x,y,z).getType().name(),
@@ -226,7 +252,7 @@ public final class ArkJurassic extends JavaPlugin implements Listener {
                 case "block" -> {
                     if(world==null || args.length!=4) return false;
                     int x=Integer.parseInt(args[1]),y=Integer.parseInt(args[2]),z=Integer.parseInt(args[3]);
-                    if(Math.abs(x)>=16384 || Math.abs(z)>=16384 || y<world.getMinHeight() || y>=world.getMaxHeight())
+                    if(x< -16384 || x>=16384 || z< -16384 || z>=16384 || y<world.getMinHeight() || y>=world.getMaxHeight())
                         throw new IllegalArgumentException("Block outside world bounds");
                     if(!world.isChunkGenerated(Math.floorDiv(x,16),Math.floorDiv(z,16))) throw new IllegalStateException("Chunk not generated");
                     sender.sendMessage(json.toJson(Map.of("x",x,"y",y,"z",z,"block_data",world.getBlockAt(x,y,z).getBlockData().getAsString())));

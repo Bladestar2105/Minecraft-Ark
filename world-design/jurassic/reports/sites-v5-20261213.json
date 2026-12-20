@@ -1,0 +1,2161 @@
+{
+  "passed": true,
+  "server_version": "This server is running Paper version 26.3-277-ver/26.3@1f0289c (2026-12-12T21:58:22Z) (Implementing API version 26.3.build.277-stable)",
+  "inputs": {
+    "paper_sha256": "7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425",
+    "plugin_sha256": "5917f2e1b12a119e298d64a6eb52441dd63aaf05c609dc9ff4906bc25bfc3e76"
+  },
+  "world": "jurassic_archipelago",
+  "seed": 19930611,
+  "generator_version": "5",
+  "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+  "implementation_sha256": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
+  "world_uuid": "5aa86549-7ffc-4bfd-b103-4eb36ca50be3",
+  "server_seconds": 1373.03,
+  "requested_batch_chunks": 16,
+  "bounds_format": "inclusive chunk coordinates [minX,minZ,maxX,maxZ]",
+  "imported_reference_bounds": [
+    448,
+    128,
+    575,
+    255
+  ],
+  "completed_area_jobs": [
+    [
+      398,
+      90,
+      414,
+      109
+    ],
+    [
+      556,
+      250,
+      593,
+      275
+    ],
+    [
+      498,
+      266,
+      501,
+      271
+    ],
+    [
+      499,
+      270,
+      513,
+      307
+    ],
+    [
+      506,
+      306,
+      518,
+      317
+    ],
+    [
+      574,
+      173,
+      588,
+      188
+    ],
+    [
+      484,
+      335,
+      490,
+      340
+    ],
+    [
+      584,
+      326,
+      615,
+      348
+    ],
+    [
+      501,
+      364,
+      511,
+      373
+    ],
+    [
+      580,
+      389,
+      606,
+      410
+    ],
+    [
+      725,
+      402,
+      736,
+      410
+    ],
+    [
+      -389,
+      -44,
+      -362,
+      -23
+    ],
+    [
+      -669,
+      -244,
+      -582,
+      -194
+    ],
+    [
+      -538,
+      -497,
+      -463,
+      -441
+    ],
+    [
+      -289,
+      -412,
+      -275,
+      -401
+    ],
+    [
+      -416,
+      -289,
+      -397,
+      -274
+    ],
+    [
+      -302,
+      -547,
+      -261,
+      -516
+    ],
+    [
+      -347,
+      -268,
+      -279,
+      -233
+    ],
+    [
+      -296,
+      -168,
+      -268,
+      -145
+    ],
+    [
+      -448,
+      -419,
+      -428,
+      -394
+    ],
+    [
+      -723,
+      -396,
+      -713,
+      -355
+    ],
+    [
+      -701,
+      -406,
+      -675,
+      -394
+    ],
+    [
+      -659,
+      -475,
+      -642,
+      -462
+    ],
+    [
+      -627,
+      -495,
+      -611,
+      -481
+    ],
+    [
+      -704,
+      -593,
+      -672,
+      -570
+    ],
+    [
+      -559,
+      -648,
+      -530,
+      -633
+    ],
+    [
+      -644,
+      -637,
+      -557,
+      -620
+    ],
+    [
+      -535,
+      -647,
+      -528,
+      -641
+    ],
+    [
+      -559,
+      -635,
+      -554,
+      -628
+    ],
+    [
+      -852,
+      -297,
+      -832,
+      -266
+    ],
+    [
+      -654,
+      550,
+      -635,
+      562
+    ],
+    [
+      -249,
+      671,
+      -240,
+      678
+    ],
+    [
+      75,
+      -511,
+      86,
+      -502
+    ],
+    [
+      146,
+      228,
+      153,
+      234
+    ],
+    [
+      574,
+      209,
+      580,
+      214
+    ],
+    [
+      -364,
+      -366,
+      -358,
+      -361
+    ],
+    [
+      -674,
+      -431,
+      -668,
+      -426
+    ],
+    [
+      -635,
+      572,
+      -626,
+      579
+    ],
+    [
+      159,
+      218,
+      168,
+      225
+    ],
+    [
+      52,
+      -508,
+      61,
+      -501
+    ],
+    [
+      -263,
+      662,
+      -254,
+      669
+    ]
+  ],
+  "unique_survey_chunks": 29204,
+  "verified_unique_full_chunks": 40936,
+  "site_sample_format": "center: WORLD_SURFACE [x,y,z,block,biome], signatures: [x,y,z,block]",
+  "access_format": "saved at terrain grade [x,y,z,block,block above,next above], null if unavailable",
+  "limitations": "FULL site rectangles and selected block samples. No whole-island or travel acceptance.",
+  "sites": {
+    "nublar_gallimimus": {
+      "center": [
+        8192,
+        79,
+        3072,
+        "grass_block",
+        "plains"
+      ],
+      "access": [
+        [
+          7492,
+          84,
+          3072,
+          "gravel",
+          "air",
+          "air"
+        ],
+        [
+          8892,
+          82,
+          3072,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8186,
+          84,
+          3062,
+          "dark_oak_log"
+        ],
+        [
+          8172,
+          87,
+          3061,
+          "dark_oak_log"
+        ]
+      ]
+    },
+    "nublar_arrival_falls": {
+      "center": [
+        6500,
+        204,
+        1600,
+        "white_concrete",
+        "jungle"
+      ],
+      "access": [
+        [
+          6600,
+          204,
+          1730,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          6500,
+          204,
+          1600,
+          "white_concrete"
+        ],
+        [
+          6488,
+          222,
+          1564,
+          "water"
+        ]
+      ]
+    },
+    "nublar_brachiosaurus": {
+      "center": [
+        9200,
+        96,
+        4200,
+        "grass_block",
+        "plains"
+      ],
+      "access": [
+        [
+          9200,
+          92,
+          4408,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          9200,
+          96,
+          4200,
+          "grass_block"
+        ],
+        [
+          9171,
+          93,
+          4196,
+          "water"
+        ],
+        [
+          9167,
+          90,
+          4194,
+          "clay"
+        ]
+      ]
+    },
+    "nublar_main_gate": {
+      "center": [
+        8000,
+        105,
+        4300,
+        "polished_blackstone_slab",
+        "jungle"
+      ],
+      "access": [
+        [
+          8000,
+          83,
+          4260,
+          "gravel",
+          "air",
+          "air"
+        ],
+        [
+          8000,
+          83,
+          4340,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          7991,
+          95,
+          4303,
+          "campfire"
+        ],
+        [
+          7992,
+          102,
+          4302,
+          "campfire"
+        ],
+        [
+          7992,
+          107,
+          4301,
+          "campfire"
+        ],
+        [
+          8009,
+          95,
+          4303,
+          "campfire"
+        ],
+        [
+          8008,
+          102,
+          4302,
+          "campfire"
+        ],
+        [
+          8008,
+          107,
+          4301,
+          "campfire"
+        ],
+        [
+          8000,
+          83,
+          4312,
+          "cut_sandstone"
+        ],
+        [
+          7981,
+          90,
+          4300,
+          "dark_oak_log"
+        ],
+        [
+          8008,
+          85,
+          4309,
+          "lantern"
+        ],
+        [
+          8014,
+          91,
+          4300,
+          "iron_chain"
+        ]
+      ],
+      "gate": {
+        "grade": 83,
+        "model_materials": 1456,
+        "clear_width": 13,
+        "clear_height": 15,
+        "depth": 9
+      }
+    },
+    "nublar_tour_road": {
+      "center": [
+        8150,
+        104,
+        4550,
+        "jungle_leaves",
+        "jungle"
+      ],
+      "access": [
+        [
+          8000,
+          83,
+          4340,
+          "gravel",
+          "air",
+          "air"
+        ],
+        [
+          8050,
+          83,
+          4470,
+          "gravel",
+          "air",
+          "air"
+        ],
+        [
+          8150,
+          82,
+          4550,
+          "gravel",
+          "air",
+          "air"
+        ],
+        [
+          8180,
+          83,
+          4710,
+          "coarse_dirt",
+          "air",
+          "air"
+        ],
+        [
+          8200,
+          90,
+          4900,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8150,
+          82,
+          4550,
+          "gravel"
+        ]
+      ],
+      "centerline": {
+        "columns": 686,
+        "min_y": 82,
+        "max_y": 91,
+        "largest_step": 1,
+        "two_air_blocks_above": true
+      }
+    },
+    "nublar_visitor_center": {
+      "center": [
+        8200,
+        119,
+        5000,
+        "glass",
+        "jungle"
+      ],
+      "access": [
+        [
+          8200,
+          90,
+          4900,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8200,
+          98,
+          5003,
+          "bone_block"
+        ],
+        [
+          8200,
+          91,
+          5000,
+          "polished_andesite"
+        ]
+      ]
+    },
+    "nublar_kitchen": {
+      "center": [
+        8250,
+        106,
+        5030,
+        "dark_oak_planks",
+        "jungle"
+      ],
+      "access": [
+        [
+          8250,
+          91,
+          5052,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8257,
+          93,
+          5030,
+          "smoker"
+        ]
+      ]
+    },
+    "nublar_control_room": {
+      "center": [
+        8150,
+        106,
+        5030,
+        "dark_oak_planks",
+        "jungle"
+      ],
+      "access": [
+        [
+          8150,
+          91,
+          5052,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8144,
+          94,
+          5030,
+          "lime_stained_glass"
+        ]
+      ]
+    },
+    "nublar_lab_hatchery": {
+      "center": [
+        8195,
+        107,
+        5050,
+        "dark_oak_planks",
+        "jungle"
+      ],
+      "access": [
+        [
+          8195,
+          91,
+          5072,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8201,
+          95,
+          5050,
+          "tinted_glass"
+        ]
+      ]
+    },
+    "nublar_dining": {
+      "center": [
+        8270,
+        108,
+        4973,
+        "dark_oak_planks",
+        "jungle"
+      ],
+      "access": [
+        [
+          8270,
+          91,
+          4991,
+          "cut_sandstone",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8270,
+          93,
+          4963,
+          "cake"
+        ],
+        [
+          8270,
+          97,
+          4959,
+          "green_terracotta"
+        ]
+      ]
+    },
+    "nublar_theatre": {
+      "center": [
+        8130,
+        108,
+        4973,
+        "dark_oak_planks",
+        "jungle"
+      ],
+      "access": [
+        [
+          8130,
+          91,
+          4991,
+          "cut_sandstone",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8130,
+          97,
+          4961,
+          "light_blue_concrete"
+        ],
+        [
+          8121,
+          93,
+          4968,
+          "red_terracotta"
+        ]
+      ]
+    },
+    "nublar_rex_breakout": {
+      "center": [
+        9300,
+        96,
+        2900,
+        "yellow_concrete",
+        "jungle"
+      ],
+      "access": [
+        [
+          9300,
+          94,
+          2780,
+          "rooted_dirt",
+          "air",
+          "air"
+        ],
+        [
+          9300,
+          97,
+          3020,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          9300,
+          96,
+          2900,
+          "yellow_concrete"
+        ],
+        [
+          9312,
+          106,
+          2935,
+          "iron_bars"
+        ],
+        [
+          9332,
+          84,
+          2900,
+          "mossy_cobblestone"
+        ],
+        [
+          9311,
+          106,
+          2940,
+          "quartz_block"
+        ],
+        [
+          9284,
+          100,
+          2870,
+          "spruce_planks"
+        ]
+      ]
+    },
+    "nublar_raptor_pen": {
+      "center": [
+        7800,
+        97,
+        5400,
+        "water",
+        "jungle"
+      ],
+      "access": [
+        [
+          7800,
+          97,
+          5448,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          7828,
+          110,
+          5404,
+          "iron_bars"
+        ],
+        [
+          7800,
+          97,
+          5400,
+          "water"
+        ],
+        [
+          7793,
+          119,
+          5388,
+          "orange_terracotta"
+        ],
+        [
+          7766,
+          111,
+          5402,
+          "weathered_cut_copper"
+        ]
+      ]
+    },
+    "nublar_triceratops": {
+      "center": [
+        9600,
+        82,
+        5400,
+        "grass_block",
+        "plains"
+      ],
+      "access": [
+        [
+          9600,
+          80,
+          5583,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          9600,
+          82,
+          5400,
+          "grass_block"
+        ],
+        [
+          9611,
+          87,
+          5392,
+          "red_concrete"
+        ],
+        [
+          9584,
+          84,
+          5389,
+          "water"
+        ]
+      ]
+    },
+    "nublar_maintenance": {
+      "center": [
+        8100,
+        114,
+        5900,
+        "oxidized_cut_copper",
+        "jungle"
+      ],
+      "access": [
+        [
+          8100,
+          98,
+          5978,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          8116,
+          119,
+          5908,
+          "bricks"
+        ]
+      ]
+    },
+    "nublar_nedry_route": {
+      "center": [
+        9500,
+        85,
+        6400,
+        "mud",
+        "jungle"
+      ],
+      "access": [
+        [
+          9300,
+          82,
+          6300,
+          "coarse_dirt",
+          "air",
+          "air"
+        ],
+        [
+          9700,
+          92,
+          6500,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          9500,
+          85,
+          6400,
+          "mud"
+        ],
+        [
+          9518,
+          92,
+          6401,
+          "yellow_concrete"
+        ]
+      ]
+    },
+    "nublar_east_dock": {
+      "center": [
+        11700,
+        64,
+        6500,
+        "oak_planks",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          11600,
+          70,
+          6500,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          11610,
+          64,
+          6500,
+          "oak_planks"
+        ],
+        [
+          11687,
+          76,
+          6479,
+          "sea_lantern"
+        ],
+        [
+          11684,
+          67,
+          6491,
+          "iron_bars"
+        ]
+      ]
+    },
+    "sorna_coastal_landing": {
+      "center": [
+        -6000,
+        64,
+        -500,
+        "oak_planks",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -6000,
+          94,
+          -700,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -6000,
+          64,
+          -640,
+          "oak_planks"
+        ]
+      ]
+    },
+    "sorna_herbivore_country": {
+      "center": [
+        -10000,
+        177,
+        -3500,
+        "grass_block",
+        "plains"
+      ],
+      "access": [
+        [
+          -10000,
+          186,
+          -3092,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -10000,
+          177,
+          -3500,
+          "grass_block"
+        ]
+      ]
+    },
+    "sorna_wet_forest": {
+      "center": [
+        -8000,
+        137,
+        -7500,
+        "spruce_leaves",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -8000,
+          165,
+          -7042,
+          "grass_block",
+          "fern",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -8000,
+          110,
+          -7500,
+          "grass_block"
+        ]
+      ]
+    },
+    "sorna_trailer_camp": {
+      "center": [
+        -4500,
+        209,
+        -6500,
+        "glass",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -4500,
+          204,
+          -6407,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -4500,
+          209,
+          -6500,
+          "glass"
+        ],
+        [
+          -4493,
+          207,
+          -6477,
+          "black_concrete"
+        ]
+      ],
+      "open_ravine_pool": [
+        -4508,
+        180,
+        -6550
+      ]
+    },
+    "sorna_collection_camp": {
+      "center": [
+        -6500,
+        159,
+        -4500,
+        "gravel",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -6500,
+          160,
+          -4372,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -6479,
+          168,
+          -4500,
+          "brown_wool"
+        ],
+        [
+          -6505,
+          160,
+          -4500,
+          "campfire"
+        ],
+        [
+          -6480,
+          165,
+          -4460,
+          "black_concrete"
+        ],
+        [
+          -6475,
+          173,
+          -4460,
+          "orange_concrete"
+        ]
+      ]
+    },
+    "sorna_rex_family": {
+      "center": [
+        -4500,
+        145,
+        -8500,
+        "turtle_egg",
+        "plains"
+      ],
+      "access": [
+        [
+          -4500,
+          156,
+          -8242,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -4500,
+          144,
+          -8500,
+          "brown_terracotta"
+        ],
+        [
+          -4500,
+          145,
+          -8500,
+          "turtle_egg"
+        ]
+      ]
+    },
+    "sorna_tall_grass": {
+      "center": [
+        -5000,
+        124,
+        -4000,
+        "tall_grass",
+        "plains"
+      ],
+      "access": [
+        [
+          -5000,
+          123,
+          -3717,
+          "rooted_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -5000,
+          124,
+          -4000,
+          "tall_grass"
+        ]
+      ]
+    },
+    "sorna_worker_village": {
+      "center": [
+        -4500,
+        108,
+        -2500,
+        "coarse_dirt",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -4500,
+          108,
+          -2317,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -4481,
+          118,
+          -2498,
+          "iron_bars"
+        ],
+        [
+          -4430,
+          122,
+          -2560,
+          "weathered_cut_copper"
+        ],
+        [
+          -4511,
+          128,
+          -2495,
+          "red_terracotta"
+        ],
+        [
+          -4500,
+          117,
+          -2514,
+          "waxed_exposed_cut_copper"
+        ]
+      ]
+    },
+    "sorna_forest_falls": {
+      "center": [
+        -7000,
+        122,
+        -6500,
+        "moss_block",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -7000,
+          114,
+          -6292,
+          "rooted_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -7012,
+          124,
+          -6500,
+          "water"
+        ]
+      ]
+    },
+    "sorna_airstrip": {
+      "center": [
+        -11500,
+        147,
+        -6000,
+        "white_concrete",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -11500,
+          147,
+          -5680,
+          "gray_concrete",
+          "air",
+          "air"
+        ],
+        [
+          -11400,
+          121,
+          -6300,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -11500,
+          147,
+          -6000,
+          "white_concrete"
+        ],
+        [
+          -11480,
+          147,
+          -5680,
+          "white_concrete"
+        ],
+        [
+          -11480,
+          147,
+          -6320,
+          "white_concrete"
+        ],
+        [
+          -11472,
+          155,
+          -6000,
+          "sea_lantern"
+        ],
+        [
+          -11473,
+          152,
+          -5996,
+          "yellow_concrete"
+        ]
+      ]
+    },
+    "sorna_crash_route": {
+      "center": [
+        -11000,
+        96,
+        -6400,
+        "white_concrete",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -11000,
+          90,
+          -6302,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -11000,
+          96,
+          -6400,
+          "white_concrete"
+        ],
+        [
+          -11014,
+          92,
+          -6400,
+          "red_concrete"
+        ]
+      ]
+    },
+    "sorna_ingen_lab": {
+      "center": [
+        -10400,
+        177,
+        -7500,
+        "oxidized_cut_copper",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -10400,
+          150,
+          -7392,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -10436,
+          155,
+          -7515,
+          "tinted_glass"
+        ],
+        [
+          -10434,
+          153,
+          -7515,
+          "turtle_egg"
+        ],
+        [
+          -10400,
+          160,
+          -7458,
+          "sea_lantern"
+        ],
+        [
+          -10423,
+          158,
+          -7458,
+          "cyan_stained_glass"
+        ]
+      ]
+    },
+    "sorna_raptor_nests": {
+      "center": [
+        -9900,
+        217,
+        -7800,
+        "turtle_egg",
+        "plains"
+      ],
+      "access": [
+        [
+          -9900,
+          207,
+          -7682,
+          "rooted_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -9900,
+          216,
+          -7800,
+          "brown_terracotta"
+        ],
+        [
+          -9900,
+          217,
+          -7800,
+          "turtle_egg"
+        ]
+      ]
+    },
+    "sorna_aviary": {
+      "center": [
+        -11000,
+        124,
+        -9300,
+        "polished_andesite",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -11200,
+          60,
+          -9150,
+          "sand",
+          "water",
+          "water"
+        ],
+        [
+          -10800,
+          60,
+          -9450,
+          "sand",
+          "water",
+          "water"
+        ]
+      ],
+      "signatures": [
+        [
+          -11000,
+          124,
+          -9300,
+          "polished_andesite"
+        ],
+        [
+          -11000,
+          84,
+          -9300,
+          "dark_oak_planks"
+        ],
+        [
+          -10996,
+          123,
+          -9296,
+          "iron_bars"
+        ]
+      ]
+    },
+    "sorna_river_route": {
+      "center": [
+        -9500,
+        63,
+        -10000,
+        "water",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -10300,
+          60,
+          -10000,
+          "sand",
+          "water",
+          "water"
+        ],
+        [
+          -8500,
+          60,
+          -10334,
+          "sand",
+          "water",
+          "water"
+        ]
+      ],
+      "signatures": [
+        [
+          -9500,
+          63,
+          -10000,
+          "water"
+        ]
+      ]
+    },
+    "sorna_river_dock": {
+      "center": [
+        -8500,
+        64,
+        -10300,
+        "oak_planks",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -8500,
+          65,
+          -10252,
+          "sand",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -8500,
+          64,
+          -10260,
+          "oak_planks"
+        ]
+      ]
+    },
+    "sorna_river_crane": {
+      "center": [
+        -8900,
+        93,
+        -10100,
+        "redstone_block",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -8900,
+          67,
+          -10042,
+          "grass_block",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -8900,
+          92,
+          -10100,
+          "yellow_concrete"
+        ],
+        [
+          -8869,
+          89,
+          -10100,
+          "iron_bars"
+        ]
+      ]
+    },
+    "sorna_rescue_beach": {
+      "center": [
+        -13500,
+        64,
+        -4500,
+        "sand",
+        "plains"
+      ],
+      "access": [
+        [
+          -13300,
+          77,
+          -4500,
+          "grass_block",
+          "fern",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -13500,
+          64,
+          -4500,
+          "sand"
+        ]
+      ]
+    },
+    "matanceros_bay": {
+      "center": [
+        -10300,
+        64,
+        8900,
+        "oak_planks",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -10300,
+          65,
+          8998,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -10288,
+          71,
+          8900,
+          "bamboo_mosaic"
+        ],
+        [
+          -10300,
+          64,
+          8900,
+          "oak_planks"
+        ],
+        [
+          -10322,
+          75,
+          8868,
+          "smooth_quartz"
+        ],
+        [
+          -10354,
+          66,
+          8862,
+          "yellow_concrete"
+        ],
+        [
+          -10321,
+          68,
+          8852,
+          "blue_concrete"
+        ]
+      ]
+    },
+    "muerta_mangrove_station": {
+      "center": [
+        -3900,
+        64,
+        10800,
+        "oak_planks",
+        "warm_ocean"
+      ],
+      "access": [
+        [
+          -3900,
+          65,
+          10858,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -3883,
+          67,
+          10811,
+          "redstone_lamp"
+        ],
+        [
+          -3900,
+          64,
+          10800,
+          "oak_planks"
+        ],
+        [
+          -3899,
+          66,
+          10788,
+          "sea_lantern"
+        ],
+        [
+          -3889,
+          78,
+          10777,
+          "redstone_block"
+        ],
+        [
+          -3894,
+          63,
+          10787,
+          "red_terracotta"
+        ]
+      ]
+    },
+    "tacano_basin_trail": {
+      "center": [
+        1300,
+        86,
+        -8100,
+        "oxidized_cut_copper",
+        "jungle"
+      ],
+      "access": [
+        [
+          1300,
+          70,
+          -8022,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          1317,
+          97,
+          -8104,
+          "iron_bars"
+        ],
+        [
+          1300,
+          77,
+          -8064,
+          "waxed_weathered_cut_copper"
+        ],
+        [
+          1292,
+          75,
+          -8063,
+          "yellow_concrete"
+        ],
+        [
+          1325,
+          70,
+          -8070,
+          "coarse_dirt"
+        ],
+        [
+          1275,
+          70,
+          -8070,
+          "coarse_dirt"
+        ],
+        [
+          1311,
+          83,
+          -8051,
+          "shroomlight"
+        ]
+      ]
+    },
+    "pena_cliff_landing": {
+      "center": [
+        2400,
+        288,
+        3700,
+        "white_concrete",
+        "windswept_forest"
+      ],
+      "access": [
+        [
+          2400,
+          288,
+          3758,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          2400,
+          288,
+          3700,
+          "white_concrete"
+        ],
+        [
+          2417,
+          300,
+          3665,
+          "orange_concrete"
+        ],
+        [
+          2432,
+          310,
+          3669,
+          "redstone_block"
+        ]
+      ]
+    },
+    "nublar_perimeter": {
+      "center": [
+        9235,
+        99,
+        3390,
+        "gravel",
+        "jungle"
+      ],
+      "access": [
+        [
+          9235,
+          99,
+          3432,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          9214,
+          109,
+          3384,
+          "jungle_planks"
+        ],
+        [
+          9214,
+          123,
+          3379,
+          "jungle_log"
+        ],
+        [
+          9258,
+          118,
+          3371,
+          "waxed_weathered_cut_copper"
+        ],
+        [
+          9235,
+          110,
+          3363,
+          "yellow_concrete"
+        ],
+        [
+          9256,
+          113,
+          3369,
+          "cartography_table"
+        ]
+      ]
+    },
+    "sorna_high_hide": {
+      "center": [
+        -5765,
+        105,
+        -5810,
+        "green_wool",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -5765,
+          88,
+          -5768,
+          "coarse_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -5765,
+          99,
+          -5814,
+          "waxed_oxidized_cut_copper"
+        ],
+        [
+          -5765,
+          110,
+          -5814,
+          "polished_deepslate"
+        ],
+        [
+          -5753,
+          116,
+          -5814,
+          "spruce_log"
+        ],
+        [
+          -5789,
+          89,
+          -5799,
+          "cartography_table"
+        ],
+        [
+          -5746,
+          92,
+          -5814,
+          "waxed_exposed_cut_copper"
+        ]
+      ]
+    },
+    "sorna_refuge": {
+      "center": [
+        -10732,
+        101,
+        -6846,
+        "gravel",
+        "old_growth_pine_taiga"
+      ],
+      "access": [
+        [
+          -10732,
+          101,
+          -6804,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -10712,
+          104,
+          -6850,
+          "spruce_planks"
+        ],
+        [
+          -10715,
+          106,
+          -6858,
+          "barrel"
+        ],
+        [
+          -10755,
+          103,
+          -6846,
+          "birch_planks"
+        ],
+        [
+          -10755,
+          108,
+          -6850,
+          "orange_concrete"
+        ],
+        [
+          -10762,
+          109,
+          -6820,
+          "yellow_wool"
+        ]
+      ]
+    },
+    "matanceros_resort": {
+      "center": [
+        -10075,
+        144,
+        9208,
+        "smooth_quartz",
+        "forest"
+      ],
+      "access": [
+        [
+          -10075,
+          144,
+          9264,
+          "rooted_dirt",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -10075,
+          164,
+          9180,
+          "sea_lantern"
+        ],
+        [
+          -10118,
+          149,
+          9181,
+          "blue_concrete"
+        ],
+        [
+          -10111,
+          151,
+          9231,
+          "cyan_concrete"
+        ],
+        [
+          -10032,
+          143,
+          9171,
+          "water"
+        ],
+        [
+          -10043,
+          142,
+          9181,
+          "glass"
+        ],
+        [
+          -10046,
+          138,
+          9169,
+          "sea_lantern"
+        ]
+      ]
+    },
+    "pena_evacuation": {
+      "center": [
+        2625,
+        260,
+        3548,
+        "polished_andesite",
+        "windswept_forest"
+      ],
+      "access": [
+        [
+          2625,
+          260,
+          3604,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          2582,
+          270,
+          3523,
+          "red_concrete"
+        ],
+        [
+          2668,
+          270,
+          3523,
+          "yellow_concrete"
+        ],
+        [
+          2662,
+          267,
+          3572,
+          "orange_concrete"
+        ]
+      ]
+    },
+    "tacano_sanctuary": {
+      "center": [
+        905,
+        84,
+        -8060,
+        "smooth_stone",
+        "jungle"
+      ],
+      "access": [
+        [
+          905,
+          84,
+          -8004,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          905,
+          102,
+          -8088,
+          "waxed_lightning_rod"
+        ],
+        [
+          862,
+          90,
+          -8085,
+          "honey_block"
+        ],
+        [
+          948,
+          90,
+          -8085,
+          "black_stained_glass"
+        ]
+      ]
+    },
+    "muerta_research": {
+      "center": [
+        -4125,
+        105,
+        10648,
+        "cracked_stone_bricks",
+        "mangrove_swamp"
+      ],
+      "access": [
+        [
+          -4125,
+          105,
+          10704,
+          "gravel",
+          "air",
+          "air"
+        ]
+      ],
+      "signatures": [
+        [
+          -4125,
+          123,
+          10620,
+          "waxed_oxidized_copper"
+        ],
+        [
+          -4168,
+          114,
+          10623,
+          "waxed_exposed_copper"
+        ],
+        [
+          -4082,
+          128,
+          10623,
+          "sea_lantern"
+        ],
+        [
+          -4177,
+          108,
+          10663,
+          "black_stained_glass"
+        ],
+        [
+          -4174,
+          109,
+          10689,
+          "light_blue_stained_glass"
+        ]
+      ]
+    }
+  },
+  "isolated_save_archive": {
+    "filename": "jurassic_archipelago-survey-isolated-save.tar.gz",
+    "bytes": 97652800,
+    "sha256": "a81417511c1d7b2294b70ea4463e0de9c8ee8aed596ed8893356c96af9b5b21c",
+    "level_name": "fixture"
+  }
+}

@@ -112,7 +112,8 @@ final class DinoCombat implements Listener {
                 || plugin.passengers(mob).contains(target)
                 || !target.getWorld().equals(mob.getWorld()) || mob.getLocation().distanceSquared(target.getLocation()) > 24 * 24) return false;
         if (!plugin.owned(mob)) return (predator(mob) || "pteranodon".equals(plugin.species(mob)) && target.getUniqueId().equals(provoked.get(mob.getUniqueId()))) && !plugin.formerOwner(mob, target)
-                && target instanceof Player player && player.isOnline() && plugin.survival(player) && (predator(mob) || !plugin.taming(mob,player));
+                && target instanceof Player player && player.isOnline() && plugin.survival(player)
+                && !DinoWildSpawns.sheltered(player.getLocation()) && (predator(mob) || !plugin.taming(mob,player));
         if (actor == null || !actor.equals(actor(mob)) || (plugin.staying(mob) && plugin.driver(mob) == null)
                 || !actor.isOnline() || actor.isDead() || !plugin.survival(actor)
                 || !actor.getWorld().equals(mob.getWorld()) || actor.getLocation().distanceSquared(mob.getLocation()) > 48 * 48

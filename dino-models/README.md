@@ -2,6 +2,22 @@
 
 Nine original, film-inspired prehistoric animals share editable Blockbench 5 models, embedded 64×64 skin atlases and native Bedrock exports. Sloping sections shape the chest, abdomen and skull of each species.
 
+The generator keeps the complete design in memory. At export it disables
+only faces whose four corners are strictly inside an opaque sibling on the
+same bone. The minimum clearance exceeds 0.01 model units. All poses and
+growth stages transform those parts together. A completely buried cube
+is also removed from the exported outliner. Blockbench stores disabled
+faces with a null texture and the Bedrock export omits their UV entries.
+Keep this rule limited to solid, opaque designs. Open or translucent
+materials would need a separate visibility test.
+
+Run `rtk proxy python3 -m unittest discover -s dino-models -p test_model_budget.py`
+to compare the exported geometry, texture, animation, colliders and three
+rendered views per species with the original generator. The
+[measurements](../world-design/jurassic/reports/optimized-models-20261212.json)
+include both compiled packs. Regenerate the packs on a stopped server as
+described in the [upgrade procedure](../dino-items/README.md).
+
 The umber T-Rex has a broad skull, heavy brows, powerful thighs and short two-fingered arms. The sand-colored Velociraptor has a slim banded muzzle, three grasping fingers per hand and a hooked inner claw on each foot. Triceratops carries two curved brow horns and a shorter nasal horn ahead of its scalloped shield. Stegosaurus has low shoulders, high hips, alternating copper-colored plates and four splayed tail spikes. Brachiosaurus rises over tall forelimbs into a curved neck and rounded nasal crest.
 
 Pteranodon has a tapered toothless beak, swept crest and angular, copper-brown wing membranes. Dilophosaurus opens a yellow, dark-spotted fan with a red margin around its twin crests during its spit pose. The 24-block Mosasaurus has a wedge-shaped snout, paired low back scutes, four paddles and a swept vertical tail fluke. All geometry, markings and animations were made for this project.
@@ -38,11 +54,11 @@ The public source is text-only: `models/<id>/` contains `<id>.bbmodel`, `<id>.ge
 
 `test_riding_surfaces.py` measures the exported backs across all seven adult rider positions and the four rear passenger positions. It compares their heights with the original models and checks clearance for the rider's upper body during movement and attacks.
 
-The public installer decodes the embedded textures, prepares both engines and serves the generated Java pack automatically at `/resources/dinos.zip` through the player portal. Configure the public portal URL with `python3 scripts/setup.py --portal-url https://portal.example.org/` and enable required resource packs; the installer sets the Java pack URL and handles the Bedrock pack path. The all-in-one installation needs no separate manual HTTP service. BetterModel 3.6.0 consumes BBModels from `plugins/BetterModel/models/` and generates `plugins/BetterModel/build.zip` for that route.
+The public installer decodes the embedded textures, prepares both engines and serves the generated Java pack automatically at `/resources/dinos.zip` through the player portal. Configure the public portal URL with `python3 scripts/setup.py --portal-url https://portal.example.org/` and enable required resource packs; the installer sets the Java pack URL and handles the Bedrock pack path. The all-in-one installation needs no separate manual HTTP service. BetterModel 3.8.0 consumes BBModels from `plugins/BetterModel/models/` and generates `plugins/BetterModel/build.zip` for that route.
 
 After actual engine compilation, run `python3 dino-models/verify_java_pack.py plugins/BetterModel/build.zip`. It rejects duplicate paths, missing custom textures and compiled cuboid coordinates outside Minecraft's `[-16,32]` limits. The native model runtime checks invoke it against the real generated pack. Source/export parity alone cannot catch an invalid compiled Java cuboid.
 
-GeyserModelEngine 1.0.9 input: copy each model's geometry, animation, texture and `config.json` into `plugins/Geyser-Spigot/extensions/geysermodelengineextension/input/<id>/`. For a text-only distribution, decode the model's `textures[0].source` data URI into `<id>.png`; the installer extracts the exact embedded bytes. The config binds that texture basename to all bones. **Animation input keys are short names** (`idle`, `walk`, `flap`, `glide`, `attack`, `spit`, `swim`): this bridge adds `animation.<id>.` itself and uses the short keys for BetterModel synchronization. Fully prefixed input keys silently produce incompatible runtime aliases.
+For GeyserModelEngine 1.0.10, copy each model's geometry, animation, texture and `config.json` into `plugins/Geyser-Spigot/extensions/geysermodelengineextension/input/<id>/`. For a text-only distribution, decode the model's `textures[0].source` data URI into `<id>.png`; the installer extracts the exact embedded bytes. The config binds that texture basename to all bones. **Animation input keys are short names** (`idle`, `walk`, `flap`, `glide`, `attack`, `spit`, `swim`): this bridge adds `animation.<id>.` itself and uses the short keys for BetterModel synchronization. Fully prefixed input keys silently produce incompatible runtime aliases.
 
 `verify_portability.py` copies only the public text asset files to a fresh temporary directory and runs export, animated-bounds and gait verification there, without generating external PNGs. It also proves a mismatched optional PNG is rejected.
 
@@ -68,7 +84,7 @@ test or a proof of every client interpolation state.
 
 `render_previews.py` uses embedded PNG pixels and each face's UV rectangle, with a per-pixel depth buffer for intersecting details such as eyes. It evaluates the actual idle bone pose by default, including nested folding joints. Run it with Python 3 and `rsvg-convert` installed to regenerate the eight PNG/SVG previews, idle/attack gallery, six open-mouth tooth closeups, contact sheet, Dilophosaurus folded/open/attack poses, T-Rex feet/hands, Brachiosaurus tail side view Pteranodon idle/walk/flap/glide poses with its seated-player reference, Stegosaurus plate details, and Mosasaurus swimming/bite/size comparisons. `test_previews.py` checks that changing UVs, embedded pixels or bone poses changes the rendered image. These orthographic asset previews are not screenshots from Minecraft.
 
-The actual BetterModel 3.6.0/GeyserModelEngine 1.0.9 packs and runtime evidence are local under `output/dino-assets-runtime-20261107/`. `verify_compiled.py` reconstructs every compiled Java corner through vanilla item-display transforms and compares it with the editable source (tolerance 0.001 model units); it also checks UVs, exact textures and all generated Bedrock references. This catches arbitrary-angle errors that an axis-aligned spike or comparing two exporters cannot catch.
+The historical BetterModel 3.6.0/GeyserModelEngine 1.0.9 packs and runtime evidence are local under `output/dino-assets-runtime-20261107/`. `verify_compiled.py` reconstructs every compiled Java corner through vanilla item-display transforms and compares it with the editable source (tolerance 0.001 model units); it also checks UVs, exact textures and all generated Bedrock references. This catches arbitrary-angle errors that an axis-aligned spike or comparing two exporters cannot catch.
 
 Actual Java 26.3 clients were run in the isolated November 10 verification. They exposed rejected Mosasaurus tail cuboids as magenta/black placeholders despite successful server model registration. The tail now uses neutral mesh children with local pivots; all original animated vertices and anatomical contact checks remain unchanged. `test_mosasaurus.py` checks the pinned engine's tail cuboid transformation without requiring Java, while the generated-pack audit checks the actual compiled output. Dated acceptance evidence distinguishes client screenshots from protocol and source checks. Bedrock and console rendering still require their own actual clients; protocol/resource-pack acknowledgments and HTTP checks do not prove visible rendering.
 

@@ -11,6 +11,17 @@ import unittest
 
 
 class RuntimeTests(unittest.TestCase):
+    def test_server_version_uses_startup_banner_not_async_update_check(self):
+        runtime = self.runtime()
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / 'console.log'
+            log.write_text('Checking version, please wait...\n')
+            with self.assertRaises(AssertionError):
+                runtime.paper_version(log)
+            version = 'This server is running Paper version 26.3-273 (API 26.3.build.273-stable)'
+            log.write_text('[INFO] ' + version + '\nChecking version, please wait...\n')
+            self.assertEqual(runtime.paper_version(log), version)
+
     def runtime(self):
         path = Path(__file__).with_name("runtime.py")
         self.assertTrue(path.is_file(), "The native runtime harness is missing")
@@ -62,9 +73,10 @@ class RuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime.checked_leaf_state({"Name": "minecraft:jungle_leaves", "Properties": {"persistent": "false"}})
 
-    def test_rcon_collects_multipart_unicode_until_separate_sentinel(self):
+    def test_rcon_collects_multipart_unicode_but_does_not_send_a_sentinel_after_stop(self):
         runtime = self.runtime()
         value = json.dumps({"payload": "Größe" * 3000}, ensure_ascii=False)
+        after_stop = []
 
         class Handler(socketserver.BaseRequestHandler):
             def receive(self):
@@ -91,6 +103,11 @@ class RuntimeTests(unittest.TestCase):
                 self.send(identity, 0, "")
                 self.send(identity, 2, "")
                 (command_id, _), command = self.receive()
+                if command == "stop":
+                    self.request.settimeout(3)
+                    self.send(command_id, 0, "Stopping the server")
+                    after_stop.append(self.request.recv(1))
+                    return
                 # The native Minecraft RCON reader rejects coalesced request
                 # frames. Do not send the sentinel until the first reply.
                 self.request.settimeout(.05)
@@ -109,12 +126,15 @@ class RuntimeTests(unittest.TestCase):
                 self.send(sentinel_id, 0, "There are 0 players online")
 
         with socketserver.TCPServer(("127.0.0.1", 0), Handler) as server:
-            thread = threading.Thread(target=server.handle_request, daemon=True)
-            thread.start()
-            response = runtime.Rcon(server.server_address[1], "local-secret").command("jurassic status")
-            thread.join(timeout=3)
-            self.assertEqual(response, value)
-            self.assertFalse(thread.is_alive())
+            client = runtime.Rcon(server.server_address[1], "local-secret")
+            for command, expected in (("jurassic status", value), ("stop", "Stopping the server")):
+                thread = threading.Thread(target=server.handle_request, daemon=True)
+                thread.start()
+                response = client.command(command)
+                thread.join(timeout=3)
+                self.assertFalse(thread.is_alive())
+                self.assertEqual(response, expected)
+            self.assertEqual(after_stop, [b""])
 
 
 if __name__ == "__main__":
