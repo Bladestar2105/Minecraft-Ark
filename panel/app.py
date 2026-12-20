@@ -206,6 +206,9 @@ def validate_yaml(config_id, content):
         bedrock = value.get("bedrock")
         if not isinstance(bedrock, dict) or not isinstance(value.get("java"), dict) or type(bedrock.get("port")) is not int or not 1 <= bedrock["port"] <= 65535:
             raise PanelError("Geyser benötigt bedrock.port (1–65535) und einen java-Abschnitt.")
+    elif config_id == "ark-jurassic":
+        if type(value.get("open-bound-world-on-start")) is not bool:
+            raise PanelError("open-bound-world-on-start muss true oder false sein.")
     elif config_id == "ark-accounts":
         try:
             validate_portal_url(value.get("portal-url"))
@@ -1046,6 +1049,7 @@ def create_app(test_config=None):
                     return jsonify(map_cache["data"])
                 players = parse_player_locations(rcon("execute as @a run data get entity @s Pos"), rcon("execute as @a run data get entity @s Dimension"))
                 names = {world["id"]: world["name"] for world in worlds}
+                names.setdefault("minecraft:jurassic_archipelago", "Jurassic Archipelago")
                 names.update({"minecraft:the_nether": "Nether", "minecraft:the_end": "End"})
                 for player in players:
                     player["world"] = names.get(player["dimension"], translate("Unbekannte Dimension"))
@@ -1554,16 +1558,28 @@ def create_app(test_config=None):
         upstream = requests.Session()
         upstream.trust_env = False
         remote = None
+        maps = []
         try:
-            remote = upstream.get(map_base + "/", stream=True, timeout=(3, 5), allow_redirects=False)
-            available = remote.status_code == 200
-        except requests.RequestException:
-            available = False
+            # BlueMap can serve its HTML while the map list is still being rebuilt.
+            remote = upstream.get(map_base + "/settings.json", stream=True, timeout=(3, 5), allow_redirects=False)
+            if remote.status_code == 200:
+                body = bytearray()
+                for block in remote.iter_content(8192):
+                    body.extend(block)
+                    if len(body) > 65536:
+                        raise ValueError("BlueMap settings too large")
+                settings = json.loads(body)
+                if isinstance(settings, dict) and isinstance(settings.get("maps"), list):
+                    maps = settings["maps"]
+        except (requests.RequestException, ValueError, RecursionError):
+            pass
         finally:
             if remote is not None:
                 remote.close()
             upstream.close()
-        return jsonify(available=available, url="/map/", provider="BlueMap", status="online" if available else "preparing",
+        available = bool(maps)
+        return jsonify(available=available, jurassic="jurassic_archipelago" in maps,
+                       url="/map/", provider="BlueMap", status="online" if available else "preparing",
                        notice=translate("Gespeicherte Bauänderungen erscheinen nach der Kartenberechnung. Neue Gebiete können länger dauern."
                        if available else "Die 2D-Karte wird vorbereitet oder ist gerade nicht erreichbar."))
 

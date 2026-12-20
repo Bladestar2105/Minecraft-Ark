@@ -321,6 +321,45 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(response.json["players"], [dict(name=".Explorer", dimension=world["id"], world=world["name"], x=12.5, y=75, z=-8)])
         self.assertEqual(self.client.get("/api/map/terrain?world=minecraft:ark_exploration").status_code, 404)
 
+    def test_map_shortcut_tracks_the_live_bluemap_list(self):
+        self.login()
+        with patch("panel.app.requests.Session") as factory:
+            upstream = factory.return_value
+            for maps, enabled in [(["ark"], False), (["ark", "jurassic_archipelago"], True),
+                                  (["jurassic_archipelago_old"], False), ([], False)]:
+                with self.subTest(maps=maps):
+                    remote = upstream.get.return_value
+                    remote.status_code = 200
+                    remote.iter_content.return_value = [b'{"maps":', json.dumps(maps).encode(), b"}"]
+                    result = self.client.get("/api/map/viewer").json
+                    self.assertTrue(upstream.get.call_args.args[0].endswith("/settings.json"))
+                    self.assertEqual(result["jurassic"], enabled)
+                    self.assertEqual(result["available"], bool(maps))
+            for raw in [b"{}", b"null", b'{"maps":"jurassic_archipelago"}', b"unavailable",
+                        b" " * 65536 + b'{"maps":["jurassic_archipelago"]}']:
+                remote.iter_content.return_value = [raw]
+                result = self.client.get("/api/map/viewer").json
+                self.assertFalse(result["jurassic"])
+                self.assertFalse(result["available"])
+            upstream.get.side_effect = requests.ConnectionError()
+            self.assertFalse(self.client.get("/api/map/viewer").json["jurassic"])
+
+    def test_island_startup_switch_requires_a_boolean(self):
+        for val in ("true", "false"):
+            validate_yaml("ark-jurassic", "open-bound-world-on-start: " + val)
+        for val in ('"true"', "1", "[]", "null"):
+            with self.assertRaises(PanelError):
+                validate_yaml("ark-jurassic", "open-bound-world-on-start: " + val)
+
+    def test_island_player_label_without_an_optional_terrain_export(self):
+        self.login()
+        outputs = ['Visitor has the following entity data: [8200d, 92d, 4927d]',
+                   'Visitor has the following entity data: "minecraft:jurassic_archipelago"']
+        with patch.object(self.containers.items["minecraft-ark"], "exec_run", side_effect=[ExecResult(0, out.encode()) for out in outputs]):
+            data = self.client.get("/api/map/players").json
+        self.assertEqual(data["players"][0]["world"], "Jurassic Archipelago")
+        self.assertNotIn("minecraft:jurassic_archipelago", [w["id"] for w in data["worlds"]])
+
     def test_jurassic_map_is_opt_in_and_preserves_actual_rendered_bounds(self):
         self.login()
         home = self.data / "admin-map"

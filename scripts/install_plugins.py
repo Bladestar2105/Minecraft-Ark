@@ -144,6 +144,16 @@ def install(root=ROOT, modules=None):
               ("config/prism/storage.conf", "data/plugins/prism/storage.conf")]
     if "wardrobe" in modules:
         copies.append(("config/skinsrestorer.yml", "data/plugins/SkinsRestorer/config.yml"))
+    map_notice = None
+    if "jurassic" in modules:
+        source = "config/bluemap/jurassic_archipelago.conf"
+        maps = "data/plugins/BlueMap/maps"
+        # BlueMap generates the other default maps only when this directory is absent.
+        if safe_path(root, maps).is_dir():
+            copies.append((source, maps + "/jurassic_archipelago.conf"))
+        else:
+            map_notice = (f"After BlueMap's first start and `jurassic open`, copy {source} into {maps}/ "
+                          "without replacing existing files. Run `bluemap reload light` in the server console.")
     items = json.loads(safe_path(root, "dependencies-runtime.json").read_text())
     items = [item for item in items if "wardrobe" in modules or item.get("project") != "skinsrestorer"]
     items = [item for item in items if "dino" in modules or item.get("project") not in DINO_DEPENDENCIES]
@@ -185,6 +195,8 @@ def install(root=ROOT, modules=None):
             destination.write_text(destination.read_text().replace("force-resource-packs: false", "force-resource-packs: true"))
     (root / "data/dependencies-installed.json").write_text(json.dumps(items, indent=2) + "\n")
     print("Selected own plugins and pinned dependencies installed. Keep data/ private.")
+    if map_notice:
+        print(map_notice)
 
 
 if __name__ == "__main__":

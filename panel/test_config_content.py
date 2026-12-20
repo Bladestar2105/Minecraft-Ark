@@ -63,6 +63,31 @@ class ConfigContentTests(unittest.TestCase):
         self.assertIn('normal: new', restore_content('yaml', 'geyser', original, original.replace('normal: old', 'normal: new')))
         with self.assertRaises(ValueError): restore_content('yaml', 'floodgate', 'username-prefix: "."\n', 'username-prefix: ""\n')
 
+    def test_jurassic_atlas_keeps_map_id_and_world_files(self):
+        original = ('map-id: 9\nworlds:\n  jurassic_archipelago:\n    map-id: 23\n'
+                    '    sites-file: jurassic_archipelago/sites.yml\n    terrain-file: jurassic_archipelago/terrain.png\n')
+        for field, replacement in (('map-id: 23', 'map-id: 9'), ('sites.yml', 'other.yml'), ('terrain.png', 'other.png')):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                restore_content('yaml', 'ark-atlas', original, original.replace(field, replacement))
+        with self.assertRaises(ValueError):
+            restore_content('yaml', 'ark-atlas', original, 'map-id: 9\n')
+        with self.assertRaises(ValueError):
+            restore_content('yaml', 'ark-atlas', original, original + 'worlds.jurassic_archipelago.map-id: 9\n')
+        sites = 'world: jurassic_archipelago\nsites: []\n'
+        with self.assertRaises(ValueError):
+            restore_content('yaml', 'ark-atlas-sites-jurassic', sites, sites.replace('jurassic_archipelago', 'ark'))
+        edited = sites.replace('[]', '[{name: Nublar, type: dino, x: 1, z: 2}]')
+        self.assertEqual(restore_content('yaml', 'ark-atlas-sites-jurassic', sites, edited), edited)
+
+    def test_jurassic_bluemap_preserves_world_dimension_and_storage(self):
+        original = {'world': 'ark', 'dimension': 'minecraft:jurassic_archipelago', 'storage': 'file'}
+        for key in original:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                restore_content('json', 'bluemap-map-jurassic', json.dumps(original), json.dumps({**original, key: 'other'}))
+        edited = dict(original, name='Nublar')
+        saved = restore_content('json', 'bluemap-map-jurassic', json.dumps(original), json.dumps(edited))
+        self.assertEqual(json.loads(saved), edited)
+
     def test_json_masks_secrets_and_preserves_logical_values(self):
         original = json.dumps({'data': '/data', 'password': 'exact\nsecret', 'services': [{'token': 'private'}], 'visible': 1})
         hidden = redact_content('json', 'bluemap-core', original)

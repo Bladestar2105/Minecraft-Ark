@@ -43,6 +43,36 @@ class AdminTests(unittest.TestCase):
                          'floodgate', 'ark-dinos', 'chunky', 'bluemap-core'} <= ids)
         self.assertTrue(all('format' in c and 'requires_stopped' in c for c in configs))
 
+    def test_jurassic_editor_lists_only_installed_files_as_available(self):
+        self.login()
+        files = {
+            'paper-world-jurassic': ('ark/dimensions/minecraft/jurassic_archipelago/paper-world.yml', '_version: 33'),
+            'worldguard-jurassic': ('plugins/WorldGuard/worlds/jurassic_archipelago/config.yml', 'regions: {}'),
+            'worldguard-regions-jurassic': ('plugins/WorldGuard/worlds/jurassic_archipelago/regions.yml', 'regions: {}'),
+            'ark-jurassic': ('plugins/ArkJurassic/config.yml', 'open-bound-world-on-start: true'),
+            'ark-atlas-sites-jurassic': ('plugins/ArkAtlas/jurassic_archipelago/sites.yml', 'world: jurassic_archipelago\nsites: []'),
+            'bluemap-map-jurassic': ('plugins/BlueMap/maps/jurassic_archipelago.conf', '{"world":"ark","dimension":"minecraft:jurassic_archipelago","storage":"file"}'),
+        }
+        before = self.client.get('/api/configs').json['configs']
+        self.assertFalse(any(c['available'] for c in before if c['id'] in files))
+        for path, content in files.values():
+            (self.data / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.data / path).write_text(content)
+
+        def catalog(language):
+            entries = self.client.get('/api/configs', headers={'Accept-Language': language}).json['configs']
+            return {c['id']: c for c in entries}
+
+        de, en = catalog('de'), catalog('en')
+        for key in files:
+            with self.subTest(key=key):
+                self.assertTrue(de[key]['available'])
+                self.assertTrue(de[key]['requires_stopped'])
+                self.assertIn('Jurassic', de[key]['name'])
+                self.assertNotEqual(de[key]['description'], en[key]['description'])
+                self.assertEqual(self.client.get('/api/configs/' + key).status_code, 200)
+        self.assertEqual(de['bluemap-map-jurassic']['format'], 'json')
+
     def test_server_fields_are_native_and_secrets_never_returned(self):
         self.login()
         self.properties.write_bytes(self.original + b'management-server-secret=another-secret\n')

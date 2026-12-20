@@ -21,9 +21,9 @@ distinguish source pins, test runtimes and dated upstream checks.
 
 ## Choose an installation
 
-**Version note:** `app-2026-11-16` contains ArkDinos 1.2.2 and the collected taming, combat, Pteranodon, egg, animation-distance, mission and whitelist-ranking changes, alongside ArkSupport 1.0.2 and the 30-minute daylight/10-minute night pack. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml). Check `version ArkDinos` on an existing server before diagnosing its behavior. [Existing-server update guide](docs/Update-2026-11-16.md).
+[`app-2026-12-20-2`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-20-2) adds the optional [Jurassic Archipelago map and settings](docs/Administration.md#jurassic-archipelago) to the admin panel. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
 
-**Binary All-in-One:** [`app-2026-11-16`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-11-16) provides `Minecraft-Ark-app-2026-11-16-all-in-one.zip` with the Docker stack and all seven project JARs. Verify its release `SHA256SUMS`, extract into a new empty directory, then run:
+**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-20-2-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
 
 ```sh
 python3 scripts/setup.py
@@ -55,7 +55,15 @@ Application releases and world snapshots are separate. New app releases must not
 
 ## Independent modules and sign-ins
 
-The seven project plugins are ArkAccounts, ArkWardrobe, ArkSupport, ArkDinos, ArkAtlas, ArkPanelBridge and optional ArkAccessBridge **1.1.1**. Six install by default; ArkAccessBridge is built/bundled but excluded from the fresh online-mode stack. `setup.py --modules dino,atlas,panel,accounts,support` selects a subset; Wardrobe/Support require Accounts. [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules).
+Setup installs six plugins by default (ArkDinos, ArkAtlas, ArkPanelBridge, ArkAccounts, ArkWardrobe and ArkSupport). ArkJurassic and ArkAccessBridge are optional. The `--modules` flag selects the entire set to install. Wardrobe and Support require Accounts. See [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules).
+
+To include ArkJurassic alongside all six defaults on a **fresh** installation, use this command in place of the setup step above.
+
+```sh
+python3 scripts/setup.py --modules dino,atlas,panel,accounts,wardrobe,support,jurassic
+```
+
+After startup, follow the [second spawn portal guide](world-design/jurassic/README.md#second-spawn-portal) to open the island world, separate inventories, configure both portals and enable wild dinosaurs. Then [add the island to BlueMap](docs/Administration.md#jurassic-archipelago).
 
 ArkAccounts owns passwords, recovery, profile and sessions. All players use the root login with their server name/password; `/web` is an alternative for authenticated players. A fresh `/web` check allows first-password/unknown-password setup for five minutes. Registered OPs use the same login and personal pages; administration menus appear after a current server-side OP check and disappear when those rights are removed. The separate local recovery admin remains usable without Minecraft and does not receive player features.
 

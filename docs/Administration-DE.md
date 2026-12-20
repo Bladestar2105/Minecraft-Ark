@@ -83,6 +83,17 @@ Fehlen Nether oder End in der Auswahl, prüfe `data/plugins/BlueMap/maps/`. Ein 
 
 Nach Sicherung und Speichern der Dateien kann ein Administrator `/bluemap reload light` ausführen, `/bluemap maps` prüfen und die Browserkarte aktualisieren. `/bluemap update ark_nether` und `/bluemap update ark_end` planen die Aktualisierung gespeicherter Chunks ein. Falls die Berechnung absichtlich gestoppt wurde, prüfe vor `/bluemap start` den Grund. Diese [BlueMap-Befehle](https://bluemap.bluecolored.de/wiki/getting-started/Commands.html) benötigen die jeweiligen Rechte; in der Panel-Konsole entfällt der führende `/`. Eine Neueinrichtung prüft und installiert den festen Weltstand; sie repariert keine BlueMap-Einstellungen eines bestehenden Servers.
 
+### Jurassic Archipelago
+
+Wähle bei einer Neuinstallation das [optionale Modul `jurassic`](../README.md#independent-modules-and-sign-ins). Das Setup installiert die Inselkarte, wenn das BlueMap-Verzeichnis `maps` bereits existiert. Verwende auf einem bestehenden Server das aktualisierte Panel und behalte die vorhandenen Welt- und Kartendateien.
+
+1. Führe mit installiertem ArkJurassic in der Serverkonsole `jurassic open` aus. Die [Anleitung zum zweiten Spawnportal](../world-design/jurassic/README.md#second-spawn-portal) erklärt die Inventartrennung, die Portale und die Einrichtung wilder Dinos.
+2. Lass BlueMap beim ersten Start seine Standardkarten anlegen. Fehlt `jurassic_archipelago.conf` unter `data/plugins/BlueMap/maps/`, kopiere [`config/bluemap/jurassic_archipelago.conf`](../config/bluemap/jurassic_archipelago.conf) unter demselben Namen dorthin. Die Vorlage verweist auf die Dimension `minecraft:jurassic_archipelago` im Spielstand `ark`.
+3. Führe in der Konsole `bluemap reload light` aus. Prüfe mit `bluemap maps`, ob `jurassic_archipelago` aufgelistet ist. Starte dann mit `bluemap update jurassic_archipelago` die Kartenberechnung für die gespeicherten Chunks.
+4. Wähle **Karte → Aktualisieren**. Sobald BlueMap die Inselkarte auflistet, öffnet **Jurassic Archipelago ↗** die Karte am Besucherzentrum von Nublar in einem neuen Tab. Gebiete, die Minecraft noch nicht erzeugt hat, bleiben leer.
+
+Unter **Weitere Einstellungen** findest du sechs Einträge für die Inselwelt. Sie betreffen ArkJurassic, Paper, die WorldGuard-Einstellungen, Schutzgebiete, Atlasorte und BlueMap. Fehlt eine Datei, ist der zugehörige Eintrag deaktiviert. Die geladene Welt erscheint auch unter **Welten & Regeln** und **Spielerverwaltung** als **Jurassic Archipelago**.
+
 ## Private Backups und Updates
 
 Stoppe betroffene Dienste ordentlich und sichere `data`, `panel-state`, `secrets`, `.env` und Compose gemeinsam auf privaten getrennten Speicher. Beziehe ArkAccounts, ArkWardrobe, ArkSupport, SkinsRestorer und vorhandene AuthMe-/Floodgate-Daten ein. Backups enthalten Passwörter/Hashes, Tokens, Wiederherstellungsprüfwerte, Tickets und Spielerdaten.

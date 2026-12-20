@@ -100,6 +100,48 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(install_plugins.PLUGINS.get("jurassic"), ("ArkJurassic", "0.1.0"))
         self.assertNotIn("jurassic", install_plugins.DEFAULT_MODULES)
 
+    def test_jurassic_map_is_opt_in_and_preserves_existing_maps(self):
+        source = Path("config/bluemap/jurassic_archipelago.conf")
+        for module in ("jurassic", "accounts"):
+            with self.subTest(module=module), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                install_fixture(root)
+                (root / source).parent.mkdir()
+                (root / source).write_bytes((install_plugins.ROOT / source).read_bytes())
+                maps = root / "data/plugins/BlueMap/maps"
+                maps.mkdir(parents=True)
+                (maps / "ark.conf").write_text("operator settings")
+                with patch.object(install_plugins, "download"):
+                    install_plugins.install(root, [module])
+                self.assertEqual((maps / "ark.conf").read_text(), "operator settings")
+                target = maps / source.name
+                self.assertEqual(target.exists(), module == "jurassic")
+                if target.exists():
+                    config = json.loads(target.read_text())
+                    self.assertEqual(config["world"], "ark")
+                    self.assertEqual(config["dimension"], "minecraft:jurassic_archipelago")
+                    self.assertEqual(config["start-pos"], {"x": 8200, "z": 4927})
+
+    def test_jurassic_map_leaves_first_run_defaults_and_refuses_overwrites(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            install_fixture(root)
+            maps = root / "data/plugins/BlueMap/maps"
+            target = maps / "jurassic_archipelago.conf"
+            maps.mkdir(parents=True)
+            target.write_text("custom map")
+            with patch.object(install_plugins, "download") as download:
+                with self.assertRaisesRegex(ValueError, "Existing installation"):
+                    install_plugins.install(root, ["jurassic"])
+                download.assert_not_called()
+                self.assertEqual(target.read_text(), "custom map")
+                target.unlink()
+                maps.rmdir()
+                with patch("builtins.print") as output:
+                    install_plugins.install(root, ["jurassic"])
+                self.assertFalse(maps.exists())
+                self.assertIn("bluemap reload light", str(output.call_args_list))
+
     def test_support_release_pin_matches_current_notification_module(self):
         self.assertEqual(install_plugins.PLUGINS["support"], ("ArkSupport", "1.0.2"))
 
@@ -434,6 +476,7 @@ class DistributionTests(unittest.TestCase):
     def test_project_bundle_contains_dinosaur_and_island_sources_and_checks(self):
         root = Path(__file__).resolve().parents[1]
         names = set(package.source_files(root))
+        self.assertIn("config/bluemap/jurassic_archipelago.conf", names)
         required = {str(path.relative_to(root))
                     for pattern in ('dino-plugin/src/**/*.java', 'dino-plugin/src/**/*.yml',
                                     'dino-plugin/src/**/*.properties', 'dino-plugin/*-test.py',

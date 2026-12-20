@@ -58,6 +58,7 @@
   "audit-patches/prism/container-transactions.patch",
   "audit-patches/prism/provenance.json",
   "compose.yaml",
+  "config/bluemap/jurassic_archipelago.conf",
   "config/floodgate.yml",
   "config/geyser.yml",
   "config/permissions.yml",

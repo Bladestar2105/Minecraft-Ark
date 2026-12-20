@@ -28,6 +28,8 @@ function completionChoices(data, input) {
   let completion = null;
   let fieldSerial = 0;
   let worldsRequest = 0;
+  let playersRequest = 0;
+  let destinations = [];
   let navigationRequest = 0;
   let pollBusy = false;
   const formRequests = { minecraft: 0, geyser: 0, quests: 0 };
@@ -74,12 +76,13 @@ function completionChoices(data, input) {
     viewerRequest?.abort();
     $("map-frame").src = "about:blank";
     $("map-frame-wrap").hidden = true;
+    $("map-jurassic").hidden = true;
     $("map-players").replaceChildren();
     closeCompletion();
     state.advancedOriginal = null;
     state.geyserOriginal = state.missionOriginal = state.settingsOriginal = null;
     state.pluginOriginals = { geyser: null, quests: null };
-    state.worlds = []; state.currentWorld = null;
+    state.worlds = []; state.currentWorld = null; destinations = [];
     $("geyser-content").value = $("mission-content").value = $("advanced-content").value = "";
     $("console-command").value = ""; $("console-output").textContent = $("logs-output").textContent = "";
     delete $("console-output").dataset.history;
@@ -88,7 +91,7 @@ function completionChoices(data, input) {
     document.querySelectorAll(".view form").forEach(form => form.reset());
     document.querySelectorAll(".view .setting-state, .view .config-status, .view .form-message, .service-details dd, .service-state").forEach(node => node.textContent = "");
     state.loaded.clear(); state.services = []; state.configs = []; state.allConfigs = []; state.advanced = state.mission = null;
-    for (const id of ["players-output", "whitelist-players", "banned-players", "player-names", "known-players", "minecraft-dynamic-fields", "mission-config", "advanced-config"]) {
+    for (const id of ["players-output", "whitelist-players", "banned-players", "player-names", "known-players", "player-action-fields", "minecraft-dynamic-fields", "mission-config", "advanced-config"]) {
       $(id).replaceChildren();
     }
     document.documentElement.dataset.arkWardrobe = "false";
@@ -353,7 +356,7 @@ function completionChoices(data, input) {
     message($("map-status"), mapData?.online ? `${mapData.players.length} Spieler online · alle fünf Sekunden` : mapData?.error || "Positionen werden vorbereitet.", !mapData?.online);
   }
 
-  async function refreshMapViewer() {
+  async function refreshMapViewer(reload = false) {
     if (!state.authenticated || state.view !== "map" || viewerRequest) return;
     const controller = new AbortController(); viewerRequest = controller;
     try {
@@ -363,10 +366,16 @@ function completionChoices(data, input) {
       $("map-frame-wrap").hidden = !available;
       $("map-fullscreen").disabled = !available;
       $("map-open").hidden = !available;
-      if (available && $("map-frame").getAttribute("src") !== "/map/") $("map-frame").src = "/map/";
+      $("map-jurassic").hidden = !available || data.jurassic !== true;
+      if (available && (reload || $("map-frame").getAttribute("src") !== "/map/")) $("map-frame").src = "/map/";
       if (!available) $("map-frame").src = "about:blank";
       message($("map-viewer-status"), data.notice || (available ? "Gespeicherte Bauten in der 2D-Karte. Änderungen folgen nach der Kartenberechnung." : "Die 2D-Karte wird vorbereitet. Bitte später erneut aktualisieren."));
-    } catch (error) { if (error.name !== "AbortError" && state.authenticated) message($("map-viewer-status"), error.message, true); }
+    } catch (error) {
+      if (error.name !== "AbortError" && state.authenticated) {
+        $("map-jurassic").hidden = true;
+        message($("map-viewer-status"), error.message, true);
+      }
+    }
     finally { if (viewerRequest === controller) viewerRequest = null; }
   }
 
@@ -575,6 +584,7 @@ function completionChoices(data, input) {
     document.title = `${t(titles[view])} · ARK Expedition`;
     if (view === "map") { await Promise.allSettled([refreshMap(), refreshMapViewer()]); return; }
     if (view === "support") { await supportUI.refresh(); return; }
+    if (view === "players" && state.loaded.has(view)) { await loadPlayers(); return; }
     if (state.loaded.has(view)) { await refreshVisibleSettings(true); return; }
     try {
       if (view === "overview") await refreshStatus();
@@ -788,6 +798,10 @@ function completionChoices(data, input) {
     message($("worlds-live-status"), text || "Live-Werte derzeit nicht erreichbar. Entwürfe bleiben erhalten; nächster Abruf automatisch.");
   }
 
+  function worldLabel(key, name) {
+    return key === "minecraft:jurassic_archipelago" ? "Jurassic Archipelago" : name;
+  }
+
   async function loadWorlds(preferred, { background = false, applied } = {}) {
     if (!background && worldDirty() && !confirmText("Ungespeicherte Weltregeln verwerfen und erneut laden?")) { $("world-select").value = state.currentWorld; return; }
     const serial = ++worldsRequest, session = state.sessionSerial, view = state.view;
@@ -802,9 +816,9 @@ function completionChoices(data, input) {
       if (!background && !preferred && state.currentWorld === next) { $("world-controls").replaceChildren(); $("world-rules").replaceChildren(); }
       state.currentWorld = next;
       const options = [...$("world-select").options];
-      if (options.length !== worlds.length || worlds.some((world, i) => options[i]?.value !== world.key || options[i]?.textContent !== world.name)) {
+      if (options.length !== worlds.length || worlds.some((world, i) => options[i]?.value !== world.key || options[i]?.textContent !== worldLabel(world.key, world.name))) {
         $("world-select").replaceChildren();
-        for (const world of worlds) { const option = document.createElement("option"); option.value = world.key; option.dataset.i18nSkip = ""; option.textContent = world.name; $("world-select").append(option); }
+        for (const world of worlds) { const option = document.createElement("option"); option.value = world.key; option.dataset.i18nSkip = ""; option.textContent = worldLabel(world.key, world.name); $("world-select").append(option); }
       }
       $("world-select").value = state.currentWorld || ""; $("world-select").disabled = !worlds.length;
       renderWorld(applied);
@@ -825,16 +839,21 @@ function completionChoices(data, input) {
     $("player-name").value = name; if (action) $("player-action").value = action; renderPlayerAction(); $("player-name").focus();
   }
   async function loadPlayers() {
-    const session = state.sessionSerial;
+    const serial = ++playersRequest, session = state.sessionSerial;
+    const current = () => state.authenticated && session === state.sessionSerial && serial === playersRequest && state.view === "players";
     try {
-      const data = await api("/api/players");
+      const [data, worlds] = await Promise.all([
+        api("/api/players"), api("/api/worlds").catch(() => null)
+      ]);
+      if (!current()) return;
+      destinations = worlds?.worlds || [];
       $("players-table").replaceChildren(); $("player-names").replaceChildren(); $("known-players").replaceChildren();
       const names = new Set([...(data.players || []).map((player) => player.name), ...(data.known_players || []).map((player) => player.name), ...(data.whitelist || []), ...(data.banned || [])]);
       for (const name of names) { const option = document.createElement("option"); option.value = name; option.dataset.i18nSkip = ""; $("player-names").append(option); }
       for (const player of data.players || []) {
         const row = document.createElement("div"); row.className = "player-row";
         const detail = document.createElement("div"); const name = document.createElement("strong"); name.dataset.i18nSkip = ""; name.textContent = player.name;
-        const info = document.createElement("p"); info.className = "field-hint"; info.textContent = [player.world, player.gamemode, player.op ? "Administrator" : "Spieler", player.whitelisted ? "Whitelist" : ""].filter(Boolean).join(" · ");
+        const info = document.createElement("p"); info.className = "field-hint"; info.textContent = [worldLabel(player.key, player.world), player.gamemode, player.op ? "Administrator" : "Spieler", player.whitelisted ? "Whitelist" : ""].filter(Boolean).join(" · ");
         detail.append(name, info); const button = document.createElement("button"); button.type = "button"; button.className = "button quiet"; button.textContent = "Verwalten"; button.addEventListener("click", () => choosePlayer(player.name)); row.append(detail, button); $("players-table").append(row);
       }
       if (!data.players?.length) $("players-table").textContent = "Gerade ist niemand online.";
@@ -858,10 +877,10 @@ function completionChoices(data, input) {
         for (const name of entries || []) { const button = document.createElement("button"); button.type = "button"; button.className = "button quiet"; button.dataset.i18nSkip = ""; button.textContent = name; button.addEventListener("click", () => choosePlayer(name, action)); $(id).append(button); }
         if (!entries?.length) $(id).textContent = "Keine Einträge.";
       }
-      if (!state.worlds.length) { try { state.worlds = (await api("/api/worlds")).worlds || []; } catch { } }
-      renderPlayerAction(); message($("players-admin-message"), "Spieler und Zugangslisten geladen.");
+      if ($("player-action").value === "world") renderPlayerAction({ destination: $("player-action-fields").querySelector("select")?.value });
+      message($("players-admin-message"), "Spieler und Zugangslisten geladen.");
     } catch (error) {
-      if (!state.authenticated || session !== state.sessionSerial) return;
+      if (!current()) return;
       $("known-players").replaceChildren(); $("player-names").replaceChildren(); message($("player-history-message"), "");
       message($("players-admin-message"), error.message, true);
     }
@@ -885,12 +904,12 @@ function completionChoices(data, input) {
       message($("reset-player-message"), "Serverpasswort zurückgesetzt. Alle Websitzungen dieses Spielerkontos wurden beendet; Wiederherstellungscodes bleiben erhalten.");
     }, $("reset-player-message"));
   });
-  function renderPlayerAction() {
+  function renderPlayerAction({ destination } = {}) {
     const target = $("player-action-fields"); target.replaceChildren();
     const action = $("player-action").value;
     if (["kick", "ban"].includes(action)) addField(target, { key: "reason", label: "Grund (optional)", type: "string" }, "", "player");
     if (action === "gamemode") addField(target, { key: "value", label: "Spielmodus", type: "choice", options: [{ value: "survival", label: "Überleben" }, { value: "creative", label: "Kreativ" }, { value: "adventure", label: "Abenteuer" }, { value: "spectator", label: "Zuschauer" }] }, "survival", "player");
-    if (action === "world") addField(target, { key: "value", label: "Zielwelt", type: "choice", originalOptions: true, options: state.worlds.map((world) => ({ value: world.key, label: world.name })) }, state.worlds[0]?.key, "player");
+    if (action === "world") addField(target, { key: "value", label: "Zielwelt", type: "choice", originalOptions: true, options: destinations.map((world) => ({ value: world.key, label: worldLabel(world.key, world.name) })) }, destination || destinations[0]?.key, "player");
     if (action === "teleport") for (const key of ["x", "y", "z"]) addField(target, { key, label: key.toUpperCase(), type: "number" }, key === "y" ? 64 : 0, "player");
   }
 
@@ -1038,7 +1057,7 @@ function completionChoices(data, input) {
   $("refresh-mission").addEventListener("click", () => runEditor("quests", $("refresh-mission"), () => loadConfig(state.mission?.id || $("mission-config").value, "mission"), $("mission-message")));
   $("reload-mission").addEventListener("click", () => runEditor("quests", $("reload-mission"), () => state.mission.reload_target ? reload(state.mission.reload_target) : serviceAction("minecraft", "restart")));
 
-  $("refresh-map").addEventListener("click", () => run($("refresh-map"), () => Promise.allSettled([refreshMap(), refreshMapViewer()]), $("map-viewer-status")));
+  $("refresh-map").addEventListener("click", () => run($("refresh-map"), () => Promise.allSettled([refreshMap(), refreshMapViewer(true)]), $("map-viewer-status")));
   $("settings-search").addEventListener("input", () => {
     const query = $("settings-search").value.toLocaleLowerCase(window.ArkI18n?.language || "de");
     for (const field of $("minecraft-dynamic-fields").querySelectorAll("[data-search]")) field.hidden = !(field.dataset.search + " " + field.textContent.toLocaleLowerCase(window.ArkI18n?.language || "de")).includes(query);

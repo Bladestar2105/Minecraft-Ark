@@ -18,7 +18,9 @@ _MISSING = object()
 _IDENTITIES = {
     "geyser": ("java.auth-type", "java.address", "java.port", "bedrock.address", "bedrock.port", "bedrock.transport", "bedrock.signaling.mode", "bedrock.signaling.advertise-addresses", "advanced.floodgate-key-file"),
     "floodgate": ("key-file", "username-prefix", "replace-spaces", "player-link.allowed"),
-    "ark-atlas": ("map-id",),
+    "ark-atlas": ("map-id", "worlds.jurassic_archipelago.map-id",
+                  "worlds.jurassic_archipelago.sites-file", "worlds.jurassic_archipelago.terrain-file"),
+    "ark-atlas-sites-jurassic": ("world",),
     "ark-accounts": ("bind", "port"),
     "bluemap-core": ("data",),
     "bluemap-webserver": ("ip", "port", "webroot"),
@@ -26,6 +28,7 @@ _IDENTITIES = {
     "bluemap-storage": ("root", "storage-type"),
     "bluemap-map-ark": ("world", "dimension", "storage"),
     "bluemap-map-creative": ("world", "dimension", "storage"),
+    "bluemap-map-jurassic": ("world", "dimension", "storage"),
 }
 
 
@@ -188,6 +191,9 @@ def restore_content(kind, config_id, original, submitted):
     """Restore masks or reject protected changes, without mutating any file."""
     before, _ = _parse(kind, original)
     after, nodes = _parse(kind, submitted)
+    # Bukkit interprets dotted keys as nested paths and could override a protected map ID.
+    if config_id == "ark-atlas" and any(path and isinstance(path[-1], str) and "." in path[-1] for path in nodes):
+        raise ValueError("Verwende im Atlas verschachtelte YAML-Abschnitte statt Schlüsseln mit Punkten.")
     secrets = set(_secrets(before))
     if set(_secrets(after)) - secrets:
         raise ValueError("Neue geheime Felder dürfen hier nicht angelegt werden.")

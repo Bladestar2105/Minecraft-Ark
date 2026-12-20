@@ -254,6 +254,8 @@ spawn differs. Keep players out until the inventory group above is active.
    foot level. Protect the return arch and landing against edits. Test both
    directions as a regular Survival player and verify inventory restoration.
 
+To open the visitor centre in the admin panel, [enable the Jurassic Archipelago map in BlueMap](../../docs/Administration.md#jurassic-archipelago).
+
 ## Animals and optional scene
 
 Gallimimus is a separate species, model, animation/export set and egg. Its final

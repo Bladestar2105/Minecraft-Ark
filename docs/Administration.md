@@ -83,6 +83,17 @@ If Nether or End is missing from the selector, check `data/plugins/BlueMap/maps/
 
 After backing up and saving the configs, an administrator can run `/bluemap reload light`, then check `/bluemap maps` and refresh the browser map. `/bluemap update ark_nether` and `/bluemap update ark_end` schedule updates of saved chunks. If rendering was intentionally stopped, check why before resuming it with `/bluemap start`. These [BlueMap commands](https://bluemap.bluecolored.de/wiki/getting-started/Commands.html) need the corresponding permissions; in the panel console, omit the leading `/`. Fresh setup verifies and installs the fixed world snapshot; it does not repair BlueMap settings in an existing server.
 
+### Jurassic Archipelago
+
+For a fresh installation, include the [optional `jurassic` module](../README.md#independent-modules-and-sign-ins). Setup installs the island map if BlueMap's `maps` directory already exists. On an existing server, use the updated panel and keep the current world and map files.
+
+1. With ArkJurassic installed, run `jurassic open` in the server console. See the [second spawn portal guide](../world-design/jurassic/README.md#second-spawn-portal) for inventory separation, portals and wild dinosaurs.
+2. Let BlueMap create its default maps on first startup. If `jurassic_archipelago.conf` is missing from `data/plugins/BlueMap/maps/`, copy [`config/bluemap/jurassic_archipelago.conf`](../config/bluemap/jurassic_archipelago.conf) there. Keep its filename. It maps the dimension `minecraft:jurassic_archipelago` in the `ark` save.
+3. Run `bluemap reload light` in the console. Check that `bluemap maps` lists `jurassic_archipelago`, then run `bluemap update jurassic_archipelago` to render saved chunks.
+4. Choose **Map → Refresh**. The **Jurassic Archipelago ↗** link opens the Nublar visitor centre in a new tab once BlueMap lists the island map. Areas Minecraft has yet to generate remain blank.
+
+**More settings** lists six island entries for ArkJurassic, Paper, WorldGuard settings, protected regions, Atlas locations and BlueMap. Entries with missing files are disabled. The loaded world also appears as **Jurassic Archipelago** in **Worlds & rules** and **Player administration**.
+
 ## Private backups and updates
 
 Stop affected services cleanly and back up `data`, `panel-state`, `secrets`, `.env` and Compose together to private separate storage. Include ArkAccounts, ArkWardrobe, ArkSupport, SkinsRestorer and any AuthMe/Floodgate state. Backups contain passwords/hashes, tokens, recovery verifiers, tickets and player data.

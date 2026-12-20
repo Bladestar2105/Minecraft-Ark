@@ -70,6 +70,11 @@ async function liveSettingsBrowserTests() {
     if (req.method !== 'GET') mutationTokens.push(req.headers['x-csrf-token']);
     const send = (value, status = 200) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
     if (req.url.startsWith('/static/')) { res.writeHead(200, { 'Content-Type': req.url.endsWith('.js') ? 'text/javascript' : req.url.endsWith('.json') ? 'application/json' : 'text/css' }); res.end(readFileSync(new URL('.' + req.url.slice(7), new URL('./static/', import.meta.url)))); return; }
+    if (req.url === '/map/') return res.end('BlueMap');
+    if (req.url === '/api/map/viewer') return send({available: true, jurassic: worlds.worlds.length > 2});
+    if (req.url === '/api/map/players') return send({online: true, players: []});
+    if (req.url === '/api/player-accounts') return send({accounts: []});
+    if (req.url === '/api/players') return send({players: [{name: 'Pilot', key: 'minecraft:jurassic_archipelago', world: 'jurassic_archipelago'}]});
     if (!req.url.startsWith('/api/')) { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html.replace(/{{ url_for\('static', filename='([^']+)'\) }}/g, '/static/$1')); return; }
     if (req.url === '/api/modules') return send({accounts:true,wardrobe:true,support:true});
     if (req.url === '/api/session') return send({ authenticated: true, csrf: sessionCsrf, username: 'admin', auth_type:'local',is_admin:true,is_player:false });
@@ -250,7 +255,34 @@ async function liveSettingsBrowserTests() {
     await page.locator('#settings-search').fill('');
     await page.locator('#admin-language').selectOption('de');
     await page.getByRole('link',{name:'Übersicht',exact:true}).waitFor();
+    await page.setViewportSize({width: 1280, height: 900});
+    await page.locator('[data-view="map"]').click();
+    await page.locator('#map-frame-wrap').waitFor({state: 'visible'});
+    assert.equal(await page.locator('#map-jurassic').isVisible(), false);
+    await page.locator('[data-view="players"]').click();
+    await page.locator('#player-action').selectOption('world');
+    await page.locator('#player-action-fields select').waitFor();
+    const island = 'minecraft:jurassic_archipelago';
+    const destination = page.locator('#player-action-fields select');
+    await page.waitForFunction(() => document.querySelectorAll('#player-action-fields option').length === 2);
+    worlds.worlds.push(makeWorld(island, 'jurassic_archipelago', 'normal'));
+    await page.locator('#refresh-players').click();
+    await page.waitForFunction(() => document.querySelectorAll('#player-action-fields option').length === 3);
+    await destination.selectOption(island);
+    await page.locator('#refresh-players').click();
+    await page.waitForFunction(() => !document.getElementById('refresh-players').disabled);
+    assert.equal(await destination.inputValue(), island);
+    assert.equal(await destination.locator('option:checked').innerText(), 'Jurassic Archipelago');
+    assert.match(await page.locator('#players-table').innerText(), /Jurassic Archipelago/);
+    await page.locator('[data-view="worlds"]').click();
+    await page.locator('#world-select').selectOption(island);
+    assert.equal(await page.locator('#world-select option:checked').innerText(), 'Jurassic Archipelago');
+    await page.locator('[data-view="map"]').click();
+    await page.locator('#map-jurassic').waitFor({state:'visible'});
+    assert.equal(await page.locator('#map-jurassic').getAttribute('href'), '/map/#jurassic_archipelago:8200:0:4948:80:0:0:0:1:flat');
+    await page.setViewportSize({width:390, height:844});
+    assert.ok(await page.locator('#map-jurassic').evaluate(el => el.getBoundingClientRect().right <= innerWidth));
     assert.deepEqual(errors, []);
-    console.log('PASS browser account password/CSRF/draft/mobile flow, live/default values, accessible help, external refresh, dirty/version guards, canonical world readback and stale world responses');
+    console.log('PASS browser account password/CSRF/draft/mobile flow, live/default values, accessible help, external refresh, dirty/version guards, canonical world readback, stale world responses and Jurassic map and transfers');
   } finally { deferred?.(); deferredMinecraft?.(); deferredWorldWrite?.(); await page.close(); await browser.close(); await new Promise(resolve => server.close(resolve)); }
 }
