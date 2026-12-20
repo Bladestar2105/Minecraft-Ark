@@ -18,6 +18,9 @@ PLUGINS = {"dino": ("ArkDinos", "1.2.2"), "atlas": ("ArkAtlas", "1.0.1"),
            "wardrobe": ("ArkWardrobe", "1.0.0"), "support": ("ArkSupport", "1.0.2"),
            "access": ("ArkAccessBridge", "1.1.1"), "jurassic": ("ArkJurassic", "0.1.0")}
 DEFAULT_MODULES = [module for module in PLUGINS if module not in {"access", "jurassic"}]
+JURASSIC_ATLAS = "config/arkatlas/jurassic_archipelago"
+ATLAS_FILES = ("terrain.png", "sites.yml", "terrain-report.json")
+JURASSIC_TERRAIN = JURASSIC_ATLAS + "/terrain.png"
 DINO_MODELS = ("trex", "triceratops", "stegosaurus", "brachiosaurus", "velociraptor", "pteranodon", "dilophosaurus", "mosasaurus", "gallimimus")
 DINO_DEPENDENCIES = {"bettermodel", "geyser-model-engine", "geyser-model-engine-extension",
                      "geyser-utils-spigot", "geyser-utils-geyser"}
@@ -122,6 +125,28 @@ def dino_item_files(root):
             (target + 'custom_mappings/ark-dino-eggs.json', (json.dumps(assets['geyser'], indent=2) + '\n').encode())]
 
 
+def verify_jurassic_terrain(root):
+    source = safe_path(root, JURASSIC_TERRAIN)
+    if not source.is_file() or sha256(source) != "18d2804d3ee4102faac860b2693e90dc6f5e90df7c6e703c6667ee7f92360a40":
+        raise ValueError("Jurassic atlas image checksum mismatch")
+
+
+def enable_jurassic_atlas(config):
+    # The world archive may already own the main map ID. Only extend the plain
+    # single-world template. Custom YAML and existing world choices belong to the operator.
+    prefix = "map-id: -1\nleaderboard-world: ark\n"
+    mode = "x"
+    if config.exists():
+        lines = [line.rstrip() for line in config.read_text(encoding="utf-8").splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        if not re.fullmatch(r"map-id: +-?[0-9]+(?:\nleaderboard-world: +ark)?", "\n".join(lines)):
+            print("Kept custom ArkAtlas/config.yml. Check worlds.jurassic_archipelago in atlas-plugin/README.md.")
+            return
+        prefix, mode = "\n", "a"
+    with config.open(mode, encoding="utf-8") as output:
+        output.write(prefix + "worlds:\n  jurassic_archipelago:\n    map-id: -1\n")
+
+
 def install(root=ROOT, modules=None):
     root = Path(root).resolve()
     modules = selected_modules(modules)
@@ -145,6 +170,12 @@ def install(root=ROOT, modules=None):
     if "wardrobe" in modules:
         copies.append(("config/skinsrestorer.yml", "data/plugins/SkinsRestorer/config.yml"))
     map_notice = None
+    atlas_config = None
+    if "jurassic" in modules and "atlas" in modules:
+        verify_jurassic_terrain(root)
+        atlas_config = safe_path(root, "data/plugins/ArkAtlas/config.yml")
+        copies.extend((f"{JURASSIC_ATLAS}/{name}", f"data/plugins/ArkAtlas/jurassic_archipelago/{name}")
+                      for name in ATLAS_FILES)
     if "jurassic" in modules:
         source = "config/bluemap/jurassic_archipelago.conf"
         maps = "data/plugins/BlueMap/maps"
@@ -193,6 +224,8 @@ def install(root=ROOT, modules=None):
             destination.write_text(destination.read_text().replace("${metrics.uuid}", str(uuid.uuid4())))
         if source == "config/geyser.yml" and "dino" in modules:
             destination.write_text(destination.read_text().replace("force-resource-packs: false", "force-resource-packs: true"))
+    if atlas_config is not None:
+        enable_jurassic_atlas(atlas_config)
     (root / "data/dependencies-installed.json").write_text(json.dumps(items, indent=2) + "\n")
     print("Selected own plugins and pinned dependencies installed. Keep data/ private.")
     if map_notice:

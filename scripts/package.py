@@ -11,7 +11,8 @@ import tempfile
 import zipfile
 from build_plugins import ROOT, PATCHES, download
 from fetch_world import safe_path
-from install_plugins import PLUGINS, sha256, verify_own_plugins
+from install_plugins import (ATLAS_FILES, JURASSIC_ATLAS, JURASSIC_TERRAIN, PLUGINS, sha256,
+                             verify_jurassic_terrain, verify_own_plugins)
 
 TIMESTAMP = (2026, 11, 7, 0, 0, 0)
 PRIVATE = {".git", ".env", "secrets", "data", "panel-state", ".cache", ".deps", ".venv",
@@ -26,6 +27,9 @@ def source_files(root):
             or names != sorted(set(names)) or "distribution-files.json" not in names):
         raise ValueError("Source allowlist must be a sorted unique list including itself.")
     for name in names:
+        if name == JURASSIC_TERRAIN:
+            verify_jurassic_terrain(root)
+            continue
         parts = PurePosixPath(name).parts
         if (any(part in PRIVATE and not (index == 2 and parts[:3] == ("world-design", "long_days", "data"))
                 for index, part in enumerate(parts)) or name == "own-plugins.json" or any(part.startswith(".env") and part != ".env.example" for part in parts)
@@ -44,12 +48,30 @@ def source_files(root):
     return names
 
 
+def write_zip(archive, files):
+    with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
+        for name, source in sorted(files.items()):
+            info = zipfile.ZipInfo(name, TIMESTAMP)
+            info.create_system = 3
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            with source.open("rb") as content, bundle.open(info, "w") as output:
+                shutil.copyfileobj(content, output, 1024 * 1024)
+
+
 def package(root=ROOT, version=None):
     if not isinstance(version, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", version):
         raise ValueError("Provide a safe release version, for example app-2026-11-07.")
     root = Path(root).resolve()
     own = verify_own_plugins(root, list(PLUGINS))
     names = source_files(root) + ["own-plugins.json"] + [item["path"] for item in own]
+    atlas = {f"jurassic_archipelago/{name}": f"{JURASSIC_ATLAS}/{name}" for name in ATLAS_FILES}
+    if any(source in names for source in atlas.values()):
+        atlas.update({"README.md": "atlas-plugin/README.md", "WORLD-LICENSE.md": "WORLD-LICENSE.md"})
+        if not set(atlas.values()).issubset(names):
+            raise ValueError("Incomplete Jurassic atlas allowlist")
+    else:
+        atlas = {}
     dist = safe_path(root, "dist")
     target = safe_path(root, "dist/" + version)
     if target.exists():
@@ -70,15 +92,11 @@ def package(root=ROOT, version=None):
     staging = Path(tempfile.mkdtemp(prefix=".package-", dir=dist))
     try:
         archive = staging / f"Minecraft-Ark-{version}-all-in-one.zip"
-        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
-            for name in sorted(names + list(bundled)):
-                source = bundled.get(name) or safe_path(root, name)
-                info = zipfile.ZipInfo(name, TIMESTAMP)
-                info.create_system = 3
-                info.external_attr = (stat.S_IFREG | 0o644) << 16
-                info.compress_type = zipfile.ZIP_DEFLATED
-                with source.open("rb") as content, bundle.open(info, "w") as output:
-                    shutil.copyfileobj(content, output, 1024 * 1024)
+        files = {name: safe_path(root, name) for name in names}
+        write_zip(archive, {**files, **bundled})
+        if atlas:
+            write_zip(staging / f"Jurassic-Atlas-{version}.zip",
+                      {target: files[source] for target, source in atlas.items()})
         for item in own:
             shutil.copyfile(root / item["path"], staging / Path(item["path"]).name)
         artifacts = sorted(staging.iterdir())

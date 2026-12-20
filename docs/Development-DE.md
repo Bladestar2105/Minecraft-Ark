@@ -33,7 +33,7 @@ Nach dem geprüften Bau:
 python3 scripts/package.py --version app-YOUR_VERSION
 ```
 
-Unter `dist/app-YOUR_VERSION/` entstehen `Minecraft-Ark-app-YOUR_VERSION-all-in-one.zip`, acht einzelne Projekt-JARs und `SHA256SUMS`. Das ZIP verwendet eine ausdrückliche Quellcode-Allowlist, geprüfte JAR-Hashes und feste Archivmetadaten; private Welten/Geheimnisse/Zustände bleiben ausgeschlossen. Es verweist auf den festen Weltrelease, statt ihn einzubetten.
+Unter `dist/app-YOUR_VERSION/` entstehen `Minecraft-Ark-app-YOUR_VERSION-all-in-one.zip`, `Jurassic-Atlas-app-YOUR_VERSION.zip`, acht einzelne Projekt-JARs und `SHA256SUMS`. Beide Archive verwenden dieselbe Dateifreigabeliste und feste Archivmetadaten. Das Skript prüft die Projekt-JARs und die einzige freigegebene Atlas-PNG anhand ihrer Prüfsummen. Das Gesamtpaket verweist auf das festgelegte Weltrelease und schließt private Welten, Geheimnisse und Serverdaten aus.
 
 CI kann Build-Artefakte `app-<Commit-SHA>` mit 14 Tagen Actions-Aufbewahrung erzeugen. Ein Actions-Artefakt ist kein Weltrelease und kein Deployment. Anwendungsrelease-Assets sind erst nach Veröffentlichung verfügbar; verwende tatsächlich am gewählten Build/Release vorhandene Artefakte. Der Paketablauf akzeptiert keine EULA und startet keinen Server.
 

@@ -83,8 +83,10 @@ execute in minecraft:jurassic_archipelago run tp PlayerName 8200.5 92 4906.5 180
 gamemode survival PlayerName
 ```
 
-Stand on the road near the chosen car. Use **`/parktour 4`** at Z 4906 or
-**`/parktour 5`** at Z 4916. Both stops are at X 8200, Y 92. `/parktour` selects
+From the portal landing, walk north to car 05 at **8200, 92, 4916**.
+Stand on the road within five blocks of the car to board. The portal is
+out of range. Use **`/parktour 5`** here or **`/parktour 4`** ten blocks
+farther north at **8200, 92, 4906**. `/parktour` selects
 the nearer car. Each has two rows of two seats. The first passenger starts
 a shared 20-second boarding window at 20 TPS. Both vehicles depart together,
 even when one is empty. They follow the gate, lagoon, breakout enclosure
@@ -203,9 +205,16 @@ python3 world-design/jurassic/generate.py export \
 Set `SURVEY` to the stopped survey fixture. Keep its saved regions, grade data,
 archive and JARs alongside the report. Export checks the shared UUID, inputs,
 archive, complete rectangle union, marker blocks and sampled road columns. The
-2,048-pixel Atlas and panel overview has one pixel per chunk, with missing
+2,048-pixel survey overview has one pixel per chunk, with missing
 coverage transparent. A 512-pixel detail map shows the Nublar reference.
 Omit `--survey` to export the reference alone.
+
+The [in-game atlas](../../atlas-plugin/README.md#jurassic-archipelago) ships
+with `terrain.png`, `sites.yml` and `terrain-report.json` in
+[`config/arkatlas/jurassic_archipelago/`](../../config/arkatlas/jurassic_archipelago/).
+Generator 5 fills gaps between saved survey samples. All five zoom levels
+(1, 4, 8, 16, 32) work independently of BlueMap and the survey export.
+
 Unbuilt landmarks are not advertised as built. Quest output is coordinate data,
 not an installed mission. Merge panel world records; retain existing maps. Follow
 [Atlas configuration](../../atlas-plugin/README.md) for independent world IDs and
@@ -254,9 +263,34 @@ spawn differs. Keep players out until the inventory group above is active.
    foot level. Protect the return arch and landing against edits. Test both
    directions as a regular Survival player and verify inventory restoration.
 
+Once the islands are open, run these commands in the server console to
+disable vanilla spawning and raids in Jurassic only.
+
+```text
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_mobs false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_monsters false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_patrols false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_phantoms false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_wandering_traders false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawn_wardens false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:spawner_blocks_work false
+execute in minecraft:jurassic_archipelago run gamerule minecraft:raids false
+```
+
+These rules leave existing mobs in place. Avoid blanket monster removal and
+WorldGuard `mob-spawning` bans. ArkDinos uses Ravagers tagged `ark_dino` for
+several predators and respects WorldGuard spawn restrictions.
+
 To open the visitor centre in the admin panel, [enable the Jurassic Archipelago map in BlueMap](../../docs/Administration.md#jurassic-archipelago).
 
 ## Animals and optional scene
+
+Only in `jurassic_archipelago`, ArkDinos checks for wild spawns every 50 ticks
+and doubles `per-player` and `nearby-limit` up to 32 each. With default settings,
+that allows 16 wild dinosaurs per living Survival player, up to 64 per world
+and 12 within 96 blocks of a spawn site. Each check can add up to two animals.
+On a moving tour, ArkDinos looks for sites 32–60 blocks ahead on either side
+of the road. Other worlds keep their configured limits and 200-tick interval.
 
 Gallimimus is a separate species, model, animation/export set and egg. Its final
 independent design and measured bounds are tested alongside existing dinosaurs.
@@ -267,9 +301,10 @@ remove an animal.
 
 `/dinos scene start|stop|status` requires `ark.jurassic.scene`. This optional
 prototype creates eight temporary Gallimimus plus one Rex only with spectators,
-loaded safe positions and room in common budgets. The old defaults of eight per
-player/six nearby cannot admit nine extras; explicitly budget suitable test
-settings, e.g. twelve per player and twelve nearby. Existing populations count.
+loaded safe positions and enough space under the configured limits. The scene
+uses the original values even in Jurassic. Defaults of eight per player and
+six nearby cannot admit nine extras. For an empty test area, try twelve per
+player and twelve nearby. Existing populations count.
 There is no automatic respawn loop. Timed phases, no-viewer abort, five-minute
 cooldown and UUID/tag-scoped cleanup preserve animals tamed during the scene.
 

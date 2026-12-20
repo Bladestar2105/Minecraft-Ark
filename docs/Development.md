@@ -33,7 +33,7 @@ After the verified build:
 python3 scripts/package.py --version app-YOUR_VERSION
 ```
 
-This writes `dist/app-YOUR_VERSION/`, containing `Minecraft-Ark-app-YOUR_VERSION-all-in-one.zip`, eight individual project JARs and `SHA256SUMS`. The ZIP uses the explicit source allowlist, verified JAR hashes and fixed archive metadata; private worlds/secrets/state are excluded. It references the fixed world release instead of embedding it.
+This writes `Minecraft-Ark-app-YOUR_VERSION-all-in-one.zip`, `Jurassic-Atlas-app-YOUR_VERSION.zip`, eight individual project JARs and `SHA256SUMS` to `dist/app-YOUR_VERSION/`. Both archives use the explicit source allowlist and fixed archive metadata. The packager verifies the project JARs and the one approved atlas PNG by hash. The full bundle references the pinned world release and excludes private worlds, secrets and server state.
 
 CI can produce `app-<commit SHA>` build artifacts with a 14-day Actions retention. An Actions artifact is not a world release or a deployment. Application release assets are available only after publication; use the artifacts actually attached to the selected build/release. The package workflow does not automatically accept the EULA or start a server.
 

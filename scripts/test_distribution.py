@@ -3,6 +3,7 @@ import base64
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 import uuid
@@ -95,7 +96,59 @@ def dino_models_fixture(root):
         (folder / 'config.json').write_text('{"fixture":true}\n')
 
 
+def atlas_fixture(root):
+    source = install_plugins.JURASSIC_ATLAS
+    shutil.copytree(install_plugins.ROOT / source, root / source)
+    return root / "data/plugins/ArkAtlas"
+
+
 class InstallerTests(unittest.TestCase):
+    def test_island_atlas_preserves_main_id_and_custom_worlds(self):
+        legacy = "# Map data\nmap-id: 17"
+        custom = "map-id: 17\nworlds:\n  jurassic_archipelago:\n    enabled: false\n"
+        for original in (None, legacy, custom):
+            with self.subTest(original=original), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                install_fixture(root)
+                atlas = atlas_fixture(root)
+                atlas.mkdir(parents=True)
+                config = atlas / "config.yml"
+                if original:
+                    config.write_text(original)
+                (atlas / "terrain.png").write_bytes(b"main world")
+                with patch.object(install_plugins, "download"):
+                    install_plugins.install(root, ["atlas", "jurassic"])
+                self.assertEqual((atlas / "terrain.png").read_bytes(), b"main world")
+                for name in install_plugins.ATLAS_FILES:
+                    self.assertEqual((atlas / "jurassic_archipelago" / name).read_bytes(),
+                                     (root / install_plugins.JURASSIC_ATLAS / name).read_bytes())
+                if original == custom:
+                    self.assertEqual(config.read_text(), custom)
+                else:
+                    self.assertTrue(config.read_text().startswith(original or "map-id: -1\n"))
+                    self.assertIn("\nworlds:\n  jurassic_archipelago:\n    map-id: -1\n", config.read_text())
+
+    def test_atlas_preflight_rejects_collisions_links_and_corrupt_terrain(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(install_plugins, "download") as download:
+            root = Path(tmp)
+            install_fixture(root)
+            atlas = atlas_fixture(root)
+            sites = atlas / "jurassic_archipelago/sites.yml"
+            sites.parent.mkdir(parents=True)
+            sites.write_text("custom")
+            with self.assertRaisesRegex(ValueError, "Existing installation"):
+                install_plugins.install(root, ["jurassic", "atlas"])
+            self.assertEqual(sites.read_text(), "custom")
+            sites.unlink()
+            (atlas / "config.yml").symlink_to(sites)
+            with self.assertRaisesRegex(ValueError, "Symlink"):
+                install_plugins.install(root, ["jurassic", "atlas"])
+            (atlas / "config.yml").unlink()
+            (root / install_plugins.JURASSIC_TERRAIN).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "image checksum"):
+                install_plugins.install(root, ["jurassic", "atlas"])
+            download.assert_not_called()
+
     def test_jurassic_module_is_explicit_and_does_not_replace_world_release(self):
         self.assertEqual(install_plugins.PLUGINS.get("jurassic"), ("ArkJurassic", "0.1.0"))
         self.assertNotIn("jurassic", install_plugins.DEFAULT_MODULES)
@@ -381,6 +434,40 @@ class InstallerTests(unittest.TestCase):
 
 
 class DistributionTests(unittest.TestCase):
+    def test_atlas_zip_is_reproducible_and_only_the_reviewed_image_is_allowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            package_fixture(root)
+            atlas_fixture(root)
+            listed = root / "distribution-files.json"
+            names = json.loads(listed.read_text())
+            for name in ("atlas-plugin/README.md", "WORLD-LICENSE.md"):
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_text("fixture")
+                names.append(name)
+            names.extend(f"{install_plugins.JURASSIC_ATLAS}/{name}" for name in install_plugins.ATLAS_FILES)
+            listed.write_text(json.dumps(sorted(names)))
+            first = package.package(root, "first") / "Jurassic-Atlas-first.zip"
+            second = package.package(root, "second") / "Jurassic-Atlas-second.zip"
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            with zipfile.ZipFile(first) as archive:
+                self.assertEqual(set(archive.namelist()), {"README.md", "WORLD-LICENSE.md",
+                                 "jurassic_archipelago/terrain.png", "jurassic_archipelago/sites.yml",
+                                 "jurassic_archipelago/terrain-report.json"})
+                self.assertEqual(archive.read("jurassic_archipelago/terrain.png"),
+                                 (root / install_plugins.JURASSIC_TERRAIN).read_bytes())
+            names.remove("WORLD-LICENSE.md")
+            listed.write_text(json.dumps(sorted(names)))
+            with self.assertRaisesRegex(ValueError, "Incomplete Jurassic"):
+                package.package(root, "partial")
+            (root / "other.png").write_text("unapproved")
+            listed.write_text(json.dumps(sorted(names + ["other.png"])))
+            with self.assertRaisesRegex(ValueError, "non-source"):
+                package.source_files(root)
+            (root / install_plugins.JURASSIC_TERRAIN).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "image checksum"):
+                package.source_files(root)
+
     def test_packaging_allows_only_the_bundled_day_pack_data_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -477,6 +564,8 @@ class DistributionTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         names = set(package.source_files(root))
         self.assertIn("config/bluemap/jurassic_archipelago.conf", names)
+        for name in install_plugins.ATLAS_FILES:
+            self.assertIn(f"{install_plugins.JURASSIC_ATLAS}/{name}", names)
         required = {str(path.relative_to(root))
                     for pattern in ('dino-plugin/src/**/*.java', 'dino-plugin/src/**/*.yml',
                                     'dino-plugin/src/**/*.properties', 'dino-plugin/*-test.py',

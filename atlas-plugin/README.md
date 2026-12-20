@@ -5,7 +5,23 @@ old map items continue to refer to `ark`. Keep that MapView ID together with the
 server's native map data when backing up or importing worlds. Never reuse a map
 ID for a different world.
 
-Additional atlases are opt-in in `plugins/ArkAtlas/config.yml`:
+## Jurassic Archipelago
+
+For a fresh setup, select both `atlas` and `jurassic`. The installer copies the
+island files and enables the map in a new or standard single-world config.
+It preserves custom configs. Check the world entry below if you use one.
+
+For an existing server with the standard Generator 5 islands (seed 19930611),
+verify `Jurassic-Atlas-<release>.zip` against `SHA256SUMS`. Extract it separately
+and copy its `jurassic_archipelago/` folder into `data/plugins/ArkAtlas/`.
+Update the three files inside that folder. Merge any custom markers into
+`sites.yml` and keep the five zoom divisors. Leave the main world's files
+and all assigned map IDs in place. The same files are in the full bundle
+under `config/arkatlas/jurassic_archipelago/`.
+
+If needed, merge the island entry below into `data/plugins/ArkAtlas/config.yml`.
+Use `-1` only for an unassigned map. Load the islands and run `/arkatlas reload`.
+Use `/atlas` in Survival on the islands and right-click the map to zoom.
 
 ```yaml
 map-id: -1 # Keep an existing installation's actual legacy ID.
@@ -17,21 +33,31 @@ worlds:
     terrain-file: jurassic_archipelago/terrain.png
 ```
 
-The new world's `sites.yml` uses the same landmarks-derived site list as its
-other integrations. `extent` is the half-width of the square image in blocks;
-the origins are its center, not its northwest corner:
+The bundled image keeps 40,936 saved surface samples and fills the remaining
+4,153,368 pixels from Generator 5. This static overview shows all six islands.
+It does not generate chunks or update BlueMap. The `partial` status in
+`terrain-report.json` describes the saved survey. The `atlas` section records
+the composite image. A fresh survey export can contain transparent gaps.
+
+The 46 markers in `sites.yml` come from the landmark catalog. This example
+shows the layout with an empty marker list. The origin is the center of the
+square image and `extent` is its half-width in blocks.
 
 ```yaml
 world: jurassic_archipelago
 origin-x: 0
 origin-z: 0
 extent: 16384
-zoom-divisors: [1, 4, 8]
+zoom-divisors: [1, 4, 8, 16, 32]
 sites: []
 ```
 
-Both PNGs must be square and 128–2048 pixels per side. A reduced design map is a
-plan, not evidence of generated terrain. Publish actual generated coverage and
+Island map and landmarks © 2026 [Bladestar2105](https://github.com/Bladestar2105/Minecraft-Ark),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Atlas behavior
+
+Both PNGs must be square and 128–2048 pixels per side. Publish actual generated coverage and
 render bounds separately. The panel can display the generated subsection with
 `terrain_bounds` inside the full world's 32,768-block bounds.
 

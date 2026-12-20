@@ -1,0 +1,44 @@
+{
+  "status": "partial",
+  "map_type": "saved surface block / biome terrain with height shading",
+  "bounds": [
+    -16384,
+    -16384,
+    16384,
+    16384
+  ],
+  "north": "negative Z",
+  "world_size": 32768,
+  "resolution": 2048,
+  "blocks_per_pixel": 16.0,
+  "total_pixels": 4194304,
+  "sampled_pixels": 40936,
+  "missing_pixels": 4153368,
+  "regions_read": 201,
+  "chunks_read": 95744,
+  "full_chunks": 40936,
+  "missing_chunks": 4098560,
+  "unavailable_chunks": 54808,
+  "verify_all_chunks": false,
+  "expected_chunks": 4194304,
+  "verified_chunks": 40936,
+  "incomplete_chunks": 4153368,
+  "status_counts": {
+    "minecraft:structure_starts": 42534,
+    "minecraft:biomes": 4354,
+    "minecraft:terrain": 4096,
+    "minecraft:initialize_light": 3824,
+    "minecraft:full": 40936
+  },
+  "output": "terrain.png",
+  "elapsed_seconds": 42.641,
+  "atlas": {
+    "source": "Generator 5 with original saved surface samples, north is negative Z",
+    "survey_sha256": "61ca7ec5609109c6e94a2b302b50c0fd5291a37f2b548fc93977a68676dd07a9",
+    "terrain_sha256": "18d2804d3ee4102faac860b2693e90dc6f5e90df7c6e703c6667ee7f92360a40",
+    "generated_background_pixels": 4153368,
+    "surveyed_pixels": 40936,
+    "world_seed": 19930611,
+    "generator_jar_sha256": "a4f9551ca187a68718eb3aa9de5ebd203e2789ccc8232c4dd2edfd37d9af8c74"
+  }
+}

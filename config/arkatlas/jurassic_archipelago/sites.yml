@@ -1,0 +1,236 @@
+world: jurassic_archipelago
+origin-x: 0
+origin-z: 0
+extent: 16384
+zoom-divisors: [1, 4, 8, 16, 32]
+sites:
+  - id: "nublar_gallimimus"
+    name: "Gallimimus-Ebene"
+    type: dino
+    x: 8192
+    z: 3072
+  - id: "nublar_arrival_falls"
+    name: "Ankunftswasserfall und Helikopterlandeplatz"
+    type: adventure
+    x: 6500
+    z: 1600
+  - id: "nublar_brachiosaurus"
+    name: "Erste Brachiosaurus-Begegnung"
+    type: adventure
+    x: 9200
+    z: 4200
+  - id: "nublar_main_gate"
+    name: "Jurassic-Ark-Haupttor"
+    type: adventure
+    x: 8000
+    z: 4300
+  - id: "nublar_tour_road"
+    name: "Dschungel-Tourstra\u00dfe"
+    type: adventure
+    x: 8150
+    z: 4550
+  - id: "nublar_visitor_center"
+    name: "Besucherzentrum und Vorplatz"
+    type: adventure
+    x: 8200
+    z: 5000
+  - id: "nublar_kitchen"
+    name: "K\u00fcche"
+    type: adventure
+    x: 8250
+    z: 5030
+  - id: "nublar_control_room"
+    name: "Kontrollraum"
+    type: adventure
+    x: 8150
+    z: 5030
+  - id: "nublar_lab_hatchery"
+    name: "Labor und Brutbereich"
+    type: adventure
+    x: 8195
+    z: 5050
+  - id: "nublar_dining"
+    name: "Panoramarestaurant"
+    type: adventure
+    x: 8270
+    z: 4973
+  - id: "nublar_theatre"
+    name: "Genetikkino"
+    type: adventure
+    x: 8130
+    z: 4973
+  - id: "nublar_rex_breakout"
+    name: "T.-rex-Ausbruchsstelle"
+    type: adventure
+    x: 9300
+    z: 2900
+  - id: "nublar_raptor_pen"
+    name: "Urspr\u00fcngliche Raptorenhalteanlage"
+    type: adventure
+    x: 7800
+    z: 5400
+  - id: "nublar_triceratops"
+    name: "Triceratops-Wiese"
+    type: adventure
+    x: 9600
+    z: 5400
+  - id: "nublar_maintenance"
+    name: "Wartung und Stromversorgung"
+    type: adventure
+    x: 8100
+    z: 5900
+  - id: "nublar_nedry_route"
+    name: "Nedrys Route und East-Dock-Abzweig"
+    type: adventure
+    x: 9500
+    z: 6400
+  - id: "nublar_east_dock"
+    name: "East-Dock-K\u00fcstenzugang"
+    type: adventure
+    x: 11700
+    z: 6500
+  - id: "sorna_coastal_landing"
+    name: "K\u00fcstenanlandung"
+    type: adventure
+    x: -6000
+    z: -500
+  - id: "sorna_herbivore_country"
+    name: "Gro\u00dfe Pflanzenfresserlandschaft"
+    type: adventure
+    x: -10000
+    z: -3500
+  - id: "sorna_wet_forest"
+    name: "Hohe St\u00e4mme und Farnschluchten"
+    type: adventure
+    x: -8000
+    z: -7500
+  - id: "sorna_trailer_camp"
+    name: "Forschungstrailer an der Klippenkante"
+    type: adventure
+    x: -4500
+    z: -6500
+  - id: "sorna_collection_camp"
+    name: "InGen-Jagd- und Sammelbereich"
+    type: adventure
+    x: -6500
+    z: -4500
+  - id: "sorna_rex_family"
+    name: "T.-rex-Nest- und Familienlandschaft"
+    type: adventure
+    x: -4500
+    z: -8500
+  - id: "sorna_tall_grass"
+    name: "Zusammenh\u00e4ngendes hohes Gras"
+    type: adventure
+    x: -5000
+    z: -4000
+  - id: "sorna_worker_village"
+    name: "Verlassenes Arbeiterdorf und Funkbereich"
+    type: adventure
+    x: -4500
+    z: -2500
+  - id: "sorna_forest_falls"
+    name: "Wald- und Wasserfall\u00fcbergang"
+    type: adventure
+    x: -7000
+    z: -6500
+  - id: "sorna_airstrip"
+    name: "Kleine Landebahn"
+    type: adventure
+    x: -11500
+    z: -6000
+  - id: "sorna_crash_route"
+    name: "Flugzeug- und Absturzroute"
+    type: adventure
+    x: -11000
+    z: -6400
+  - id: "sorna_ingen_lab"
+    name: "Verlassener Labor- und Brutkomplex"
+    type: adventure
+    x: -10400
+    z: -7500
+  - id: "sorna_raptor_nests"
+    name: "Raptorennester und industrielle Innenr\u00e4ume"
+    type: adventure
+    x: -9900
+    z: -7800
+  - id: "sorna_aviary"
+    name: "Drahtvoliere im Flusscanyon"
+    type: adventure
+    x: -11000
+    z: -9300
+  - id: "sorna_river_route"
+    name: "Bootsroute im nebligen Flusscanyon"
+    type: adventure
+    x: -9500
+    z: -10000
+  - id: "sorna_river_dock"
+    name: "Flussanleger"
+    type: adventure
+    x: -8500
+    z: -10300
+  - id: "sorna_river_crane"
+    name: "Kran am Fluss"
+    type: adventure
+    x: -8900
+    z: -10100
+  - id: "sorna_rescue_beach"
+    name: "Rettungsstrand"
+    type: adventure
+    x: -13500
+    z: -4500
+  - id: "matanceros_bay"
+    name: "Ruhige Bucht und Versorgungspfad"
+    type: adventure
+    x: -10300
+    z: 8900
+  - id: "muerta_mangrove_station"
+    name: "Verfallener Mangrovensteg"
+    type: adventure
+    x: -3900
+    z: 10800
+  - id: "tacano_basin_trail"
+    name: "Beckenpfad und Versorgungsrest"
+    type: adventure
+    x: 1300
+    z: -8100
+  - id: "pena_cliff_landing"
+    name: "Schmales Klippenplateau"
+    type: adventure
+    x: 2400
+    z: 3700
+  - id: "nublar_perimeter"
+    name: "Baumzuflucht und Parkgrenze"
+    type: adventure
+    x: 9235
+    z: 3390
+  - id: "sorna_high_hide"
+    name: "Hochsitz und Feldstation"
+    type: adventure
+    x: -5765
+    z: -5810
+  - id: "sorna_refuge"
+    name: "Erics Versteck und Gleitschirmfund"
+    type: adventure
+    x: -10732
+    z: -6846
+  - id: "matanceros_resort"
+    name: "Parkpromenade und Gyrosph\u00e4ren"
+    type: adventure
+    x: -10075
+    z: 9208
+  - id: "pena_evacuation"
+    name: "Rettungs- und Verladestation"
+    type: adventure
+    x: 2625
+    z: 3548
+  - id: "tacano_sanctuary"
+    name: "Forschungsreservat und Bernsteingang"
+    type: adventure
+    x: 905
+    z: -8060
+  - id: "muerta_research"
+    name: "Verlassene Forschungsstation und Tankstelle"
+    type: adventure
+    x: -4125
+    z: 10648
