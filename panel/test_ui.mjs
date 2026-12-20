@@ -188,6 +188,8 @@ async function liveSettingsBrowserTests() {
     await page.locator('#rule-search').fill('Inventar');
     await keep.check(); await page.locator('#world-controls [name="time"]').fill('1500');
     worlds.worlds[0].difficulty = 'hard'; await page.clock.runFor(15050);
+    // Advancing the browser clock starts the poll, but the HTTP response is asynchronous.
+    await page.waitForFunction(() => document.querySelector('#world-controls [name="difficulty"]').dataset.liveValue === JSON.stringify('hard'));
     assert.equal(await page.locator('#world-controls [name="difficulty"]').inputValue(), 'hard'); assert.equal(await keep.isChecked(), true);
     assert.equal(await page.locator('#world-controls details').first().getAttribute('open'), '');
     assert.equal(await page.locator('#rule-search').inputValue(), 'Inventar');
