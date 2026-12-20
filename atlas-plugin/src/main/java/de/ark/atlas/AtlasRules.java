@@ -27,7 +27,7 @@ final class AtlasRules {
         return window(LEGACY, zoom, x, z);
     }
     static Window window(Layout layout, int zoom, double x, double z) {
-        if (!layout.zooms().contains(zoom)) zoom = 1;
+        zoom = restoreZoom(layout, zoom);
         if (zoom == 1) return new Window(layout.originX(), layout.originZ(), 2 * layout.extent());
         int span = 2 * layout.extent() / zoom;
         double step = span / 128.0;
@@ -35,8 +35,24 @@ final class AtlasRules {
         return new Window(layout.originX() + clamp(Math.rint((x - layout.originX()) / step) * step, -limit, limit),
                 layout.originZ() + clamp(Math.rint((z - layout.originZ()) / step) * step, -limit, limit), span);
     }
-    static int nextZoom(int zoom) { return nextZoom(LEGACY, zoom); }
-    static int nextZoom(Layout layout, int zoom) { return layout.zooms().get((layout.zooms().indexOf(zoom) + 1) % layout.zooms().size()); }
+    static int restoreZoom(Layout layout, int saved) {
+        return layout.zooms().contains(saved) ? saved : 1;
+    }
+
+    static int stepZoom(Layout layout, int zoom, boolean out) {
+        int next = zoom;
+        for (int level : layout.zooms()) {
+            if (out ? level < zoom && (next == zoom || level > next)
+                    : level > zoom && (next == zoom || level < next)) next = level;
+        }
+        return next;
+    }
+
+    static Window viewWindow(Layout layout, int zoom, Window previous, boolean inWorld, double x, double z) {
+        if (inWorld) return window(layout, zoom, x, z);
+        // A map carried through a portal must not follow coordinates in another world.
+        return previous != null ? previous : window(layout, zoom, layout.originX(), layout.originZ());
+    }
     static final class ZoomClick {
         private Integer previous;
         boolean accept(int tick) {

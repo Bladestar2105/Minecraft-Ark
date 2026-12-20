@@ -21,7 +21,25 @@ under `config/arkatlas/jurassic_archipelago/`.
 
 If needed, merge the island entry below into `data/plugins/ArkAtlas/config.yml`.
 Use `-1` only for an unassigned map. Load the islands and run `/arkatlas reload`.
-Use `/atlas` in Survival on the islands and right-click the map to zoom.
+Use `/atlas` in Survival on the islands to get the map.
+
+## Keeping your zoom
+
+For persistent zoom, stop Minecraft, replace the previous ArkAtlas JAR with
+`ArkAtlas-1.0.2.jar` and restart. Keep your existing maps and player data.
+The first time you play after upgrading, choose your zoom once. ArkAtlas
+saves it for that player and world across portals, reconnects, atlas reloads
+and restarts. A missing or unsupported setting defaults to the overview.
+
+- Right-click the air with the map to zoom in. At maximum zoom the scale
+  stays put. Sneak and right-click the air to zoom out on foot.
+- With the atlas in your off hand, leave the main hand empty to zoom.
+  Using blocks or other items leaves the map alone.
+- In Survival, `/atlas zoom` shows your current setting and available levels.
+  Use `/atlas zoom 16` for a closer look during the tour without dismounting.
+  Use `/atlas zoom 1` for the whole map.
+
+## Map data
 
 ```yaml
 map-id: -1 # Keep an existing installation's actual legacy ID.

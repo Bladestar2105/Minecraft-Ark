@@ -21,9 +21,9 @@ distinguish source pins, test runtimes and dated upstream checks.
 
 ## Choose an installation
 
-[`app-2026-12-20-4`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-20-4) includes the corrected [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago) and makes [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) more frequent on the islands. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
+[`app-2026-12-20-5`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-20-5) includes the corrected [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago), remembers each player's zoom per world and makes [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) more frequent on the islands. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
 
-**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-20-4-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
+**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-20-5-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
 
 ```sh
 python3 scripts/setup.py

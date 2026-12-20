@@ -236,14 +236,20 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
     private boolean recorded(Player player, String world) { return player.getPersistentDataContainer().has(starterKey(world), PersistentDataType.BYTE); }
     private void record(Player player, String world) { player.getPersistentDataContainer().set(starterKey(world), PersistentDataType.BYTE, (byte) 1); }
     private WorldAtlas atlas(Player player) { return atlases.get(player.getWorld().getName()); }
-    private ViewState state(Player player, WorldAtlas atlas) { return states.computeIfAbsent(player.getUniqueId(), key -> new HashMap<>()).computeIfAbsent(atlas.world, key -> new ViewState()); }
+    private ViewState state(Player player, WorldAtlas atlas) {
+        return states.computeIfAbsent(player.getUniqueId(), key -> new HashMap<>()).computeIfAbsent(atlas.world, key -> {
+            var data = player.getPersistentDataContainer();
+            int saved = data.getOrDefault(atlas.zoomKey, PersistentDataType.INTEGER, 1);
+            return new ViewState(AtlasRules.restoreZoom(atlas.layout, saved));
+        });
+    }
 
     private ItemStack atlasItem(WorldAtlas atlas, boolean full) {
         ItemStack item = new ItemStack(full ? Material.FILLED_MAP : Material.MAP);
         var meta = item.getItemMeta();
         if (full) ((MapMeta) meta).setMapView(atlas.map);
         meta.displayName(Component.text(full ? "ARK-Weltatlas · " + atlas.world : "ARK-Umgebungskarte", NamedTextColor.GOLD));
-        meta.lore(full ? List.of(Component.text("Rechtsklick: Zoom wechseln · Norden oben", NamedTextColor.GRAY),
+        meta.lore(full ? List.of(Component.text("Rechtsklick in die Luft zum Vergrößern · Schleichen zum Verkleinern", NamedTextColor.GRAY),
                 Component.text(atlas.layout.zooms().stream().map(z -> Integer.toString(2 * atlas.layout.extent() / z)).reduce((a, b) -> a + " / " + b).orElse("") + " Blöcke", NamedTextColor.GRAY),
                 Component.text(LEGEND, NamedTextColor.GRAY), Component.text("Bedrock: Ortsnamen über die Legende · /atlas", NamedTextColor.GRAY)) :
                 List.of(Component.text("Benutzen zeichnet deine Umgebung.", NamedTextColor.GRAY), Component.text(PREPARING, NamedTextColor.GRAY)));
@@ -263,7 +269,7 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
                 boolean full = decision == AtlasRules.Grant.GIVE;
                 player.getInventory().setItem(slot, atlasItem(atlas, full));
                 if (full) record(player, atlas.world); else player.addScoreboardTag(localTag(atlas.world));
-                player.sendMessage(Component.text(full ? "Du hast den Weltatlas für " + atlas.world + " erhalten. Rechtsklick wechselt den Zoom." : PREPARING, NamedTextColor.GOLD));
+                player.sendMessage(Component.text(full ? "Du hast den Weltatlas für " + atlas.world + " erhalten. Rechtsklick in die Luft vergrößert, mit Schleichen verkleinert er. /atlas zoom zeigt die Stufen." : PREPARING, NamedTextColor.GOLD));
                 if (full) player.sendMessage(Component.text(LEGEND, NamedTextColor.GRAY));
             }
             case RECORD -> record(player, atlas.world);
@@ -295,19 +301,27 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
     @EventHandler public void onQuit(PlayerQuitEvent event) { states.remove(event.getPlayer().getUniqueId()); }
 
     @EventHandler public void onInteract(PlayerInteractEvent event) {
-        if ((event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) || !isAtlas(event.getItem())) return;
+        if (event.getAction() != Action.RIGHT_CLICK_AIR || !isAtlas(event.getItem())) return;
         Player player = event.getPlayer();
         WorldAtlas atlas = atlas(player);
         if (atlas == null || !isAtlas(event.getItem(), atlas.world)) return;
-        if (event.getHand() == EquipmentSlot.OFF_HAND && isAtlas(player.getInventory().getItemInMainHand(), atlas.world)) return;
+        if (event.getHand() == EquipmentSlot.OFF_HAND && !player.getInventory().getItemInMainHand().getType().isAir()) return;
         event.setCancelled(true);
         if (!atlas.ready()) { player.sendMessage(Component.text(PREPARING, NamedTextColor.YELLOW)); return; }
         ViewState state = state(player, atlas);
         if (!state.click.accept(Bukkit.getCurrentTick())) return;
-        state.zoom = AtlasRules.nextZoom(atlas.layout, state.zoom);
-        state.window = null;
-        player.sendMap(atlas.map);
-        player.sendMessage(Component.text("Atlas: " + 2 * atlas.layout.extent() / state.zoom + " Blöcke", NamedTextColor.GOLD));
+        setZoom(player, atlas, state, AtlasRules.stepZoom(atlas.layout, state.zoom, player.isSneaking()));
+    }
+
+    private void setZoom(Player player, WorldAtlas atlas, ViewState state, int zoom) {
+        if (state.zoom != zoom) {
+            player.getPersistentDataContainer().set(atlas.zoomKey, PersistentDataType.INTEGER, zoom);
+            state.zoom = zoom;
+            state.window = null;
+            player.sendMap(atlas.map);
+        }
+        player.sendMessage(Component.text("Atlas " + zoom + "× · " + 2 * atlas.layout.extent() / zoom
+                + " Blöcke · /atlas zoom " + atlas.layout.zooms(), NamedTextColor.GOLD));
     }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -340,6 +354,18 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
             player.sendMessage(Component.text("Den Weltatlas erhältst du im Survival-Modus in einer Atlas-Welt.", NamedTextColor.YELLOW));
             return true;
         }
+        if (args.length > 0) {
+            if (!atlas.ready()) { player.sendMessage(Component.text(PREPARING, NamedTextColor.YELLOW)); return true; }
+            ViewState state = state(player, atlas);
+            if (args.length == 2 && args[0].equalsIgnoreCase("zoom")) {
+                for (int level : atlas.layout.zooms()) if (Integer.toString(level).equals(args[1])) {
+                    setZoom(player, atlas, state, level);
+                    return true;
+                }
+            }
+            player.sendMessage(Component.text("Atlas " + state.zoom + "× · /atlas zoom " + atlas.layout.zooms(), NamedTextColor.GOLD));
+            return true;
+        }
         if (hasAtlas(player, atlas.world)) applyGrant(player, atlas, AtlasRules.Grant.RECORD);
         else applyGrant(player, atlas, AtlasRules.autoGrant(true, false, !atlas.ready() && hasAnyMap(player), atlas.ready(), player.getInventory().firstEmpty() >= 0));
         return true;
@@ -349,6 +375,7 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
     private final class WorldAtlas {
         final String world;
         final String mapPath;
+        final NamespacedKey zoomKey;
         final AtlasRules.Layout layout;
         final BufferedImage image;
         final List<Site> sites;
@@ -356,12 +383,14 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
         AtlasRenderer renderer;
         WorldAtlas(String world, String mapPath, AtlasRules.Layout layout, BufferedImage image, List<Site> sites) {
             this.world = world; this.mapPath = mapPath; this.layout = layout; this.image = image; this.sites = sites;
+            this.zoomKey = new NamespacedKey(ArkAtlas.this, "zoom_" + worldSuffix(world));
         }
         boolean ready() { return image != null && map != null; }
         void detach() { if (map != null && renderer != null) map.removeRenderer(renderer); }
     }
     private static final class ViewState {
-        int zoom = 1;
+        int zoom;
+        ViewState(int zoom) { this.zoom = zoom; }
         final AtlasRules.ZoomClick click = new AtlasRules.ZoomClick();
         int grantRevision;
         AtlasRules.Window window;
@@ -375,7 +404,8 @@ public final class ArkAtlas extends JavaPlugin implements Listener {
             ViewState state = state(player, atlas);
             Location location = player.getLocation();
             boolean inWorld = player.getWorld().getName().equals(atlas.world);
-            AtlasRules.Window window = AtlasRules.window(atlas.layout, inWorld ? state.zoom : 1, location.getX(), location.getZ());
+            AtlasRules.Window window = AtlasRules.viewWindow(atlas.layout, state.zoom, state.window, inWorld,
+                    location.getX(), location.getZ());
             if (!window.equals(state.window)) {
                 BufferedImage output = new BufferedImage(128, 128, BufferedImage.TYPE_INT_RGB);
                 int offsetX = (int) Math.round((window.centerX() - atlas.layout.originX()) * 128 / window.span());

@@ -1,5 +1,5 @@
 name: ArkAtlas
-version: 1.0.1
+version: 1.0.2
 main: de.ark.atlas.ArkAtlas
 api-version: '26.3'
 author: ARK
@@ -12,8 +12,8 @@ commands:
     usage: /rangliste
     permission: arkatlas.leaderboard
   atlas:
-    description: ARK-Weltatlas in Survival erhalten
-    usage: /atlas
+    description: ARK-Weltatlas in Survival erhalten oder Zoom wählen
+    usage: /atlas [zoom [Stufe]]
     permission: arkatlas.use
   arkatlas:
     description: Atlas aus lokalen Dateien neu laden

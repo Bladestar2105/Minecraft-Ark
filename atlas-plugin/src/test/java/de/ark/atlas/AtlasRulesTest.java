@@ -12,7 +12,21 @@ public final class AtlasRulesTest {
         check(AtlasRules.window(archipelago, 4, 30000, -30000).equals(new AtlasRules.Window(16384, -14336, 8192)), "new world zoom clamps to its own border");
         check(AtlasRules.sourceIndex(archipelago, large, 0, true, 1024) == 4, "custom origin does not offset PNG sampling");
         check(AtlasRules.sourceIndex(archipelago, large, 127, false, 1024) == 1020, "custom world southern sample");
-        check(AtlasRules.nextZoom(new AtlasRules.Layout(0, 0, 16384, List.of(1, 2, 16)), 2) == 16, "zoom divisors belong to each world");
+        AtlasRules.Layout islands = new AtlasRules.Layout(0, 0, 16384, List.of(1, 4, 8, 16, 32));
+        check(AtlasRules.restoreZoom(islands, 32) == 32, "a saved island zoom survives a new session");
+        check(AtlasRules.restoreZoom(AtlasRules.LEGACY, 32) == 1, "removed zoom falls back to the overview");
+        check(AtlasRules.restoreZoom(islands, 0) == 1, "invalid saved zoom cannot break the map");
+        check(AtlasRules.stepZoom(islands, 16, false) == 32 && AtlasRules.stepZoom(islands, 32, false) == 32,
+                "repeated zoom in never jumps back to overview");
+        check(AtlasRules.stepZoom(islands, 32, true) == 16 && AtlasRules.stepZoom(islands, 1, true) == 1,
+                "zoom out is deliberate and bounded");
+        AtlasRules.Window tour = AtlasRules.viewWindow(islands, 32, null, true, 8200, 4916);
+        check(tour.span() == 1024 && AtlasRules.viewWindow(islands, 32, tour, true, 8344, 5076).span() == 1024,
+                "moving the map keeps the scale");
+        check(AtlasRules.viewWindow(islands, 32, tour, false, 50, 80).equals(tour),
+                "a portal does not replace the last view with another world's coordinates");
+        check(AtlasRules.viewWindow(archipelago, 8, null, false, 50, 80).equals(new AtlasRules.Window(4096, -2048, 4096)),
+                "a foreign atlas after login keeps its zoom without a player position");
         check(AtlasRules.atlasMatches(null, "ark"), "old unqualified atlas still belongs to ark");
         check(!AtlasRules.atlasMatches(null, "jurassic_archipelago"), "old atlas never satisfies new world starter");
         check(!AtlasRules.atlasMatches("ark", "jurassic_archipelago"), "foreign atlas is not a local atlas");
@@ -27,7 +41,8 @@ public final class AtlasRulesTest {
         AtlasRules.Window edge = AtlasRules.window(4, 10239, -10239);
         check(edge.equals(new AtlasRules.Window(7680, -7680, 5120)), "region stays inside the border");
         check(AtlasRules.window(8, 39, -39).equals(new AtlasRules.Window(40, -40, 2560)), "local center snaps to a map pixel");
-        check(AtlasRules.nextZoom(1) == 4 && AtlasRules.nextZoom(4) == 8 && AtlasRules.nextZoom(8) == 1, "three zoom levels cycle");
+        check(AtlasRules.stepZoom(AtlasRules.LEGACY, 1, false) == 4 && AtlasRules.stepZoom(AtlasRules.LEGACY, 8, false) == 8,
+                "main world has its own zoom limits");
         AtlasRules.ZoomClick clicks = new AtlasRules.ZoomClick();
         check(clicks.accept(0), "first click is immediate");
         for (int tick = 4; tick <= 80; tick += 4)
