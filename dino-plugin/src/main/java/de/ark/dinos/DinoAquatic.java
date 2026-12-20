@@ -199,7 +199,7 @@ final class DinoAquatic implements Listener {
     private boolean valid(Dolphin mob, Player player) {
         return eligible(mob) && mob.isInWater() && player != null && player.isOnline() && !player.isDead()
                 && plugin.survival(player) && player.isInWater() && player.getWorld().equals(mob.getWorld())
-                && player.getLocation().distanceSquared(mob.getLocation()) <= 32 * 32;
+                && !DinoWildSpawns.sheltered(player.getLocation()) && player.getLocation().distanceSquared(mob.getLocation()) <= 32 * 32;
     }
 
     private Location mouth(Dolphin mob) {

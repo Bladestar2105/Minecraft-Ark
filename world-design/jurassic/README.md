@@ -226,6 +226,34 @@ Jurassic group mixed with either. See the [Java retest](RESULTS.md#playtest-scop
 for Multiverse portal, inventory and respawn observations, a solo flight and a
 boat crossing. Mounted portal travel and longer passenger journeys remain open.
 
+## Second spawn portal
+
+Use the **west** arch on the main spawn plaza at **−506, 114, −355**.
+It takes you to the Nublar visitor centre at **8200, 92, 4927**, facing the
+tour cars. Walk west through the arch at **8194, 92, 4927** to return to the
+main spawn. Dismount first. The east arch still leads to Creative.
+
+For an existing server, check the two sites before building. The template
+assumes the main plaza from this deployment. Adapt its coordinates if your
+spawn differs. Keep players out until the inventory group above is active.
+
+1. Open a fresh world with `jurassic open` or reopen its matching bound save.
+   With the world open, register it in Multiverse Core if missing using
+   `mv import jurassic_archipelago normal --generator ArkJurassic`.
+   Set `mv modify jurassic_archipelago set auto-load false` so ArkJurassic
+   owns startup and validates the binding. Keep respawn in the same world.
+2. With the server stopped, merge the two entries in [portals.yml](portals.yml)
+   under the existing `portals` key. Preserve the Creative pair. Grant the two
+   corresponding public permissions from [permissions.yml](../../config/permissions.yml).
+   Add `jurassic_archipelago` to both ArkDinos lists, `survival-worlds` and
+   `prototype-worlds`, and enable `wild-spawning.enabled`.
+3. Start normally. Check `jurassic status`, `mv list`, `mvinv list` and
+   `mvp list`. Each trigger is three blocks wide along Z and four high.
+   Keep the opening empty. Frame it with a five-block threshold one block
+   below foot level, pillars at Z ± 2 and a lit lintel four blocks above
+   foot level. Protect the return arch and landing against edits. Test both
+   directions as a regular Survival player and verify inventory restoration.
+
 ## Animals and optional scene
 
 Gallimimus is a separate species, model, animation/export set and egg. Its final

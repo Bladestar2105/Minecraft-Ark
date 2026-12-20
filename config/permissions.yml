@@ -24,6 +24,8 @@ ark.worlds.player:
   children:
     multiverse.portal.access.ark_to_creative: true
     multiverse.portal.access.creative_to_ark: true
+    multiverse.portal.access.ark_to_jurassic: true
+    multiverse.portal.access.jurassic_to_ark: true
     multiverse.portal.access.ark_to_exploration: true
     multiverse.portal.access.exploration_to_ark: true
     griefprevention.claims: true

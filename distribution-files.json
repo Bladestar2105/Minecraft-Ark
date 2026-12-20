@@ -505,6 +505,7 @@
   "world-design/jurassic/generate.py",
   "world-design/jurassic/landmarks.json",
   "world-design/jurassic/native_render.py",
+  "world-design/jurassic/portals.yml",
   "world-design/jurassic/references.md",
   "world-design/jurassic/reports/atlas-native-20261122.json",
   "world-design/jurassic/reports/budget-native-20261122.md",

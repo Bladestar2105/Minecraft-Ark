@@ -98,13 +98,17 @@ final class DinoWildSpawns implements AutoCloseable {
         lastNearPlayer.keySet().removeIf(id -> !seen.contains(id));
     }
 
+    static boolean sheltered(Location point) {
+        return WildSpawnRules.sheltered(point.getWorld().getName(), point.getBlockX(), point.getBlockZ());
+    }
+
     private Location candidate(Player player) {
         double angle = ThreadLocalRandom.current().nextDouble(Math.PI * 2);
         double distance = ThreadLocalRandom.current().nextDouble(32, 81);
         int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
         int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
         World world = player.getWorld();
-        if (!world.isChunkLoaded(x >> 4, z >> 4)) return null;
+        if (WildSpawnRules.sheltered(world.getName(), x, z) || !world.isChunkLoaded(x >> 4, z >> 4)) return null;
         Location point = new Location(world, x + .5, world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1, z + .5);
         return world.getWorldBorder().isInside(point) ? point : null;
     }

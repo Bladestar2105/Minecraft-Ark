@@ -4,9 +4,9 @@ A prepared survival adventure world, separate creative area and Java/Bedrock cro
 
 [Official wiki](https://github.com/Bladestar2105/Minecraft-Ark/wiki) · [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Home-DE) · [All-in-One guide](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One) · [Fixed world download](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/world-2026-11-06)
 
-The separate [Jurassic Archipelago test world](world-design/jurassic/README.md)
+The optional [Jurassic Archipelago world](world-design/jurassic/README.md)
 adds reproducible generation, shared landmark data, Gallimimus and multi-world
-maps. The [December field tests](world-design/jurassic/RESULTS.md) cover the
+maps. The [second spawn portal](world-design/jurassic/README.md#second-spawn-portal) connects the west side of the main plaza to the Nublar tour cars. The [December field tests](world-design/jurassic/RESULTS.md) cover the
 Nublar valley, six islands' landmark areas and rendered Java views. Full-island
 and device acceptance remain open. The opt-in save leaves the fixed download
 and existing player saves unchanged. [Checked versions](world-design/jurassic/versions.json)
