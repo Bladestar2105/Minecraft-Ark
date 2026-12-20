@@ -78,7 +78,7 @@ final class DinoWildSpawns implements AutoCloseable {
                     attempts++;
                     Location point = candidate(player);
                     if (point == null) continue;
-                    String species = WildSpawnRules.species(world.getBiome(point).getKey().toString(), ThreadLocalRandom.current().nextInt(100));
+                    String species = WildSpawnRules.species(world.getName(), world.getBiome(point).getKey().toString(), ThreadLocalRandom.current().nextInt(100));
                     if (species == null) continue;
                     if ("mosasaurus".equals(species)) point.subtract(0, 5, 0);
                     final Location at = point;
@@ -98,18 +98,22 @@ final class DinoWildSpawns implements AutoCloseable {
         lastNearPlayer.keySet().removeIf(id -> !seen.contains(id));
     }
 
+    static boolean sheltered(Location point) {
+        return WildSpawnRules.sheltered(point.getWorld().getName(), point.getBlockX(), point.getBlockZ());
+    }
+
     private Location candidate(Player player) {
         double angle = ThreadLocalRandom.current().nextDouble(Math.PI * 2);
         double distance = ThreadLocalRandom.current().nextDouble(32, 81);
         int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
         int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
         World world = player.getWorld();
-        if (!world.isChunkLoaded(x >> 4, z >> 4)) return null;
+        if (WildSpawnRules.sheltered(world.getName(), x, z) || !world.isChunkLoaded(x >> 4, z >> 4)) return null;
         Location point = new Location(world, x + .5, world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1, z + .5);
         return world.getWorldBorder().isInside(point) ? point : null;
     }
 
-    private boolean space(Location point, String species) {
+    boolean space(Location point, String species) {
         World world = point.getWorld();
         boolean aquatic = "mosasaurus".equals(species);
         if (!aquatic && !GROUND.contains(world.getBlockAt(point.getBlockX(), point.getBlockY() - 1, point.getBlockZ()).getType())) return false;
@@ -145,7 +149,7 @@ final class DinoWildSpawns implements AutoCloseable {
         return world.getNearbyEntities(box).stream().noneMatch(entity -> entity instanceof org.bukkit.entity.LivingEntity);
     }
 
-    private boolean protectionAllows(Location point) {
+    boolean protectionAllows(Location point) {
         var manager = plugin.getServer().getPluginManager();
         var guard = manager.getPlugin("WorldGuard");
         if (guard != null && !guard.isEnabled()) {

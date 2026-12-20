@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Disposable loopback Paper fixture and direct protocol777 clients; no historical world is opened.
 import assert from 'node:assert/strict';
+import { fixtureClasspath, installModelStack } from './model-stack.mjs';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
@@ -104,6 +105,17 @@ async function check(name, action) { if(process.env.DINO_COMBAT_FOCUS&&!process.
 const state = async tag => Object.fromEntries((await command(`combatfixture inspect ${tag}`)).split(';').map(field => field.split('=')));
 const setMode=async(tag,mode)=>{await command(`combatfixture click ${tag} CombatOwner ${mode}`);await eventually(async()=>{const value=await state(tag);return /open=false/.test(await command('combatfixture menu CombatOwner'))&&Number(value.stay)===(mode==='stay'?1:0)&&Number(value.free)===(mode==='free'?1:0);},`Menu did not apply ${mode}`);};
 const modelState=async(tag='combat_owned')=>Object.fromEntries((await command(`combatfixture model-state ${tag} CombatOwner`)).trim().split(';').map(field=>{const i=field.indexOf('=');return[field.slice(0,i),field.slice(i+1)];}));
+// Java display transforms and Geyser property updates travel on separate queues.
+// Read the same trace until both arrive. Never repeat the attack to satisfy a check.
+async function combatPose(species, context, bits) {
+  let encoded;
+  await eventually(async()=>{
+    encoded=await modelState();
+    report.poseDiagnostics={species,context,bits,transforms:encoded.javaTransforms,masks:encoded.masks};
+    return Number(encoded.javaTransforms)>0 && JSON.parse(encoded.masks).some(mask=>(mask&bits)!==0);
+  }, `${species} ${context} must emit Java display transforms and a Bedrock combat flag`,2000);
+  return encoded;
+}
 const health = async tag => Number((await command(`data get entity @e[tag=${tag},limit=1] Health`)).match(/([\d.]+)f$/)?.[1]);
 const phealth = async name => Number((await command(`combatfixture health ${name}`)).split('=')[1]);
 const gpTimestamp = async name => Number((await command(`combatfixture gp-state ${name}`)).match(/timestamp=(\d+)/)[1]);
@@ -123,10 +135,7 @@ try {
   await copyFile(process.env.DINO_GRIEFPREVENTION_JAR??`${cache}/plugins/GriefPrevention.jar`,`${directory}/plugins/GriefPrevention.jar`);
   report.griefPreventionSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/GriefPrevention.jar`)).digest('hex');
   if(modelStack) {
-    for(const name of ['bettermodel-3.6.0-paper.jar','packetevents-spigot-2.14.0.jar','geyser-spigot.jar','floodgate-spigot.jar','geyserutils-spigot-1.0-SNAPSHOT.jar'])await copyFile(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`);
-    await copyFile(process.env.DINO_GME_JAR??`${stackCache}/plugins/GeyserModelEngine-1.0.9.jar`,`${directory}/plugins/GeyserModelEngine-1.0.9.jar`);
-    await copyFile(`${plugin}.deps/geyser-spigot-2.12.1-b1298.jar`,`${directory}/plugins/geyser-spigot.jar`);
-    for(const name of ['BetterModel','GeyserModelEngine','Geyser-Spigot','floodgate'])await cp(`${stackCache}/plugins/${name}`,`${directory}/plugins/${name}`,{recursive:true});
+    await installModelStack(stackCache, directory, report);
     const generated=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;
     await rm(generated,{recursive:true,force:true});await rm(`${generated}.zip`,{force:true});
     await mkdir(`${directory}/plugins/BetterModel/models`,{recursive:true});
@@ -140,13 +149,13 @@ try {
   await writeFile(`${directory}/plugins/ArkDinos/config.yml`,'survival-worlds:\n  - ark\n  - ark_legacy\nprototype-worlds:\n  - ark\nwild-spawning:\n  enabled: false\n');
   await writeFile(`${directory}/plugins/WorldGuard/worlds/ark/regions.yml`,JSON.stringify({regions:{pvp_zone:{type:'cuboid',min:{x:12,y:-64,z:0},max:{x:14,y:319,z:1},priority:10,owners:{},members:{},flags:{pvp:'deny',build:'allow',interact:'allow',use:'allow',ride:'allow'}},__global__:{type:'global',priority:0,owners:{},members:{},flags:{'mob-damage':'allow','damage-animals':'allow',pvp:'deny'}}}}));
   await mkdir(`${directory}/fixture-classes`);
-  execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',`${plugin}.deps/*`,'-d',`${directory}/fixture-classes`,...['CombatFixture','CombatModelProbe'].map(name=>`${plugin}src/combat/java/de/ark/dinos/${name}.java`)]);
+  execFileSync(`${javaHome}/bin/javac`,['--release','25','-sourcepath','','-cp',fixtureClasspath(),'-d',`${directory}/fixture-classes`,...['CombatFixture','CombatModelProbe'].map(name=>`${plugin}src/combat/java/de/ark/dinos/${name}.java`)]);
   execFileSync(`${javaHome}/bin/jar`,['--create','--file',`${directory}/plugins/CombatFixture.jar`,'-C',`${directory}/fixture-classes`,'.','-C',`${plugin}src/combat/resources`,'.']);
   await writeFile(`${directory}/eula.txt`,'eula=true\n');
   await writeFile(`${directory}/server.properties`,`server-ip=127.0.0.1\nserver-port=${port}\nonline-mode=false\nlevel-name=ark\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nview-distance=3\nsimulation-distance=3\nspawn-protection=0\nmax-tick-time=-1\nenable-rcon=true\nrcon.port=${rconPort}\nrcon.password=${password}\nenforce-secure-profile=false\nallow-flight=true\n`);
   server=spawn(`${javaHome}/bin/java`,['-Xms256M','-Xmx1G','-Dterminal.jline=false','-Dterminal.ansi=false','-jar','paper.jar','--nogui'],{cwd:directory,stdio:['pipe','pipe','pipe']});
   server.stdout.on('data',bytes=>{log+=bytes.toString();});server.stderr.on('data',bytes=>{log+=bytes.toString();});
-  await eventually(()=>log.includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-4000))),'Paper failed to boot',90000);
+  await eventually(()=>log.includes('Done (')||(server.exitCode!==null&&assert.fail(log.slice(-4000))),'Paper failed to boot',180000);
   report.paperVersion=log.match(/Paper version ([^\n]+)/)?.[1];report.worldguardVersion=log.match(/Enabling WorldGuard v([^\n]+)/)?.[1];assert.ok(report.paperVersion&&report.worldguardVersion,'Native Paper/WorldGuard versions missing');
   report.griefPreventionVersion=log.match(/Enabling GriefPrevention v([^\n]+)/)?.[1];assert.ok(report.griefPreventionVersion,'Native GriefPrevention version missing');
   await command('whitelist off');await command('setworldspawn 0 4 0');await command('gamerule minecraft:spawn_mobs false');await command('gamerule minecraft:advance_time false');await command('gamerule minecraft:natural_health_regeneration false');await command('difficulty normal');
@@ -155,6 +164,20 @@ try {
   await eventually(()=>owner.joined&&other.joined&&rider.joined,'Native clients did not join',30000);
   await move('CombatOwner',0,0);await move('CombatOther',10,10);await command('fill -16 3 -16 40 3 40 stone');
   for(const name of ['CombatOwner','CombatOther','CombatRider']){await command(`attribute ${name} minecraft:max_health base set 500`);await command(`effect give ${name} instant_health 1 10 true`);}
+  await check('Mounted disconnect clears the driver before WorldGuard tears down the player session',async()=>{
+    await clear();
+    const driver=new Client('CombatLogout');clients.push(driver);
+    await eventually(()=>driver.joined,'Logout test driver did not join',30000);
+    await command('gamemode survival CombatLogout');await move('CombatLogout',0,2);
+    await spawnDino('combat_owned trex CombatLogout 0 0');
+    assert.match(await command('combatfixture click combat_owned CombatLogout'),/passengers=1/);
+    const offset=log.length;
+    driver.close();
+    await eventually(async()=>!(await command('list')).includes('CombatLogout'),'Test driver stayed connected');
+    await eventually(async()=>Number((await state('combat_owned')).passengers)===0,'Driver remained on the dinosaur after logout');
+    assert.doesNotMatch(log.slice(offset),/Could not pass event|NullPointerException|WorldGuardPlayerListener\.onPlayerTeleport/);
+    await clear();
+  });
   await check('Wild Pteranodon cannot bite while falling without an aerial controller and retains retaliation until landing',async()=>{
     await clear();await command('gamemode survival CombatOwner');await move('CombatOwner',0,2);await spawnDino('combat_ptera pteranodon wild 0 0');
     await command('combatfixture suspend combat_ptera');await delay(150);const airState=await command('combatfixture air-state combat_ptera');assert.match(airState,/ground=false/);assert.match(airState,/aerial=false/);const before=await phealth('CombatOwner');
@@ -456,10 +479,11 @@ try {
       assert.match(targetAttack.running,/name=attack, type=PLAY_ONCE/,`${species} real targeted ATTACK gave no dino attack`);
       assert.equal(await health('combat_enemy'),500-({trex:10,triceratops:8,stegosaurus:8,brachiosaurus:10,velociraptor:6,pteranodon:4,dilophosaurus:5}[species]),'Targeted input must use exactly one dinosaur hit, with no extra player punch');
       assert.equal(Number((await state('combat_owned')).stay),1,'Manual command must preserve Stay');
-      await delay(250);const targetEncoded=await model();
+      await delay(250);
       const names=JSON.parse(await readFile(`${root}dino-models/models/ark_${species}/ark_${species}.bbmodel`,'utf8')).animations.map(x=>x.name).sort();
-      assert.ok(Number(targetEncoded.javaTransforms)>0,'Targeted attack must emit Java display transforms');
-      assert.ok(JSON.parse(targetEncoded.masks).some(mask=>(mask&2**names.indexOf('attack'))!==0),'Targeted attack must emit the Bedrock attack flag');
+      assert.ok(names.includes('attack'),`${species} must define an attack animation`);
+      const attackBit=2**names.indexOf('attack');
+      const targetEncoded=await combatPose(species,'targeted attack',attackBit);
       await delay(1100);await command('region flag -w ark __global__ damage-animals deny');const protectedHealth=await health('combat_enemy');
       owner.send(Number(before.attackPacket),vi(victimId));await delay(200);assert.equal(await health('combat_enemy'),protectedHealth,`${species} must respect animal protection`);
       await command('region flag -w ark __global__ damage-animals allow');await delay(1100);owner.send(Number(before.attackPacket),vi(victimId));
@@ -469,8 +493,7 @@ try {
       await eventually(async()=>Number((await model()).swings)>Number(beforeMiss.swings),'Actual swing packet did not dispatch the native arm event');
       const attacking=await model();report.manualAttackDiagnostics={species,before,attacking};
       assert.match(attacking.running,/name=attack, type=PLAY_ONCE/,`${species} real mounted swing gave no visible attack`);
-      await delay(250);const after=await model();assert.ok(Number(after.javaTransforms)>0,'Java model must emit changed display transforms');
-      assert.ok(JSON.parse(after.masks).some(mask=>(mask&2**names.indexOf('attack'))!==0),'Bedrock attack flag was not emitted');
+      await delay(250);const after=await combatPose(species,'swing',attackBit);
       assert.equal(await health('combat_enemy'),500-2*({trex:10,triceratops:8,stegosaurus:8,brachiosaurus:10,velociraptor:6,pteranodon:4,dilophosaurus:5}[species]),'An unaimed swing cannot damage the target');outcomes[species]={before,targetAttack,targetEncoded,attacking,after};
       await command('ride CombatOwner dismount');const healthBeforeDefense=await health('combat_enemy');
       await command('combatfixture strike CombatOwner combat_enemy');await delay(1100);
@@ -507,11 +530,10 @@ try {
       await eventually(async()=>Number((await state('combat_owned')).hits)>beforeHits,`${mode} ${species} caused no native dinosaur hit`);
       const attacking=await modelState();
       assert.match(attacking.running,/name=(attack|spit), type=PLAY_ONCE/,`${mode} ${species} damaged its opponent without a combat pose`);
-      await delay(200);const encoded=await modelState();
+      await delay(200);
       const names=JSON.parse(await readFile(`${root}dino-models/models/ark_${species}/ark_${species}.bbmodel`,'utf8')).animations.map(x=>x.name).sort();
       const combatBits=2**names.indexOf('attack')+(names.includes('spit')?2**names.indexOf('spit'):0);
-      assert.ok(Number(encoded.javaTransforms)>0,'Actual unmounted combat must emit Java display transforms');
-      assert.ok(JSON.parse(encoded.masks).some(mask=>(mask&combatBits)!==0),'Actual unmounted combat must emit a Bedrock attack or spit flag');
+      const encoded=await combatPose(species,mode,combatBits);
       const after=mode==='wild'?await phealth('CombatOwner'):await health('combat_enemy');assert.ok(after<before,'Native opponent health must fall');
       outcomes.push({species,mode,mouth,attacking,encoded,before,after});report.autonomousDiagnostics=outcomes;
     }

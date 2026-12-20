@@ -1,0 +1,46 @@
+{
+  "result": "pass",
+  "scope": "Isolated Java protocol 777 client regression on Paper 26.3-277. Nine players for eight seats. Boarding, disconnection, replacement and obstruction only.",
+  "plugin_sha256": "1cdd97c3d1bbdc333c0e103bafb1882f1d9e2d81b645c779854c2988e68cb539",
+  "change": "Headless client honors relative position and rotation flags before acknowledging teleportation.",
+  "relative_xyz_packets": 5,
+  "packet_example": {
+    "flags": 231,
+    "previous_xyz": [
+      8200.5,
+      92.0,
+      4906.5
+    ],
+    "delta_xyz": [
+      0.0,
+      0.0,
+      10.0
+    ],
+    "acknowledged_xyz": [
+      8200.5,
+      92.0,
+      4916.5
+    ]
+  },
+  "movement_warnings_before": 5,
+  "movement_warnings_after": 0,
+  "post_startup_warnings_or_errors": 0,
+  "seats": [
+    4,
+    4
+  ],
+  "distinct_vehicles": 8,
+  "ninth_rider_rejected_by_both": true,
+  "replacement_after_disconnect": [
+    4,
+    4
+  ],
+  "obstruction_preserved": true,
+  "riders_after_stop": 0,
+  "remaining_cars_parts_seats": [
+    0,
+    0,
+    0
+  ],
+  "exit_code": 0
+}

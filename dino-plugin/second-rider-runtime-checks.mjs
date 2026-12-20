@@ -152,6 +152,18 @@ export default async function run({check,command,inspect,fields,food,spawnDino,a
   return {scope:'Synchronous native attachment relocation inside preloaded fixture chunks; no server tick allows normal player ticket updates during the measured plugin queries.',...probe};
  });
  const world='ark_model_test',cx=128,cz=0;
+ const mountRemotePair=async()=>{
+  // The chunk may be present before restoration and native tracking finish.
+  await eventually(async()=>{
+   const mob=await inspect(tag);
+   return mob.ai==='true' && mob.ground==='true'
+    && [alice,bob].every(client=>client.entities.get(mob.uuid)===Number(mob.id));
+  },'Remote carrier must reach both clients');
+  await mount(alice);
+  await eventually(async()=>(await player(alice)).vehicle==='RAVAGER','Driver must mount first');
+  await mount(bob);
+  await eventually(async()=>(await player(bob)).vehicle==='ARMOR_STAND','Passenger must occupy the second seat');
+ };
  const seatState=async uuid=>fields(await command(`controlsfixture seat-state ${world} ${cx} ${cz} ${uuid}`));
  const emptySeats=state=>{for(const key of ['carriers','markers','guests','rides','helpers','passengers','pluginTickets','forced'])assert.equal(state[key],'0',key);assert.equal(state.driver,'null');};
  await command('controlsfixture create-world ark');
@@ -159,7 +171,7 @@ export default async function run({check,command,inspect,fields,food,spawnDino,a
   await exit();await command(`kill @e[tag=${tag}]`);tag=`seat_lifecycle_${scenario.replaceAll('-','_')}`;
   await command('gamemode survival @a');await command(`tp @a ${cx*16+8} 4 3`);
   await eventually(async()=>/Successfully filled|No blocks were filled/.test(await command(`fill ${cx*16+5} 3 -3 ${cx*16+11} 3 3 stone`)),'Remote fixture area did not load');
-  await spawnDino(tag,'trex',cx*16+8,alice.uuid);await command(`controlsfixture share ${tag} true`);alice.look(0);await mount(alice);await mount(bob);
+  await spawnDino(tag,'trex',cx*16+8,alice.uuid);await command(`controlsfixture share ${tag} true`);alice.look(0);await mountRemotePair();
   const mob=await inspect(tag),before=await seatState(mob.uuid);
   assert.equal(before.loaded,'true');for(const key of ['carriers','markers','guests','rides','helpers','passengers'])assert.equal(before[key],'1',key);
   assert.equal(before.nearbyPlayers,'2');
@@ -192,7 +204,7 @@ export default async function run({check,command,inspect,fields,food,spawnDino,a
   assert.match(await command(`controlsfixture manual-attack ${bob.name}`),/accepted=false/,'A former passenger must have no inherited driver authority');
   if(scenario!=='carrier-removal'){
    assert.equal((await inspect(tag)).uuid,mob.uuid);assert.equal((await inspect(tag)).owner,alice.uuid);
-   await mount(alice);await mount(bob);assert.equal((await player(alice)).vehicle,'RAVAGER');assert.equal((await player(bob)).vehicle,'ARMOR_STAND');
+   await mountRemotePair();
   }else assert.equal(reloaded.present,'false','Removed carrier must never return after reload');
   await exit();await command(`kill @e[tag=${tag}]`);await command('tp @a 0 4 3');
   return {before,unloaded,reloaded,occupiedWorld};

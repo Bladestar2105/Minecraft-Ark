@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path(os.environ.get('DINO_TARGET_OUTPUT', ROOT / 'output/dino-round5-20261108/model-target'))
 OUTPUT.mkdir(parents=True, exist_ok=True)
 JDK = Path(os.environ.get('JAVA_HOME', ROOT / 'dino-plugin/.tools/jdk-25.0.5+8/Contents/Home')) / 'bin'
-paths = sorted(p for p in (ROOT / 'dino-plugin/.deps').glob('*.jar') if not p.name.endswith('-sources.jar'))
+build = json.loads((ROOT / 'dependencies-build.json').read_text())
+paths = [ROOT / 'dino-plugin/.deps' / item['name'] for item in build]
 cache = Path(os.environ.get('DINO_MODEL_TEST_LIBS', Path.home() / '.gradle/caches/modules-2/files-2.1'))
 for pattern in ('**/mockito-core-*.jar', '**/byte-buddy-*.jar', '**/objenesis-*.jar'):
     matches = sorted(p for p in cache.glob(pattern) if not p.name.endswith(('-sources.jar', '-javadoc.jar')))
@@ -21,7 +22,7 @@ paths.extend(sorted(p for p in (paper_cache / 'libraries').rglob('*.jar') if not
 classes = OUTPUT / 'classes'
 classes.mkdir(exist_ok=True)
 source = ROOT / 'dino-plugin/src/main/java/de/ark/dinos'
-sources = [source / f'{name}.java' for name in ('DinoModels', 'BetterModelAdapter', 'BetterModelCleanup', 'DinoPassengerOrder', 'BedrockSeats', 'DinoGrowth', 'DinoSizes', 'EggAssets')]
+sources = sorted(source.glob('*.java'))
 sources.append(ROOT / 'dino-plugin/src/runtime/java/de/ark/dinos/ModelTargetProbe.java')
 classpath = ':'.join(map(str, paths))
 agent = next(p for p in paths if p.name.startswith('byte-buddy-agent-'))

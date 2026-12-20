@@ -1,12 +1,20 @@
 # Minecraft ARK 🦕
 
-A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/246 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
+A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/277 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
 
 [Official wiki](https://github.com/Bladestar2105/Minecraft-Ark/wiki) · [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Home-DE) · [All-in-One guide](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One) · [Fixed world download](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/world-2026-11-06)
 
+The optional [Jurassic Archipelago world](world-design/jurassic/README.md)
+adds reproducible generation, shared landmark data, Gallimimus and multi-world
+maps. The [second spawn portal](world-design/jurassic/README.md#second-spawn-portal) connects the west side of the main plaza to the Nublar tour cars. The [December field tests](world-design/jurassic/RESULTS.md) cover the
+Nublar valley, six islands' landmark areas and rendered Java views. Full-island
+and device acceptance remain open. The opt-in save leaves the fixed download
+and existing player saves unchanged. [Checked versions](world-design/jurassic/versions.json)
+distinguish source pins, test runtimes and dated upstream checks.
+
 - 20,480 × 20,480 survival blocks, seed `20261103`, 1,638,400 pregenerated chunks.
 - 16 villages/64 houses, 12 dinosaur habitats, trader/witch/pirate camps, boss arenas, quests and an atlas with 55 locations.
-- Dinosaur care includes owner feeding to heal injured pets, `/dinos` compass tracking, and Pteranodons that follow a flying owner or land for fish. Meat predators remain hostile throughout feeding; only the final bone completes taming. Eight models, surface swimming, public riding and second seats remain available. Real Java/Bedrock/console visual acceptance remains open. See the [dinosaur review](docs/Dinosaur-Review-2026-11-10.md) and [November 16 update notes](docs/Update-2026-11-16.md).
+- Dinosaur care includes owner feeding to heal injured pets, `/dinos` compass tracking, and Pteranodons that follow a flying owner or land for fish. Meat predators remain hostile throughout feeding; only the final bone completes taming. The source now includes nine models, with Gallimimus in the Jurassic extension, alongside surface swimming, public riding and existing second seats. Real Java/Bedrock/console visual acceptance remains open. See the [dinosaur review](docs/Dinosaur-Review-2026-11-10.md) and [November 16 update notes](docs/Update-2026-11-16.md).
 - Separate creative inventories, ender chest and experience; items drop on death in survival.
 - Local administration plus an isolated player portal with shared server passwords, optional recovery and own statistics.
 - Optional built-in skin editor/wardrobe/signing and persistent private support requests.

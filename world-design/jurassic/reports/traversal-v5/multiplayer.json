@@ -1,0 +1,186 @@
+{
+  "scope": "Two separate localhost Paper worlds. Java protocol clients without rendering. Commands sent by regular players. Server console used for positioning, telemetry and obstruction.",
+  "result": "pass",
+  "paper": "This server is running Paper version 26.3-277-ver/26.3@1f0289c (2026-12-12T21:58:22Z) (Implementing API version 26.3.build.277-stable)",
+  "java_protocol": 777,
+  "full_trip_plugin_sha256": "c197f2e052e4c37d3a4994f79d9450173598781d190e15c9c4e16fdf60d5a328",
+  "full_trip_generator": {
+    "generator_version": "5",
+    "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+    "implementation_sha256": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
+    "opened": true
+  },
+  "boarding": {
+    "clients": 9,
+    "car04_xyz": [
+      8200.5,
+      91.0,
+      4900.5
+    ],
+    "car05_xyz": [
+      8200.5,
+      92.0,
+      4910.5
+    ],
+    "parked_cars_parts_seats": [
+      2,
+      204,
+      0
+    ],
+    "full_cars_parts_seats": [
+      2,
+      204,
+      8
+    ],
+    "occupied_per_car": [
+      4,
+      4
+    ],
+    "ninth_guest_rejected_by": [
+      "04",
+      "05"
+    ],
+    "after_individual_stop": [
+      3,
+      4
+    ],
+    "after_reboard": [
+      4,
+      4
+    ],
+    "after_disconnect": [
+      3,
+      4
+    ],
+    "after_replacement": [
+      4,
+      4
+    ],
+    "distinct_mounts_client": 8,
+    "distinct_mounts_server": 8,
+    "seconds_first_command_to_observed_motion": 20.11
+  },
+  "route": {
+    "blocks": 7408.258,
+    "last_moving_sample_blocks": 7408.258,
+    "motion_to_arrival_observed_seconds": 554.22,
+    "rider_count_samples": 482,
+    "samples_without_four_per_car": 0,
+    "position_samples_per_car_with_same_eight_mounts": 100,
+    "main_gate": {
+      "northbound": {
+        "position_samples_per_car": 17,
+        "closest_rider_xyz": {
+          "car04": [
+            8001.01,
+            84.74,
+            4299.817
+          ],
+          "car05": [
+            8001.01,
+            84.74,
+            4299.287
+          ]
+        }
+      },
+      "southbound": {
+        "position_samples_per_car": 25,
+        "closest_rider_xyz": {
+          "car04": [
+            7999.99,
+            84.74,
+            4299.865
+          ],
+          "car05": [
+            7999.99,
+            84.74,
+            4300.395
+          ]
+        }
+      }
+    },
+    "players_returned_to_station": 8,
+    "riders_after_return": 0,
+    "cars_parts_seats_after_leaving_world": [
+      0,
+      0,
+      0
+    ]
+  },
+  "obstruction": {
+    "plugin_sha256": "a4f9551ca187a68718eb3aa9de5ebd203e2789ccc8232c4dd2edfd37d9af8c74",
+    "generator": {
+      "generator_version": "5",
+      "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+      "implementation_sha256": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
+      "opened": true
+    },
+    "route_blocks": 7420.258,
+    "car04_xyz": [
+      8200.5,
+      92.0,
+      4906.5
+    ],
+    "car05_xyz": [
+      8200.5,
+      92.0,
+      4916.5
+    ],
+    "clients": 9,
+    "ninth_guest_rejected_by": [
+      "04",
+      "05"
+    ],
+    "after_individual_stop": [
+      3,
+      4
+    ],
+    "after_reboard": [
+      4,
+      4
+    ],
+    "after_disconnect": [
+      3,
+      4
+    ],
+    "after_replacement": [
+      4,
+      4
+    ],
+    "stone_xyz": [
+      8200,
+      93,
+      4896
+    ],
+    "riders_per_car_before": [
+      4,
+      4
+    ],
+    "riders_per_car_after": [
+      0,
+      0
+    ],
+    "last_moving_sample_blocks": 7.0352,
+    "clients_notified": 8,
+    "block_preserved": true,
+    "reboard_after_manual_removal": true,
+    "after_one_sneak": [
+      1,
+      0
+    ],
+    "after_last_disconnect": [
+      0,
+      0
+    ],
+    "cars_parts_seats_after_all_clients_left": [
+      0,
+      0,
+      0
+    ],
+    "post_startup_warnings_or_errors": 0
+  },
+  "server_exit_codes": [
+    0,
+    0
+  ]
+}

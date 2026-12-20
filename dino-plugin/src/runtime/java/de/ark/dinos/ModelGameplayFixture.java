@@ -44,24 +44,32 @@ public final class ModelGameplayFixture extends JavaPlugin {
             if(data.getClass().getMethod("getEntityTracker").invoke(data)==tracker(mob))return data;
         throw new IllegalStateException("No current Bridge actor for "+mob.getUniqueId());
     }
-    private int actor(Mob mob) throws ReflectiveOperationException {
-        var data=bridgeData(mob);Object entity=data.getClass().getMethod("getEntity").invoke(data);
+    private int actorId(Object data) throws ReflectiveOperationException {
+        Object entity=data.getClass().getMethod("getEntity").invoke(data);
         return (int)entity.getClass().getMethod("getEntityId").invoke(entity);
     }
     private String state(Mob mob) throws ReflectiveOperationException {
         var tracker=tracker(mob);var old=previous.get(mob.getUniqueId());
+        Object current=null;
         int active=0,stale=0;var entries=(Map<?,?>)bridgeCache().get(mob.getEntityId());
         if(entries!=null)for(var data:entries.values()) {
             var tracked=(EntityTracker)data.getClass().getMethod("getEntityTracker").invoke(data);
-            if(tracked==tracker&&!tracked.isClosed()&&!tracked.forRemoval())active++;else stale++;
+            if(tracked!=null&&tracked==tracker&&!tracked.isClosed()&&!tracked.forRemoval()) {
+                current=data;
+                active++;
+            } else stale++;
         }
+        // Inspection polls while the bridge is publishing the replacement actor.
+        if(current==null)return "pending=bridge";
         var adapter=field(field(plugin(),"models"),"adapter");
         Object seat=((Map<?,?>)field(adapter,"extraSeats")).get(mob.getEntityId());
+        Object visual=((Map<?,?>)field(adapter,"models")).get(mob.getUniqueId());
         return "id="+mob.getEntityId()+";uuid="+mob.getUniqueId()+";tracker="+System.identityHashCode(tracker)
                 +";oldClosed="+(old!=null&&old.isClosed())+";replaced="+(old!=null&&old!=tracker)
-                +";actor="+actor(mob)+";oldActor="+previousActors.getOrDefault(mob.getUniqueId(),-1)
+                +";actor="+actorId(current)+";oldActor="+previousActors.getOrDefault(mob.getUniqueId(),-1)
                 +";active="+active+";stale="+stale+";scale="+mob.getAttribute(org.bukkit.attribute.Attribute.SCALE).getBaseValue()
                 +";render="+tracker.scaler().scale(tracker)+";time="+System.currentTimeMillis()+";adultAt="+mob.getPersistentDataContainer().get(NamespacedKey.fromString("arkdinos:adult-at"),PersistentDataType.LONG)+";original="+mob.getPersistentDataContainer().get(NamespacedKey.fromString("arkdinos:model-original-scale"),PersistentDataType.DOUBLE)+";extra="+(seat==null?"none":seat)
+                +";phase="+field(visual,"phase")+";walkSpeed="+field(visual,"walkSpeed")
                 +";trackers="+BetterModel.registry(mob.getUniqueId()).orElseThrow().trackers().size()
                 +";driver="+call(plugin(),"driver",new Class<?>[]{Mob.class},mob)
                 +";x="+mob.getX()+";y="+mob.getY()+";z="+mob.getZ()+";yaw="+mob.getYaw()+";sightTrace="+tracker.modifier().sightTrace();
@@ -77,10 +85,10 @@ public final class ModelGameplayFixture extends JavaPlugin {
                 }
                 case "registrations" -> {
                     var rows=new ArrayList<String>();
-                    for(String name:new String[]{"trex","triceratops","stegosaurus","brachiosaurus","velociraptor","pteranodon","dilophosaurus","mosasaurus"})
+                    for(String name:new String[]{"trex","triceratops","stegosaurus","brachiosaurus","velociraptor","pteranodon","dilophosaurus","gallimimus","mosasaurus"})
                         rows.add(name+":"+BetterModel.model("ark_"+name).isPresent()+":"+org.geysermc.geyser.registry.Registries.BEDROCK_ENTITY_DEFINITIONS.get().containsKey(org.geysermc.geyser.api.util.Identifier.of("modelengine:ark_"+name)));
                     int eggs=0,bedrockEggs=0;
-                    for(String name:new String[]{"trex","triceratops","stegosaurus","brachiosaurus","velociraptor","pteranodon","dilophosaurus"}) {
+                    for(String name:new String[]{"trex","triceratops","stegosaurus","brachiosaurus","velociraptor","pteranodon","dilophosaurus","gallimimus"}) {
                         if(BetterModel.model("ark_egg_"+name).isPresent())eggs++;
                         if(org.geysermc.geyser.registry.Registries.BEDROCK_ENTITY_DEFINITIONS.get().containsKey(org.geysermc.geyser.api.util.Identifier.of("modelengine:ark_egg_"+name)))bedrockEggs++;
                     }
@@ -100,7 +108,7 @@ public final class ModelGameplayFixture extends JavaPlugin {
                 }
                 case "inspect" -> sender.sendMessage(state(mob(args[1])));
                 case "snapshot" -> {
-                    var mob=mob(args[1]);previous.put(mob.getUniqueId(),tracker(mob));previousActors.put(mob.getUniqueId(),actor(mob));sender.sendMessage(state(mob));
+                    var mob=mob(args[1]);previous.put(mob.getUniqueId(),tracker(mob));previousActors.put(mob.getUniqueId(),actorId(bridgeData(mob)));sender.sendMessage(state(mob));
                 }
                 case "share" -> call(plugin(),"publicRide",new Class<?>[]{Mob.class,boolean.class},mob(args[1]),true);
                 case "attack" -> call(plugin(),"attackAnimation",new Class<?>[]{Mob.class,boolean.class},mob(args[1]),false);
@@ -132,7 +140,7 @@ public final class ModelGameplayFixture extends JavaPlugin {
                     var mob=mob(args[1]);var data=bridgeData(mob);var player=getServer().getPlayerExact(args[2]);
                     var set=(Set<Player>)data.getClass().getMethod("getViewers").invoke(data);viewers.put(player,set);set.add(player);
                     var entity=data.getClass().getMethod("getEntity").invoke(data);entity.getClass().getMethod("sendSpawnPacket",Collection.class).invoke(entity,List.of(player));
-                    sender.sendMessage("actor="+actor(mob));
+                    sender.sendMessage("actor="+actorId(data));
                 }
                 case "bridge-off" -> {viewers.forEach((player,set)->set.remove(player));viewers.clear();}
                 case "reloadmodel" -> {viewers.clear();getServer().dispatchCommand(getServer().getConsoleSender(),"bettermodel reload");}
