@@ -1,4 +1,4 @@
-# SkinsRestorer 15.12.6: native Paper integration, self-service skin choices.
+# SkinsRestorer 15.12.7: native Paper integration, self-service skin choices.
 # Existing AuthMe command restrictions remain in force; do not whitelist /skin before login.
 login:
   alwaysApplyPremium: false

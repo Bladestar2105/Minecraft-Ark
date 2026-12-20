@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "checks": [
+    "Fresh test world opens with native UUID, seed and API build-height binding",
+    "Pause, clean stop and restart preserve the exact world-bound checkpoint",
+    "Resume detects an overstated checkpoint and rewinds to missing native terrain",
+    "All 16,384 reference chunks finish through bounded generation after resume",
+    "Native terrain probes return in-range heights and actual block/biome data",
+    "Saved NBT confirms all reference chunks are FULL and generated leaves are persistent",
+    "Cleanly saved region headers and archived world checksum confirm the generated artifact"
+  ],
+  "inputs": {
+    "paper_sha256": "c5df5fb9f6155e48380c67c6e2b2dc2581b7db1a4b665d2c3818057b7efb6692",
+    "plugin_sha256": "239c2398c46447f6637d3ca2ec5bca1d58b1d0d0add50e3b26fafc9f9f7b7283"
+  },
+  "java_version": "openjdk version \"25.0.5\" 2026-10-20 LTS\nOpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode, sharing)\n",
+  "server_version": "This server is running Paper version 26.3-258-main@9ee1fac (2026-11-22T12:09:08Z) (Implementing API version 26.3.build.258-stable)",
+  "world_uuid": "fc71ba33-ea10-46e4-92cd-cf07b3bb48b0",
+  "seed": 19930611,
+  "generator_version": "2",
+  "definition_sha256": "6b70f7cb707c72d5ef2be9a8d1b67402343169fab24e379586c89b83b80410f1",
+  "implementation_sha256": "375bbae43046442dba4837ce5142b34a170e9a0151ea84a111a2814388d8b254",
+  "fault_injection": {
+    "kind": "overstated persisted cursor, not a process-crash test",
+    "actual_completed_before_injection": 48,
+    "stored_done": 1024,
+    "observed_rewound_done": 48
+  },
+  "generation_elapsed_seconds_including_restart": 166.33,
+  "elapsed_seconds": 187.271,
+  "probes": [
+    {
+      "above": "AIR",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3072,
+      "x": 8192,
+      "height": 79
+    },
+    {
+      "above": "AIR",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3060,
+      "x": 8085,
+      "height": 92
+    },
+    {
+      "above": "SHORT_GRASS",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3010,
+      "x": 8170,
+      "height": 79
+    },
+    {
+      "above": "AIR",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3066,
+      "x": 8175,
+      "height": 79
+    },
+    {
+      "above": "AIR",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3156,
+      "x": 8236,
+      "height": 79
+    },
+    {
+      "above": "SHORT_GRASS",
+      "biome": "CraftBiome{holder=Reference{ResourceKey[minecraft:worldgen/biome / minecraft:plains]=net.minecraft.world.level.biome.Biome@259afb68}}",
+      "ground": "GRASS_BLOCK",
+      "z": 3156,
+      "x": 8070,
+      "height": 109
+    }
+  ],
+  "fallen_trunk_probe": {
+    "block_data": "minecraft:dark_oak_log[axis=x]",
+    "z": 3062,
+    "y": 82,
+    "x": 8186
+  },
+  "saved_reference_chunks": 16384,
+  "saved_world_chunks": 22500,
+  "native_renderer_sha256": "a8347f9ce229a65eef1ae6a18b93c9a62bdf35aa9f1e077f70924bb317ef45d4",
+  "full_chunk_validation": {
+    "status": "passed",
+    "map_type": "saved surface block / biome terrain with height shading",
+    "bounds": [
+      7168,
+      2048,
+      9216,
+      4096
+    ],
+    "north": "negative Z",
+    "world_size": 2048,
+    "resolution": 512,
+    "blocks_per_pixel": 4.0,
+    "total_pixels": 262144,
+    "sampled_pixels": 262144,
+    "missing_pixels": 0,
+    "regions_read": 16,
+    "chunks_read": 16384,
+    "full_chunks": 16384,
+    "missing_chunks": 0,
+    "unavailable_chunks": 0,
+    "verify_all_chunks": true,
+    "expected_chunks": 16384,
+    "verified_chunks": 16384,
+    "incomplete_chunks": 0,
+    "status_counts": {
+      "minecraft:full": 16384
+    },
+    "elapsed_seconds": 5.624
+  },
+  "persistent_leaf_palette_states": [
+    {
+      "id": "minecraft:jungle_leaves",
+      "properties": {
+        "distance": "7",
+        "persistent": "true",
+        "waterlogged": "false"
+      }
+    }
+  ],
+  "world_bytes": 92592581,
+  "archive": {
+    "filename": "jurassic_archipelago-reference.tar.gz",
+    "kind": "native_dimension_fragment",
+    "bytes": 35994264,
+    "sha256": "21c83919be4fac520f7adfbacdf6340f5a4260eec6cb1f10e4ca8a8eb2b88d5f"
+  },
+  "isolated_save_archive": {
+    "filename": "jurassic_archipelago-isolated-save.tar.gz",
+    "kind": "complete_isolated_native_save",
+    "level_name": "fixture",
+    "bytes": 36453828,
+    "sha256": "2b97cdf726b2a5542b769b8c331dcbac0d6e51c9cdd6043c76308ac155c59bba"
+  },
+  "world": "jurassic_archipelago",
+  "profile": "classic_adventure",
+  "date": "2026-12-12",
+  "raw_report_sha256": "08b544749c592a43b4d4725fabf7a99c24a6dfa027fc8611f91733294bbbd40e",
+  "native_build_height": [
+    -64,
+    320
+  ],
+  "paused_checkpoint": {
+    "done": 48,
+    "total": 16384,
+    "active": false,
+    "inflight": false,
+    "bounds": [
+      448,
+      128,
+      575,
+      255
+    ],
+    "verified_prefix": 0,
+    "verify_target": 0
+  },
+  "restored_checkpoint": {
+    "done": 48,
+    "total": 16384,
+    "active": false,
+    "inflight": false,
+    "bounds": [
+      448,
+      128,
+      575,
+      255
+    ],
+    "verified_prefix": 0,
+    "verify_target": 0
+  },
+  "generation": {
+    "max_heap": "3G",
+    "batch": 16,
+    "chunks_per_second_including_restart": 98.503,
+    "sample_filter": "active, in-flight jobs during reference generation and recovery",
+    "rss_kib": {
+      "n": 52,
+      "minimum": 1106848,
+      "median": 1180240.0,
+      "maximum": 1385392
+    },
+    "mspt": {
+      "n": 52,
+      "minimum": 1.18235207,
+      "median": 1.6097541243069307,
+      "maximum": 32.099609375
+    },
+    "tps_one_minute": {
+      "n": 52,
+      "minimum": 19.95497760447251,
+      "median": 20.000246902423285,
+      "maximum": 20.078258304576448
+    },
+    "loaded_chunks": {
+      "n": 52,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 16
+    },
+    "entities": {
+      "n": 52,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 0
+    }
+  },
+  "linear_planning_estimate": {
+    "chunks": 4194304,
+    "hours": 11.83,
+    "GiB": 22.08,
+    "limitations": "Scales a bounded inland sample including restart time and partial boundary chunks. Ocean, buildings, lighting, traversal, population and concurrent tasks affect actual cost."
+  }
+}

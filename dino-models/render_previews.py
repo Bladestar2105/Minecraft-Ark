@@ -66,6 +66,7 @@ def model_svg(model,design,box,view='perspective',animation='idle',time=0,ground
     for c in model['elements']:
         pts=poses[c['uuid']]
         for side,inds in FACES.items():
+            if c['faces'][side]['texture'] is None:continue
             face=[pts[i] for i in inds];a=[face[1][i]-face[0][i] for i in range(3)];b=[face[2][i]-face[0][i] for i in range(3)]
             normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];length=math.sqrt(sum(v*v for v in normal));normal=[v/length for v in normal]
             if sum(a*b for a,b in zip(normal,camera))<1e-8:continue
@@ -113,9 +114,33 @@ def text(value,x,y,size=18,color='#dcebd8',weight='normal'):
 def save(name,content,width,height):
     path=OUT/(name+'.svg');path.write_text(svg(content,width,height));subprocess.run(['rtk','proxy','rsvg-convert','-o',str(path.with_suffix('.png')),str(path)],check=True,capture_output=True)
 
+def head_model(model):
+    head=next(group['uuid'] for group in model['groups'] if group['name']=='head')
+    def descendants(node,inside=False):
+        if isinstance(node,str):
+            if inside:yield node
+        else:
+            for child in node['children']:yield from descendants(child,inside or node['uuid']==head)
+    shapes=set(descendants(model['outliner'][0]))
+    return dict(model,elements=[cube for cube in model['elements'] if cube['uuid'] in shapes and cube['type']=='cube'])
+
+def gallimimus_gallery():
+    folder=ROOT/'models/ark_gallimimus'
+    model=json.loads((folder/'ark_gallimimus.bbmodel').read_text())
+    design=json.loads((folder/'design.json').read_text())
+    content=text('Gallimimus / Grasen und Herdenlauf',40,55,31,weight='bold')
+    content+=text('Tatsächliches Quellmodell und Animationen · keine Minecraft-Clientbilder',40,90,18,'#9dbbb4')
+    for index,(label,clip,time) in enumerate([('Ruhe','idle',0),('Grasen','graze',1),('Fluchtlauf','run',.3)]):
+        x=25+index*590
+        content+=text(label,x+20,150,24,weight='bold')
+        content+=model_svg(model,design,(x+20,180,530,430),view='side',animation=clip,time=time)
+    content+=text(str(design['cubes'])+' Würfel · '+str(design['bones'])+' Knochen · eigene zahnlose Anatomie',45,675,18)
+    save('gallimimus-poses',content,1800,720)
+
 def main():
+    gallimimus_gallery()
     models=[]
-    for dirname in ['ark_trex','ark_triceratops','ark_stegosaurus','ark_brachiosaurus','ark_velociraptor','ark_pteranodon','ark_dilophosaurus','ark_mosasaurus']:
+    for dirname in ['ark_trex','ark_triceratops','ark_stegosaurus','ark_brachiosaurus','ark_velociraptor','ark_pteranodon','ark_dilophosaurus','ark_mosasaurus','ark_gallimimus']:
         p=ROOT/'models'/dirname;m=json.loads((p/(dirname+'.bbmodel')).read_text());m['elements']=[e for e in m['elements'] if e['type']=='cube'];d=json.loads((p/'design.json').read_text());models.append((m,d))
         subtitle=d['description'].split(' · ')
         content=text('ARK / '+d['label'],55,65,32,weight='bold')+text(' · '.join(subtitle[:2]),55,99,17,'#9dbbb4')
@@ -125,7 +150,7 @@ def main():
         content+=text('Editierbare CC0-Entwürfe · '+animations+' · Java- und Bedrock-Quelldateien',55,791,15,'#85a69d')
         save(dirname,content,1200,830)
 
-    content=text('ARK / Dinosaurier und Mosasaurus',42,62,32,weight='bold')+text('Acht CC0-Modelle · echte Geometrie, Hauttexturen und Angriffe',42,94,16,'#9dbbb4')
+    content=text('ARK / Dinosaurier und Mosasaurus',42,62,32,weight='bold')+text('Neun CC0-Modelle · echte Geometrie, Hauttexturen und Angriffe',42,94,16,'#9dbbb4')
     for i,(m,d) in enumerate(models):
         col,row=i%3,i//3;x=28+col*488;y=125+row*450
         content+=f'<rect x="{x}" y="{y}" width="472" height="432" rx="18" fill="#183034" stroke="#2c4749"/>'
@@ -136,47 +161,46 @@ def main():
         content+=text(special,x+22,y+411,13,'#80a79d')
     content+=text('Lokale Modellvorschau · echte PNG-UVs und Tiefentest · PS5-Darstellung noch nicht geprüft',42,1514,15,'#8bada3')
     save('dinosaurier-uebersicht',content,1500,1550)
-    content=text('Alle acht / Ruhe und Angriff',40,55,33,weight='bold')+text('Tatsächliche Geometrie, Texturen und Knochenposen · Modellansichten, keine Konsolen-Screenshots',40,92,17,'#9dbbb4')
-    moments={'ark_trex':.16,'ark_velociraptor':.16,'ark_dilophosaurus':.16,'ark_triceratops':.34,'ark_stegosaurus':.34,'ark_brachiosaurus':.25,'ark_pteranodon':.34,'ark_mosasaurus':.2}
+    content=text('Alle neun / Ruhe und Angriff',40,55,33,weight='bold')+text('Tatsächliche Geometrie, Texturen und Knochenposen · Modellansichten, keine Konsolen-Screenshots',40,92,17,'#9dbbb4')
+    moments={'ark_trex':.16,'ark_velociraptor':.16,'ark_dilophosaurus':.16,'ark_triceratops':.34,'ark_stegosaurus':.34,'ark_brachiosaurus':.25,'ark_pteranodon':.34,'ark_mosasaurus':.2,'ark_gallimimus':.34}
     for i,(model,design) in enumerate(models):
         x=25+(i%2)*1000;y=125+(i//2)*535
         content+=f'<rect x="{x}" y="{y}" width="975" height="510" rx="18" fill="#183034" stroke="#2c4749"/>'
         content+=text(design['label'],x+22,y+38,27,weight='bold')+text('Ruhe',x+22,y+72,16,'#a7c2b4')+text('Angriff',x+510,y+72,16,'#a7c2b4')
         content+=model_svg(model,design,(x+20,y+100,455,380))
         content+=model_svg(model,design,(x+505,y+100,450,380),animation='attack',time=moments[design['name']],base_animation='idle')
-    save('dinosaurier-ruhe-angriff',content,2050,2300)
+    save('dinosaurier-ruhe-angriff',content,2050,2835)
     content=text('Zähne / tatsächliche offene Mäuler',40,55,32,weight='bold')+text('Elfenbeinfarbene Ober- und Unterreihen · Eckpunkte gegen feste Maulgeometrie geprüft',40,92,17,'#9dbbb4')
     for i,(model,design) in enumerate(models[:5]+[models[6]]):
         x=25+(i%3)*600;y=125+(i//3)*470
-        prefixes=('tooth_','gums_','jaw','lower_jaw','oral_cavity','mouth','skull','snout','muzzle','head','beak','eye_','pupil_','brow_','cheek_','nostril_','nasal_rise','nose_horn')
-        head=dict(model,elements=[cube for cube in model['elements'] if cube['name'].startswith(prefixes)])
+        head=head_model(model)
+        head['elements']=[cube for cube in head['elements'] if not cube['name'].startswith(('frill_','brow_horn','nose_horn','crest_'))]
         content+=f'<rect x="{x}" y="{y}" width="575" height="445" rx="18" fill="#183034" stroke="#2c4749"/>'
         content+=text(design['label'],x+20,y+38,24,weight='bold')+model_svg(head,design,(x+20,y+75,535,340),view='mouth',animation='attack',time=.16,base_animation='idle')
     content+=text('Pteranodon behält seinen zahnlosen Schnabel.',40,1110,18,'#9dbbb4')
     save('zaehne-mauldetails',content,1850,1150)
     trice,trice_design=models[1]
-    head=dict(trice,elements=[c for c in trice['elements'] if c['name'].startswith(('head','snout','beak','eye_','pupil_','frill_','brow_horn','nose_horn','jaw','lower_jaw','tooth_','gums_','oral_cavity'))])
-    content=text('Triceratops / drei deutliche Hörner',40,55,32,weight='bold')+text('Zwei unveränderte Stirnhörner · größeres zentrales Nasenhorn · tatsächliche Quellgeometrie',40,92,17,'#9dbbb4')
-    for i,(view,label) in enumerate([('front','Vorne: drei getrennte Hornspitzen'),('side','Seite: Nasenhorn vor der Stirn')]):
+    head=head_model(trice)
+    content=text('Triceratops / drei Hörner',40,55,32,weight='bold')+text('Zwei gebogene Brauenhörner überragen das kürzere Nasenhorn.',40,92,17,'#9dbbb4')
+    for i,(view,label) in enumerate([('front','Hornspitzen von vorn'),('side','Hornbögen im Profil')]):
         x=25+i*750
         content+=f'<rect x="{x}" y="125" width="725" height="550" rx="18" fill="#183034" stroke="#2c4749"/>'
         content+=text(label,x+20,165,24,weight='bold')+model_svg(head,trice_design,(x+30,200,665,430),view=view)
     save('triceratops-drei-hoerner',content,1550,725)
     trex,design=models[0]
-    foot_model=dict(trex,elements=[c for c in trex['elements'] if c['name'].startswith(('shin_','raised_heel_','toe_','claw_','toe_claw_'))])
+    foot_model=dict(trex,elements=[c for c in trex['elements'] if c['name'].startswith(('calf_','shin_','raised_heel_','toe_','claw_','toe_claw_'))])
     right_foot=dict(trex,elements=[c for c in foot_model['elements'] if '_right' in c['name']])
     content=text('T-Rex / Füße mit gebogenen Krallen',45,61,31,weight='bold')+text('Drei gespreizte Einzelzehen · angehobene Ferse · große Elfenbeinkrallen',45,98,17,'#9dbbb4')
     for x,label,model,view in [(25,'Vorne',foot_model,'front'),(620,'Seite',right_foot,'side')]:
         content+=f'<rect x="{x}" y="130" width="555" height="430" rx="18" fill="#183034" stroke="#2c4749"/>'
         content+=text(label,x+24,169,22,weight='bold')+model_svg(model,design,(x+35,205,485,315),view)
-    content+=text('Modell-Detail zur Ansicht · keine blockigen Schuhe',45,605,17)
     save('trex-fuesse-vorne-seite',content,1200,650)
     hands=dict(trex,elements=[c for c in trex['elements'] if c['name'].startswith(('tiny_arm_','hand_'))])
     content=text('T-Rex / zwei Fingerkrallen pro Hand',45,61,31,weight='bold')+text('Tatsächliche Quellgeometrie und UV-Texturen · vergrößerte Detailansicht',45,98,17,'#9dbbb4')
     content+=model_svg(hands,design,(80,145,1040,440))
     save('trex-haende-krallen',content,1200,650)
     brachio,brachio_design=models[3]
-    content=text('Brachiosaurus / Schwanz bis zum Boden',45,61,31,weight='bold')+text('Seitenansicht · gestrichelt: Bodenhöhe y=0 · unveränderte Rücken- und Fußhöhe',45,98,17,'#9dbbb4')
+    content=text('Brachiosaurus / Schwanz bis zum Boden',45,61,31,weight='bold')+text('Die gestrichelte Linie markiert den Boden unter Füßen und Schwanzspitze.',45,98,17,'#9dbbb4')
     content+=model_svg(brachio,brachio_design,(80,145,1040,490),view='side',ground=True)
     save('brachiosaurus-schwanz-boden',content,1200,700)
     ptera,ptera_design=models[5]
@@ -187,7 +211,7 @@ def main():
         content+=text(label,x+20,y+35,23,weight='bold')+model_svg(ptera,ptera_design,(x+25,y+65,675,350),animation=animation,time=time)
     save('pteranodon-boden-flug',content,1550,1080)
     dilo,dilo_design=models[6]
-    content=text('Dilophosaurus / Faltkragen und Angriff',40,55,31,weight='bold')+text('Originaler JP-inspirierter Entwurf · animierte Quellgeometrie · keine PS5-Aufnahme',40,90,17,'#9dbbb4')
+    content=text('Dilophosaurus / Faltkragen und Angriff',40,55,31,weight='bold')+text('Beim Spucken entfalten sich die gelben Halsfächer mit dunkler Zeichnung und rotem Rand.',40,90,17,'#9dbbb4')
     for i,(animation,time,label) in enumerate([('idle',0,'Ruhe: Halsfächer gefaltet'),('spit',.4,'Spucken: Halsfächer geöffnet'),('attack',.34,'Biss und Krallenhieb')]):
         x=25+i*590
         content+=f'<rect x="{x}" y="125" width="565" height="550" rx="18" fill="#183034" stroke="#2c4749"/>'
@@ -241,6 +265,6 @@ def main():
             comparison+=model_svg(old,design,(60,top+50,800,235))+model_svg(model,design,(940,top+50,800,235))
         comparison+=text('Gleiche orthografische Ansicht · Quellgeometrie mit echten UV-Texturen · kein Minecraft-/PS5-Screenshot',40,2045,18,'#9dbbb4')
         save(str(ROOT.parent/'output/dino-visual-quality-20261108/before-after'),comparison,1800,2080)
-    print('Rendered eight models, combat overview, aquatic scale comparison, rider clearance and species details')
+    print('Rendered nine models, combat overview, aquatic scale comparison, rider clearance and species details')
 
 if __name__=="__main__":main()

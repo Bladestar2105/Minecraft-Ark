@@ -1,0 +1,421 @@
+{
+  "binding": {
+    "world_uuid": "c9e900ca-5f61-4999-854a-0c03555281f5",
+    "seed": 19930611,
+    "generator_version": "4",
+    "definition_sha256": "451ba25bb8c3edd7e67075e13beb029630cfc2b1893b943456ce1aff0868590d",
+    "implementation_sha256": "2c6fd68344bb7a5c89390f1d994c99a6bef0fbf69c859013acdb75749c8a4006"
+  },
+  "grade": 83,
+  "model": {
+    "sign_plane_air": 75,
+    "exact_states": 1456,
+    "required_states": 1456,
+    "mismatch_by_type": {},
+    "lit_campfires": 8,
+    "surface": {
+      "gravel": 147,
+      "coarse_dirt": 60
+    },
+    "portal_clear": 1755,
+    "portal_required": 1755
+  },
+  "road": {
+    "required": 686,
+    "two_air_blocks_clear": 686,
+    "min_height": 82,
+    "max_height": 91,
+    "max_step": 1,
+    "gate_axis_3_wide": 81
+  },
+  "renderer_payload": {
+    "jar_sha256": "45ca2f3978424caa79d3dabac7e5363ae91491414004fbaa6ec8e4eefc317c83",
+    "states": 1456,
+    "correct_tiles": 56,
+    "verified_pixels": 917504
+  },
+  "sign": {
+    "frames": 56,
+    "exact_positions": 56,
+    "properties_ok": 56,
+    "distinct_uuids": 56,
+    "map_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "position_digest": "697775e94e437b08f86809200fa1d081f784c583fb1506831fe61ac034a155ca",
+    "native_correct_tiles": 0,
+    "native_verified_pixels": 0,
+    "renderer_blank_maps": 56,
+    "client_sessions": 2,
+    "client_correct_tiles": 56,
+    "client_verified_pixels": 917504
+  },
+  "ok": true,
+  "failures": 0,
+  "examples": [],
+  "survival_walk": {
+    "description": "Seven continuous legs from the forecourt through the gate and back to the south approach. Horizontal distance sampled on the Java server.",
+    "auto_jump_enabled": true,
+    "segments": [
+      {
+        "start": [
+          8200.5,
+          92.0,
+          4925.5
+        ],
+        "end": [
+          8200.5,
+          91.0,
+          4900.253
+        ],
+        "distance_xz": 25.247,
+        "samples": 21,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8200.5,
+          91.0,
+          4900.253
+        ],
+        "end": [
+          8180.517,
+          84.0,
+          4710.782
+        ],
+        "distance_xz": 190.522,
+        "samples": 171,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8180.517,
+          84.0,
+          4710.782
+        ],
+        "end": [
+          8150.559,
+          83.0,
+          4550.812
+        ],
+        "distance_xz": 162.751,
+        "samples": 146,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8150.559,
+          83.0,
+          4550.812
+        ],
+        "end": [
+          8050.404,
+          84.0,
+          4470.409
+        ],
+        "distance_xz": 128.601,
+        "samples": 109,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8050.404,
+          84.0,
+          4470.409
+        ],
+        "end": [
+          8000.6,
+          84.0,
+          4340.73
+        ],
+        "distance_xz": 138.929,
+        "samples": 113,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8000.6,
+          84.0,
+          4340.73
+        ],
+        "end": [
+          8000.501,
+          84.0,
+          4261.298
+        ],
+        "distance_xz": 79.432,
+        "samples": 89,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      },
+      {
+        "start": [
+          8000.501,
+          84.0,
+          4261.298
+        ],
+        "end": [
+          8000.501,
+          84.0,
+          4340.299
+        ],
+        "distance_xz": 79.001,
+        "samples": 92,
+        "manual_jumps": 0,
+        "remaining_health": 20
+      }
+    ],
+    "total_distance_xz": 804.5
+  },
+  "visual_checks": {
+    "description": "Camera data and checksums from actual client screenshots, including the seven district overviews. No physical console was tested.",
+    "client": "Minecraft Java 26.3",
+    "server": "Paper 26.3 build 273",
+    "profile": "classic_adventure",
+    "server_view_distance": 10,
+    "server_simulation_distance": 7,
+    "client_options_after_exit": "renderDistance:16, simulationDistance:12",
+    "views": [
+      {
+        "landmark": "nublar_main_gate",
+        "session": "c9e900ca-5f61-4999-854a-0c03555281f5",
+        "cycle": 1,
+        "camera": "front",
+        "x_y_z_yaw_pitch": [
+          8000.5,
+          85.0,
+          4331.5,
+          -180.0,
+          -16.0
+        ],
+        "game_time": "Timeline minecraft:day is at 1500 tick(s)",
+        "png_sha256": "d2a7d93ae11058ddf52435c924f43085e0660758b10397f17bb3fdbc95e3d8b7"
+      },
+      {
+        "landmark": "nublar_theatre",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "genetikkino",
+        "x_y_z_yaw_pitch": [
+          8130.5,
+          92.0,
+          4983.5,
+          -180.0,
+          -9.0
+        ],
+        "game_time": "Timeline minecraft:day is at 3100 tick(s)",
+        "png_sha256": "2425b805ce05ece50da28e5a39c9e3e726a2793a60476a0e5ce16ebdd0f7f2bb"
+      },
+      {
+        "landmark": "nublar_dining",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "restaurant",
+        "x_y_z_yaw_pitch": [
+          8270.5,
+          92.0,
+          4984.5,
+          -180.0,
+          -6.0
+        ],
+        "game_time": "Timeline minecraft:day is at 3400 tick(s)",
+        "png_sha256": "de5382b61e32d335347ac34001479cde0819426c5d1b9f14d686296d33f28d82"
+      },
+      {
+        "landmark": "nublar_perimeter",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort1_nord",
+        "x_y_z_yaw_pitch": [
+          9235.5,
+          130.0,
+          3443.5,
+          -180.0,
+          24.2
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "3e1eedc719495e5e175173fa7506363c26aeefdd59d8d340232937e7721044a3"
+      },
+      {
+        "landmark": "sorna_high_hide",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort2_nord",
+        "x_y_z_yaw_pitch": [
+          -5764.5,
+          119.0,
+          -5756.5,
+          -180.0,
+          24.2
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "959363d90721c46fff69a55c324008aedb1fd7e622887e64cdc24c0ea652e825"
+      },
+      {
+        "landmark": "sorna_refuge",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort3_nord",
+        "x_y_z_yaw_pitch": [
+          -10731.5,
+          132.0,
+          -6792.5,
+          -180.0,
+          24.2
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "b57ac8bb8325483f3d6cfef51039706c96846acbd725f20c33e4743716ae240d"
+      },
+      {
+        "landmark": "matanceros_resort",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort4_nord",
+        "x_y_z_yaw_pitch": [
+          -10074.5,
+          184.0,
+          9277.5,
+          -180.0,
+          26.01
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "aec768894c1c67813bfac462cfc20cba8b0901ef8a241201a417406f1abb6591"
+      },
+      {
+        "landmark": "pena_evacuation",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort5_panorama",
+        "x_y_z_yaw_pitch": [
+          2605.5,
+          315.0,
+          3620.5,
+          -164.876,
+          33.44
+        ],
+        "game_time": "Timeline minecraft:day is at 2600 tick(s)",
+        "png_sha256": "a319feda87cea7b5adadb06ec67787f2c705f4be7eca09da4dee4f040186e5fd"
+      },
+      {
+        "landmark": "tacano_sanctuary",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort6_nord",
+        "x_y_z_yaw_pitch": [
+          905.5,
+          124.0,
+          -7990.5,
+          -180.0,
+          26.01
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "4ba58d2cd73fd71710d523cb2e431c15e6a4a3a4e2df46ee4ee38e395db4162c"
+      },
+      {
+        "landmark": "muerta_research",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "ort7_panorama",
+        "x_y_z_yaw_pitch": [
+          -4144.5,
+          160.0,
+          10720.5,
+          -164.876,
+          33.44
+        ],
+        "game_time": "Timeline minecraft:day is at 2600 tick(s)",
+        "png_sha256": "0785ce986146e4854cac79900c0b1784f7be07edae873ccbbeec989b8429d1c1"
+      },
+      {
+        "landmark": "matanceros_resort",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "unterwasser",
+        "x_y_z_yaw_pitch": [
+          -10045.5,
+          139.0,
+          9176.5,
+          -90.0,
+          2.0
+        ],
+        "game_time": "Timeline minecraft:day is at 3200 tick(s)",
+        "png_sha256": "be017a2d8e2b43b8f78bdedbefb81117cb37be46aee6a6d3b8da049105c11a94"
+      },
+      {
+        "landmark": "muerta_research",
+        "session": "d4de72d2-a976-4de0-aaab-df3582f0fa73",
+        "cycle": 1,
+        "camera": "laden",
+        "x_y_z_yaw_pitch": [
+          -4167.5,
+          107.0,
+          10679.5,
+          0.0,
+          0.0
+        ],
+        "game_time": "Timeline minecraft:day is at 2800 tick(s)",
+        "png_sha256": "b11e9eeda79782bd95ef24f1d595eda60d0f434c81bb52869b5790bc55e93b80"
+      }
+    ]
+  }
+}

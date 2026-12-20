@@ -1,0 +1,538 @@
+{
+  "format": 1,
+  "world": "jurassic_archipelago",
+  "seed": 19930611,
+  "profile": "classic_adventure",
+  "generator_version": "5",
+  "definition_sha256": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+  "border": {
+    "center": [
+      0,
+      0
+    ],
+    "size": 32768
+  },
+  "implementation_sha256": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
+  "full_square_chunks": 4194304,
+  "generated_regions": [
+    {
+      "id": "nublar_reference",
+      "bounds": {
+        "min_x": 7168,
+        "min_z": 2048,
+        "max_x": 9215,
+        "max_z": 4095
+      },
+      "full_chunks": 16384,
+      "validation": "native_saved_full_chunks",
+      "accepted": false
+    }
+  ],
+  "accepted_regions": [],
+  "islands": [
+    {
+      "id": "sorna",
+      "status": "partially_generated"
+    },
+    {
+      "id": "nublar",
+      "status": "partially_generated"
+    },
+    {
+      "id": "matanceros",
+      "status": "partially_generated"
+    },
+    {
+      "id": "muerta",
+      "status": "partially_generated"
+    },
+    {
+      "id": "tacano",
+      "status": "partially_generated"
+    },
+    {
+      "id": "pena",
+      "status": "partially_generated"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "nublar_gallimimus",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_arrival_falls",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_brachiosaurus",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_main_gate",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_tour_road",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_visitor_center",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_kitchen",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_control_room",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_lab_hatchery",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_dining",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_theatre",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_rex_breakout",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_raptor_pen",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_triceratops",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_maintenance",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_nedry_route",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_east_dock",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_coastal_landing",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_herbivore_country",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_wet_forest",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_trailer_camp",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_collection_camp",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_rex_family",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_tall_grass",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_worker_village",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_forest_falls",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_airstrip",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_crash_route",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_ingen_lab",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_raptor_nests",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_aviary",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_river_route",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_river_dock",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_river_crane",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_rescue_beach",
+      "status": "generated"
+    },
+    {
+      "id": "matanceros_bay",
+      "status": "generated"
+    },
+    {
+      "id": "muerta_mangrove_station",
+      "status": "generated"
+    },
+    {
+      "id": "tacano_basin_trail",
+      "status": "generated"
+    },
+    {
+      "id": "pena_cliff_landing",
+      "status": "generated"
+    },
+    {
+      "id": "nublar_perimeter",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_high_hide",
+      "status": "generated"
+    },
+    {
+      "id": "sorna_refuge",
+      "status": "generated"
+    },
+    {
+      "id": "matanceros_resort",
+      "status": "generated"
+    },
+    {
+      "id": "pena_evacuation",
+      "status": "generated"
+    },
+    {
+      "id": "tacano_sanctuary",
+      "status": "generated"
+    },
+    {
+      "id": "muerta_research",
+      "status": "generated"
+    }
+  ],
+  "previous_world_release": "world-2026-11-06",
+  "acceptance": "pending",
+  "artifacts": [
+    {
+      "filename": "jurassic_archipelago-isolated-save.tar.gz",
+      "kind": "complete_isolated_native_save",
+      "level_name": "fixture",
+      "bytes": 36712005,
+      "sha256": "53915df3b6322257c626ab97257794f9ebb8d9d535e29d132a5107b864a44aa1"
+    },
+    {
+      "filename": "jurassic_archipelago-reference.tar.gz",
+      "kind": "native_dimension_fragment",
+      "bytes": 36205904,
+      "sha256": "98650465ea1fab1645676344f93efd665ddd05d10f69ccede69223e1a00237b2"
+    },
+    {
+      "filename": "jurassic_archipelago-survey-isolated-save.tar.gz",
+      "bytes": 97652800,
+      "sha256": "a81417511c1d7b2294b70ea4463e0de9c8ee8aed596ed8893356c96af9b5b21c",
+      "level_name": "fixture",
+      "kind": "survey_isolated_native_save"
+    }
+  ],
+  "native_plugin_sha256": "5917f2e1b12a119e298d64a6eb52441dd63aaf05c609dc9ff4906bc25bfc3e76",
+  "limitations": [
+    "The Nublar reference and all catalogue rectangles have FULL chunks. Unvisited areas between them generate on demand.",
+    "Block samples confirm selected features. Complete routes, interiors and whole islands still require gameplay review.",
+    "Atlas and panel show partial saved terrain. Transparent pixels indicate missing samples.",
+    "Film likeness, gameplay and device acceptance remain pending.",
+    "Dynamic dinosaur encounters are not baked into the terrain archive."
+  ],
+  "world_uuid": "5aa86549-7ffc-4bfd-b103-4eb36ca50be3",
+  "survey": {
+    "bounds_format": "inclusive chunk coordinates [minX,minZ,maxX,maxZ]",
+    "imported_reference_bounds": [
+      448,
+      128,
+      575,
+      255
+    ],
+    "completed_area_jobs": [
+      [
+        398,
+        90,
+        414,
+        109
+      ],
+      [
+        556,
+        250,
+        593,
+        275
+      ],
+      [
+        498,
+        266,
+        501,
+        271
+      ],
+      [
+        499,
+        270,
+        513,
+        307
+      ],
+      [
+        506,
+        306,
+        518,
+        317
+      ],
+      [
+        574,
+        173,
+        588,
+        188
+      ],
+      [
+        484,
+        335,
+        490,
+        340
+      ],
+      [
+        584,
+        326,
+        615,
+        348
+      ],
+      [
+        501,
+        364,
+        511,
+        373
+      ],
+      [
+        580,
+        389,
+        606,
+        410
+      ],
+      [
+        725,
+        402,
+        736,
+        410
+      ],
+      [
+        -389,
+        -44,
+        -362,
+        -23
+      ],
+      [
+        -669,
+        -244,
+        -582,
+        -194
+      ],
+      [
+        -538,
+        -497,
+        -463,
+        -441
+      ],
+      [
+        -289,
+        -412,
+        -275,
+        -401
+      ],
+      [
+        -416,
+        -289,
+        -397,
+        -274
+      ],
+      [
+        -302,
+        -547,
+        -261,
+        -516
+      ],
+      [
+        -347,
+        -268,
+        -279,
+        -233
+      ],
+      [
+        -296,
+        -168,
+        -268,
+        -145
+      ],
+      [
+        -448,
+        -419,
+        -428,
+        -394
+      ],
+      [
+        -723,
+        -396,
+        -713,
+        -355
+      ],
+      [
+        -701,
+        -406,
+        -675,
+        -394
+      ],
+      [
+        -659,
+        -475,
+        -642,
+        -462
+      ],
+      [
+        -627,
+        -495,
+        -611,
+        -481
+      ],
+      [
+        -704,
+        -593,
+        -672,
+        -570
+      ],
+      [
+        -559,
+        -648,
+        -530,
+        -633
+      ],
+      [
+        -644,
+        -637,
+        -557,
+        -620
+      ],
+      [
+        -535,
+        -647,
+        -528,
+        -641
+      ],
+      [
+        -559,
+        -635,
+        -554,
+        -628
+      ],
+      [
+        -852,
+        -297,
+        -832,
+        -266
+      ],
+      [
+        -654,
+        550,
+        -635,
+        562
+      ],
+      [
+        -249,
+        671,
+        -240,
+        678
+      ],
+      [
+        75,
+        -511,
+        86,
+        -502
+      ],
+      [
+        146,
+        228,
+        153,
+        234
+      ],
+      [
+        574,
+        209,
+        580,
+        214
+      ],
+      [
+        -364,
+        -366,
+        -358,
+        -361
+      ],
+      [
+        -674,
+        -431,
+        -668,
+        -426
+      ],
+      [
+        -635,
+        572,
+        -626,
+        579
+      ],
+      [
+        159,
+        218,
+        168,
+        225
+      ],
+      [
+        52,
+        -508,
+        61,
+        -501
+      ],
+      [
+        -263,
+        662,
+        -254,
+        669
+      ]
+    ],
+    "unique_survey_chunks": 29204,
+    "verified_unique_full_chunks": 40936,
+    "verified_anchors": 46,
+    "verified_footprints": 46
+  }
+}

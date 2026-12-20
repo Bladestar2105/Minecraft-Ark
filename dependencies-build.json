@@ -1,8 +1,8 @@
 [
   {
-    "name": "paper-api-26.3.build.236-stable.jar",
-    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.236-stable/paper-api-26.3.build.236-stable.jar",
-    "sha256": "018711f361a950cd8f07a132b71e6a170632a919c2666421084745aaa8eed167"
+    "name": "paper-api-26.3.build.277-stable.jar",
+    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.277-stable/paper-api-26.3.build.277-stable.jar",
+    "sha256": "22b7a285faddef87baf2c26f5b309973181a1e7823553c1c2dbcd2711e300cce"
   },
   {
     "name": "adventure-api-5.2.0.jar",
@@ -80,25 +80,35 @@
     "sha256": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e"
   },
   {
-    "name": "packetevents-spigot-2.14.0.jar",
-    "url": "https://github.com/retrooper/packetevents/releases/download/v2.14.0/packetevents-spigot-2.14.0.jar",
-    "sha256": "060087c58ec268eae7dd0eb1f17ac3bea1eaadda1693414141ff64e506091bd7"
+    "name": "packetevents-spigot-2.15.1.jar",
+    "url": "https://github.com/retrooper/packetevents/releases/download/v2.15.1/packetevents-spigot-2.15.1.jar",
+    "sha256": "7574f06ce5bbe2fc6c342c220465eeba4bae95b1aa9765d7ae2c636f370ddd53"
   },
   {
     "project": "skinsrestorer",
-    "name": "SkinsRestorer-15.12.6.jar",
-    "version": "15.12.6",
-    "url": "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.6/SkinsRestorer.jar",
-    "sha256": "a85b4a370f988741c9a38f4d0498262edacbf3220314790ac1c127461996359c"
+    "name": "SkinsRestorer-15.12.7.jar",
+    "version": "15.12.7",
+    "url": "https://github.com/SkinsRestorer/SkinsRestorer/releases/download/15.12.7/SkinsRestorer.jar",
+    "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3"
   },
   {
-    "name": "bettermodel-3.6.0-paper.jar",
-    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.6.0/bettermodel-3.6.0-paper.jar",
-    "sha256": "66b2acc679ffcb81d9d7de686092d3e1daa38dc154da4cdaa9aaabc048a06aba"
+    "name": "bettermodel-3.8.0-paper.jar",
+    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.8.0/bettermodel-3.8.0-paper.jar",
+    "sha256": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3"
   },
   {
-    "name": "geyser-spigot-2.12.1-b1298.jar",
-    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1298/downloads/spigot",
-    "sha256": "4e5740267f8f7e1c0b5d56213e047cfdba57a93c322ace63c05286a5d486c66c"
+    "name": "geyser-spigot-2.12.2-b1333.jar",
+    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/spigot",
+    "sha256": "619df9192645e3a79f4f5444495f3feb8800224085c101e1f423e7ee7ce30dc7"
+  },
+  {
+    "name": "worldedit-bukkit-7.4.6.jar",
+    "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar",
+    "sha256": "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91"
+  },
+  {
+    "name": "worldguard-bukkit-7.0.21-api.jar",
+    "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
+    "sha256": "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9"
   }
 ]

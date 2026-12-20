@@ -7,7 +7,7 @@ import java.util.zip.*;
 
 /** Rebuild the pinned bridge with exactly the accompanying two-line source fix; Java25, no dependencies. */
 public final class GeyserModelEngineTaskPublicationFix {
-    private static final String INPUT_SHA="ce4295d05517c6bcdc1d5bc0c6e51b2daf4d07a45bc834e239c1d6019df035cc";
+    private static final String INPUT_SHA="3526a2a20a708f3daef563aea5667e96e0c469b31e55128af52778fd87aff621";
     private static final String ROOT="re/imc/geysermodelengine/managers/model/";
     private static final ClassDesc DATA=ClassDesc.of("re.imc.geysermodelengine.managers.model.entity.BetterModelEntityData");
     private static final ClassDesc TASK=ClassDesc.of("re.imc.geysermodelengine.managers.model.taskshandler.BetterModelTaskHandler");

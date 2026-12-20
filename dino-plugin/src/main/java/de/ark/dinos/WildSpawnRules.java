@@ -4,12 +4,29 @@ import java.util.Locale;
 
 /** Bounded population policy; world/claim/block access stays in the Bukkit controller. */
 final class WildSpawnRules {
+    private static final String ISLANDS = "jurassic_archipelago";
+
     static int limit(int players, int perPlayer, int hardLimit) {
         return (int) Math.min(Math.max(0, hardLimit), Math.max(0L, players) * Math.max(0L, perPlayer));
     }
 
     static boolean permits(int population, int limit, int nearby, int nearbyLimit) {
         return population >= 0 && population < limit && nearby >= 0 && nearby < nearbyLimit;
+    }
+
+    // Cover ArkJurassic's meadow landing, tour bays and visitor center, with room for large models.
+    static boolean sheltered(String world, int x, int z) {
+        return ISLANDS.equals(world) && (Math.abs(x - 8192) <= 36 && Math.abs(z - 3072) <= 36
+                || Math.abs(x - 8200) <= 80 && z >= 4889 && z <= 5076);
+    }
+
+    static String species(String world, String biome, int draw) {
+        if (ISLANDS.equals(world) && biome != null && (biome.contains("plains") || biome.contains("savanna"))) {
+            int roll = Math.floorMod(draw, 100);
+            // Spread the remaining 35 draws over the full land mix, including the low rolls.
+            return roll < 65 ? "gallimimus" : species(biome, (roll - 65) * 100 / 35);
+        }
+        return species(biome, draw);
     }
 
     static String species(String biome, int draw) {

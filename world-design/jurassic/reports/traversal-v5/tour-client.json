@@ -1,0 +1,788 @@
+{
+  "scope": "Local Paper 26.3 build 277 on loopback. One rendered Java 26.3 client, eight additional protocol clients. Eight seated at departure and one disconnect during boarding. Survival on Peaceful. No teleport during the ride. No Bedrock or physical console.",
+  "generator": "5",
+  "sha256": "a4f9551ca187a68718eb3aa9de5ebd203e2789ccc8232c4dd2edfd37d9af8c74",
+  "definition": "dd41fc3f41bba9637dd775cef52581044e1ab63932b4dc2cc7228165439d088d",
+  "implementation": "d03a75c5e54c8eab2a694e1ea3846742e3a23854cf5031a793aee3ff802dc091",
+  "server_view": 6,
+  "server_simulation": 4,
+  "parked": {
+    "boarding_ticks": 0,
+    "active": false,
+    "blocks": 0.0,
+    "length": 7420.257974649816,
+    "riders": 0,
+    "seats": [
+      0,
+      0
+    ],
+    "state": "parked",
+    "parts": 204,
+    "cars": 2
+  },
+  "boarding": {
+    "party_full": [
+      4,
+      4
+    ],
+    "party_individual_exit": [
+      3,
+      4
+    ],
+    "party_reboard": [
+      4,
+      4
+    ],
+    "party_disconnect": [
+      3,
+      4
+    ],
+    "party_replacement": [
+      4,
+      4
+    ]
+  },
+  "rejected": [
+    "Wagen 04 ist voll.",
+    "Wagen 05 ist voll."
+  ],
+  "distinct_mounts": 8,
+  "capacity_samples": 1513,
+  "capacity_deviations": [],
+  "distance_last_sample": 7420.248,
+  "min_health": 20.0,
+  "moving_duration_seconds": 490.64,
+  "gates": [
+    {
+      "direction": "north",
+      "car": "car04",
+      "sampled_rider_xyz": [
+        8001.01,
+        84.74,
+        4301.743
+      ],
+      "occupied": [
+        4,
+        4
+      ],
+      "chainage": 665.421
+    },
+    {
+      "direction": "north",
+      "car": "car05",
+      "sampled_rider_xyz": [
+        7999.99,
+        84.74,
+        4300.673
+      ],
+      "occupied": [
+        4,
+        4
+      ],
+      "chainage": 676.491
+    },
+    {
+      "direction": "south",
+      "car": "car04",
+      "sampled_rider_xyz": [
+        7999.99,
+        84.74,
+        4299.05
+      ],
+      "occupied": [
+        4,
+        4
+      ],
+      "chainage": 6741.104
+    },
+    {
+      "direction": "south",
+      "car": "car05",
+      "sampled_rider_xyz": [
+        8001.01,
+        84.74,
+        4300.39
+      ],
+      "occupied": [
+        4,
+        4
+      ],
+      "chainage": 6752.444
+    }
+  ],
+  "client_samples": 4763,
+  "nearby_block_displays_within_4_blocks": {
+    "100": 4763
+  },
+  "nearby_block_displays_within_14_blocks": {
+    "200": 4758,
+    "100": 5
+  },
+  "display_measurement": "Non-mount BlockDisplays in the client rendering list within the indicated 3D radius from the front passenger. A steep grade can put the trailing body origin beyond 14 blocks. Counts do not measure occlusion.",
+  "client_fps": {
+    "min": 27,
+    "median": 30,
+    "p95": 30,
+    "max": 30
+  },
+  "server_samples": 1561,
+  "server_mspt": {
+    "min": 1.11,
+    "median": 1.69,
+    "p95": 2.82,
+    "max": 4.31
+  },
+  "loaded_chunks": {
+    "min": 289,
+    "median": 306,
+    "p95": 324,
+    "max": 324
+  },
+  "returned": {
+    "boarding_ticks": 0,
+    "active": false,
+    "blocks": 0.0,
+    "length": 7420.257974649816,
+    "riders": 0,
+    "seats": [
+      0,
+      0
+    ],
+    "state": "parked",
+    "parts": 204,
+    "cars": 2
+  },
+  "empty_station_after_visitors_leave": {
+    "boarding_ticks": 0,
+    "active": false,
+    "blocks": 0.0,
+    "length": 7420.257974649816,
+    "riders": 0,
+    "seats": [
+      0,
+      0
+    ],
+    "state": "idle",
+    "parts": 0,
+    "cars": 0
+  },
+  "server_errors": 0,
+  "maps": 56,
+  "captures": [
+    {
+      "name": "pair",
+      "xyz": [
+        8210.5,
+        94.2,
+        4901.5
+      ],
+      "yaw_pitch": "[48.0f, 13.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "c0bf19c0411a7c560c7dae79d2793a819a3a9c0263921864a667723378738c7a"
+    },
+    {
+      "name": "number",
+      "xyz": [
+        8206.3,
+        92.7,
+        4903.4
+      ],
+      "yaw_pitch": "[61.0f, 9.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "c36c3410d19570d7230221db900d2a74b36eb02860996284f36b81b7ab87259b"
+    },
+    {
+      "name": "fleet",
+      "xyz": [
+        8192.5,
+        93.9,
+        4899.5
+      ],
+      "yaw_pitch": "[-38.0f, 11.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "e4b6931689eaaf0c601bbca804e69d3554e280ce06d89c21515d14be845a54df"
+    },
+    {
+      "name": "parked",
+      "xyz": [
+        8210.5,
+        94.0,
+        4900.8
+      ],
+      "yaw_pitch": "[43.0f, 11.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "f4f16bd68a32b857eeab9b8d5f41041a0a0101a9d9f900997a01389a352300f1"
+    },
+    {
+      "name": "back",
+      "xyz": [
+        8192.3,
+        93.0,
+        4921.8
+      ],
+      "yaw_pitch": "[-141.0f, 8.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "4b40f6a42df411c1cb5195df769680cf1551fc0b017e2764c64736d48f84f674"
+    },
+    {
+      "name": "door05",
+      "xyz": [
+        8195.3,
+        92.9,
+        4913.8
+      ],
+      "yaw_pitch": "[-65.0f, 11.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "5e7c772200e8c0b9876353bd7d57c1f59d6ae23b7d8909d3ccfad9967174eb92"
+    },
+    {
+      "name": "bays",
+      "xyz": [
+        8208.5,
+        96.0,
+        4911.5
+      ],
+      "yaw_pitch": "[90.0f, 20.0f]",
+      "health": "20.0f",
+      "mode": "3",
+      "sha256": "4a7bc2baab56fda1925458b6309819d2f36cf3767a41574416bcfe2237a8442f"
+    },
+    {
+      "name": "outside",
+      "xyz": [
+        8201.01,
+        92.74,
+        4905.98
+      ],
+      "yaw_pitch": "[-180.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "044b3a34aae5fc6541d8154704883214959f9058cad74b4054e01c2fe58b0edf"
+    },
+    {
+      "name": "front",
+      "xyz": [
+        8201.01,
+        92.74,
+        4905.98
+      ],
+      "yaw_pitch": "[-180.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "4bebcbc7c4bb622b3c31126c21ad1fce671383a2e018ee483639cb6439fdba2a"
+    },
+    {
+      "name": "driver",
+      "xyz": [
+        8201.01,
+        92.74,
+        4905.98
+      ],
+      "yaw_pitch": "[-180.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "c8fd050e3b6077e89661bfd930d56105da662d8760b5b43f1b566f274bc9f7d4"
+    },
+    {
+      "name": "road",
+      "xyz": [
+        8191.053,
+        85.74,
+        4805.886
+      ],
+      "yaw_pitch": "[174.0f, 6.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "09603d1f1ccd14f137d43829848b54a00ed93c3b5ec773f6380009b1192a18d1"
+    },
+    {
+      "name": "turn",
+      "xyz": [
+        8176.756,
+        83.74,
+        4687.767
+      ],
+      "yaw_pitch": "[169.0f, 5.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "292544fea8448d2e88ebcccd00a4dfd3b11b3108553ca99b6e4127213e709c22"
+    },
+    {
+      "name": "bend",
+      "xyz": [
+        8150.772,
+        83.74,
+        4550.122
+      ],
+      "yaw_pitch": "[129.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "76cde1514c0bd4fd2f0b73e8412dd344bb31531508c793bf2f5aa672687c11e7"
+    },
+    {
+      "name": "approach",
+      "xyz": [
+        8046.908,
+        84.74,
+        4459.739
+      ],
+      "yaw_pitch": "[159.0f, -3.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "ba3a0cdcfda98a97092b180c6bc41b41b8b9fdab3778658241427ebf81cb7857"
+    },
+    {
+      "name": "approach2",
+      "xyz": [
+        8015.784,
+        83.74,
+        4378.818
+      ],
+      "yaw_pitch": "[163.0f, -5.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "46e06e960bf02fa75ae406bd9c578334b195ddc265529c887d827b5683f3818a"
+    },
+    {
+      "name": "gatefar",
+      "xyz": [
+        8006.014,
+        84.74,
+        4353.415
+      ],
+      "yaw_pitch": "[-180.0f, -12.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "636a0c91db2259dede51a6f755f8a27d587cd31af1888a38bd6fce5ecaad7cc8"
+    },
+    {
+      "name": "gate",
+      "xyz": [
+        8001.01,
+        84.74,
+        4335.223
+      ],
+      "yaw_pitch": "[-180.0f, -11.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "5f1c8de3757d635de7fa9cb4e581253678de3c9e50aeed6001ae297ce76c3b76"
+    },
+    {
+      "name": "gate2",
+      "xyz": [
+        8001.01,
+        84.74,
+        4312.003
+      ],
+      "yaw_pitch": "[-180.0f, -18.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "f035d2107f214dacbdfa92637894ff38068c663ccb3b727b1102e9be12596fc3"
+    },
+    {
+      "name": "gate3",
+      "xyz": [
+        8001.01,
+        84.74,
+        4297.963
+      ],
+      "yaw_pitch": "[-180.0f, -14.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "76322fe648566bc897adce0a45cf02c55a0787362d84f6d52a3c7fd895ea6ae0"
+    },
+    {
+      "name": "north",
+      "xyz": [
+        8001.01,
+        84.74,
+        4283.383
+      ],
+      "yaw_pitch": "[-180.0f, 1.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "e9914345617f94d77d5eb4f8c6f91ff18d37c861c169d2521340308dc7513035"
+    },
+    {
+      "name": "junction",
+      "xyz": [
+        8001.01,
+        85.74,
+        4194.074
+      ],
+      "yaw_pitch": "[-120.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "ebd3272df423650d04dde1ea96227a8e3a7137bcac73f2c932fad12ece2dad65"
+    },
+    {
+      "name": "hills",
+      "xyz": [
+        8197.094,
+        84.74,
+        4147.335
+      ],
+      "yaw_pitch": "[-102.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "cf7f6a0bb89d72222451ae3acc744d773265573457bc1d15a9cf0a2afcec0719"
+    },
+    {
+      "name": "lagoon_approach",
+      "xyz": [
+        8655.163,
+        84.74,
+        4233.823
+      ],
+      "yaw_pitch": "[-55.0f, 5.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "1255f309b44154aed13c227fd01ff0c91f67fbdfd999d554c9db84f4d1dd47e4"
+    },
+    {
+      "name": "lagoon",
+      "xyz": [
+        8974.781,
+        90.74,
+        4410.085
+      ],
+      "yaw_pitch": "[-100.0f, 6.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "c60aba0226a32acc6693fdc32aa46ed96309df87bf16465c8e6327ec99181605"
+    },
+    {
+      "name": "shore",
+      "xyz": [
+        9179.629,
+        92.74,
+        4409.109
+      ],
+      "yaw_pitch": "[-102.0f, 5.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "8391ece5ffdab580c600dc020a35dcfb0ad20294a4af3d18d7018c93d81ef87b"
+    },
+    {
+      "name": "slope",
+      "xyz": [
+        9310.625,
+        96.74,
+        4380.709
+      ],
+      "yaw_pitch": "[-107.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "da548b07fc4990492d1200557a89dcca96db934aebafaf573ca2563aa44f6791"
+    },
+    {
+      "name": "ridge",
+      "xyz": [
+        9655.56,
+        153.74,
+        3932.717
+      ],
+      "yaw_pitch": "[144.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "3219a2e99e4f07d1e0dea1b81f68ff3b04f5e5e60f5ed976593e6cbf0792fb86"
+    },
+    {
+      "name": "rex",
+      "xyz": [
+        9376.984,
+        107.74,
+        3295.838
+      ],
+      "yaw_pitch": "[140.0f, 2.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "fa2cd66e871ef40bd09ed6319a789019395ac6f95e00035cc61cb03137a8f91e"
+    },
+    {
+      "name": "paddock",
+      "xyz": [
+        9305.782,
+        99.74,
+        3037.729
+      ],
+      "yaw_pitch": "[160.0f, 2.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "a60aeb65626a1e885b3a1a26e045b059f83f026cd80b49a6219812762ac4d7df"
+    },
+    {
+      "name": "valley",
+      "xyz": [
+        8844.299,
+        82.74,
+        3080.187
+      ],
+      "yaw_pitch": "[80.0f, 3.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "36fb5c2be89e6bc464c9ae257715eca79691cbb2699307b790c6dd7a49753c43"
+    },
+    {
+      "name": "meadow",
+      "xyz": [
+        8429.091,
+        85.74,
+        3201.575
+      ],
+      "yaw_pitch": "[85.0f, 1.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "5d3f6cefb6a0f9c6c292b1e65ddeace86c7a329a51f3b5e26378d393d82cb78d"
+    },
+    {
+      "name": "forest",
+      "xyz": [
+        7966.909,
+        154.894,
+        3232.913
+      ],
+      "yaw_pitch": "[0.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "57682803b9a99aee12c26abfefc11923944a6a18777b50617e5ee4c8af67b9c4"
+    },
+    {
+      "name": "south",
+      "xyz": [
+        7821.428,
+        101.74,
+        3716.632
+      ],
+      "yaw_pitch": "[5.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "a1690f4f25ed28967e5c5130419fbafb1a0cd0a0b71626156c15b59773381436"
+    },
+    {
+      "name": "return",
+      "xyz": [
+        7999.99,
+        85.342,
+        4220.051
+      ],
+      "yaw_pitch": "[0.0f, -8.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "62ef37c161d75716da97e59f86257ccb83b9f52c8cb26b79f05df99660f4ee61"
+    },
+    {
+      "name": "arch",
+      "xyz": [
+        7999.99,
+        84.74,
+        4262.06
+      ],
+      "yaw_pitch": "[0.0f, -13.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "9e89214e5a0dd5e2f0bafe818cde34264a9f0006e980ebd06f1fad295492bf88"
+    },
+    {
+      "name": "arch2",
+      "xyz": [
+        7999.99,
+        84.74,
+        4286.9
+      ],
+      "yaw_pitch": "[0.0f, -19.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "8bb9eb8ab02a6eb3a2097ced5e1c453ac02361ed327f6b94e3397786bc6a0ac5"
+    },
+    {
+      "name": "arch3",
+      "xyz": [
+        7999.99,
+        84.74,
+        4302.56
+      ],
+      "yaw_pitch": "[0.0f, -22.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "bce455ca85ab905be41d57c1cfc921c36a23989c697e750e8bb96d90a6ca7412"
+    },
+    {
+      "name": "both",
+      "xyz": [
+        7999.99,
+        84.74,
+        4320.92
+      ],
+      "yaw_pitch": "[-180.0f, 4.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "d5f47f82230127678555646d835e8736823087af0fa2c9a7cdf0687dd8b1d65b"
+    },
+    {
+      "name": "station",
+      "xyz": [
+        8162.165,
+        83.74,
+        4615.48
+      ],
+      "yaw_pitch": "[-11.0f, 6.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "ddaeec8491ae6595f9ad4029721161c7dbf8ab64ec741094b3c38a1f2b834f7a"
+    },
+    {
+      "name": "arrival",
+      "xyz": [
+        8198.953,
+        90.74,
+        4890.675
+      ],
+      "yaw_pitch": "[0.0f, 9.0f]",
+      "health": "20.0f",
+      "mode": "0",
+      "sha256": "d7d8064c63a063e25c479470854ad9ff6b89b07fb598c30dbab6457b37d93337"
+    }
+  ],
+  "movement_warnings": 0,
+  "warnings_context": "The protocol client acknowledges relative teleports. The local fixture runs in offline mode.",
+  "seat_distance_to_body_origin_xz": {
+    "min": 0.51,
+    "median": 0.73,
+    "p95": 0.82,
+    "max": 1.02
+  },
+  "feet_above_body_origin": {
+    "min": 0.18,
+    "median": 0.74,
+    "p95": 0.82,
+    "max": 0.9
+  },
+  "distance_notes": "Horizontal distance from the local front passenger to the body reference point, sampled at client tick positions in blocks. The front seat is 0.51 to the side and 0.52 ahead on level ground. Body pitch affects the projection.",
+  "profile": "classic_adventure",
+  "evidence_type": "actual client screenshots",
+  "client_notes": "Offline test identities cannot load online account or Realms properties. The passenger client ignored a simulation distance setting of 4 at launch. View and simulation distances reported here are the server settings. The observer run used a valid client option.",
+  "separate_observer_run": {
+    "scope": "Independent partial ride on the same build. One Java Spectator moved between viewpoints. Eight Java protocol passengers rode through the gate, then left during the drive. The repeat closed clients sequentially after dismount.",
+    "server_errors": 0,
+    "distinct_mounts": 8,
+    "captures": [
+      {
+        "name": "tor1",
+        "xyz": [
+          8009.5,
+          85.3,
+          4324.5
+        ],
+        "yaw_pitch": "[151.0f, -12.0f]",
+        "mode": "3",
+        "blocks_before_capture": 660.021,
+        "sha256": "08915387348f908bf9bbde24c066d0358391e590030ae5b933c80c34f5844d95"
+      },
+      {
+        "name": "doppelt",
+        "xyz": [
+          8205.8,
+          92.0,
+          4903.5
+        ],
+        "yaw_pitch": "[50.0f, 5.0f]",
+        "mode": "3",
+        "blocks_before_capture": 0.0,
+        "sha256": "15cabd3d3c0895bbb9a3571f6e3139901995739d5e08cc32333d055b06986f29"
+      },
+      {
+        "name": "los",
+        "xyz": [
+          8206.5,
+          92.1,
+          4898.9
+        ],
+        "yaw_pitch": "[33.0f, 7.0f]",
+        "mode": "3",
+        "blocks_before_capture": 4.342,
+        "sha256": "5c763f830b4f83a5b1850a23a64eaa35c1afb8cd0dfa8080069e958c0b1dcbfe"
+      },
+      {
+        "name": "durch0",
+        "xyz": [
+          8007.4,
+          84.8,
+          4319.8
+        ],
+        "yaw_pitch": "[150.0f, -16.0f]",
+        "mode": "3",
+        "blocks_before_capture": 667.041,
+        "sha256": "16ffa0ee612a57448e6d1389c90140db57ba327f69d65943f973df39dc183fc0"
+      },
+      {
+        "name": "nord4",
+        "xyz": [
+          7993.5,
+          84.6,
+          4277.5
+        ],
+        "yaw_pitch": "[-25.0f, -7.0f]",
+        "mode": "3",
+        "blocks_before_capture": 680.541,
+        "sha256": "c6178c32c1802f5de57390a278290581465493ece36a935ec31b2c1972fb5879"
+      }
+    ],
+    "before_stop": {
+      "blocks": 721.002,
+      "state": "driving",
+      "seats": [
+        4,
+        4
+      ],
+      "cars": 2,
+      "parts": 204
+    },
+    "one_guest_left": {
+      "blocks": 762.791,
+      "state": "driving",
+      "seats": [
+        3,
+        4
+      ],
+      "cars": 2,
+      "parts": 204
+    },
+    "one_disconnect": {
+      "blocks": 767.041,
+      "state": "driving",
+      "seats": [
+        2,
+        4
+      ],
+      "cars": 2,
+      "parts": 204
+    },
+    "empty_front_car": {
+      "blocks": 829.191,
+      "state": "driving",
+      "seats": [
+        0,
+        4
+      ],
+      "cars": 2,
+      "parts": 204
+    },
+    "everyone_left": {
+      "blocks": 0.0,
+      "state": "idle",
+      "seats": [
+        0,
+        0
+      ],
+      "cars": 0,
+      "parts": 0
+    }
+  }
+}
