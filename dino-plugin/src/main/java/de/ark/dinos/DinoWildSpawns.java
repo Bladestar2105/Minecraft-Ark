@@ -25,6 +25,8 @@ final class DinoWildSpawns implements AutoCloseable {
             Material.RED_SAND, Material.STONE, Material.GRAVEL, Material.SNOW_BLOCK);
     private final ArkDinos plugin;
     private final Map<UUID, Long> lastNearPlayer = new HashMap<>();
+    private Map<UUID, Location> lastSeats = Map.of();
+    private int cycle;
     private final Set<String> warned = new HashSet<>();
     private final BukkitTask task;
     private final int perPlayer, worldLimit, nearbyLimit;
@@ -35,7 +37,7 @@ final class DinoWildSpawns implements AutoCloseable {
         worldLimit = Math.clamp(plugin.getConfig().getInt("wild-spawning.world-limit", 64), 0, 256);
         nearbyLimit = Math.clamp(plugin.getConfig().getInt("wild-spawning.nearby-limit", 6), 0, 32);
         task = plugin.getConfig().getBoolean("wild-spawning.enabled", true)
-                ? plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 200, 200) : null;
+                ? plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 50, 50) : null;
     }
 
     private boolean wild(Mob mob) {
@@ -50,9 +52,14 @@ final class DinoWildSpawns implements AutoCloseable {
     }
 
     private void tick() {
+        // Keep the 200-tick cadence outside the islands. A manual tick scans all worlds.
+        boolean allWorlds = task == null || ++cycle % 4 == 0;
         long now = System.currentTimeMillis();
         Set<UUID> seen = new HashSet<>();
+        Map<UUID, Location> seats = new HashMap<>();
         for (World world : plugin.getServer().getWorlds()) {
+            boolean islands = WildSpawnRules.islands(world.getName());
+            if (!islands && !allWorlds) continue;
             if (!plugin.prototype(world) || world.getEnvironment() != World.Environment.NORMAL) continue;
             var players = new ArrayList<>(world.getPlayers().stream().filter(plugin::survival).filter(p -> !p.isDead()).toList());
             java.util.Collections.shuffle(players);
@@ -65,46 +72,58 @@ final class DinoWildSpawns implements AutoCloseable {
                     boolean near = players.stream().anyMatch(p -> p.getLocation().distanceSquared(mob.getLocation()) < 128 * 128);
                     if (near) lastNearPlayer.put(mob.getUniqueId(), now);
                     long last = lastNearPlayer.computeIfAbsent(mob.getUniqueId(), ignored -> now);
-                    if (!near && now - last > 60_000 && mob.getPassengers().isEmpty() && !mob.isLeashed()
+                    if (!near && now - last > (islands ? 10_000 : 60_000) && mob.getPassengers().isEmpty() && !mob.isLeashed()
                             && mob.customName() == null) { mob.remove(); continue; }
                 }
                 population.add(mob);
             }
-            int limit = WildSpawnRules.limit(players.size(), perPlayer, worldLimit);
+            int limit = WildSpawnRules.limit(players.size(), WildSpawnRules.budget(islands, perPlayer), worldLimit);
+            int localLimit = WildSpawnRules.budget(islands, nearbyLimit);
+            int maxAttempts = islands ? 24 : 16;
             int spawned = 0, attempts = 0;
             for (Player player : players) {
-                if (population.size() >= limit || spawned >= 2 || attempts >= 16) break;
-                for (int attempt = 0; attempt < 4 && attempts < 16; attempt++) {
+                if (population.size() >= limit || spawned >= 2 || attempts >= maxAttempts) break;
+                Location previous = null;
+                if (islands && player.getVehicle() != null && player.getVehicle().getScoreboardTags().contains("ark_tour_seat")) {
+                    previous = lastSeats.get(player.getUniqueId());
+                    seats.put(player.getUniqueId(), player.getLocation());
+                }
+                for (int attempt = 0; attempt < (islands ? 12 : 4) && attempts < maxAttempts; attempt++) {
                     attempts++;
-                    Location point = candidate(player);
+                    Location point = candidate(player, islands, previous);
                     if (point == null) continue;
                     String species = WildSpawnRules.species(world.getName(), world.getBiome(point).getKey().toString(), ThreadLocalRandom.current().nextInt(100));
                     if (species == null) continue;
                     if ("mosasaurus".equals(species)) point.subtract(0, 5, 0);
                     final Location at = point;
                     int nearby = (int) population.stream().filter(mob -> mob.getLocation().distanceSquared(at) < 96 * 96).count();
-                    if (!WildSpawnRules.permits(population.size(), limit, nearby, nearbyLimit)
+                    if (!WildSpawnRules.permits(population.size(), limit, nearby, localLimit)
                             || players.stream().anyMatch(p -> p.getLocation().distanceSquared(at) < 32 * 32)
                             || !protectionAllows(point) || !space(point, species)) continue;
                     Mob mob = plugin.spawnWild(point, species);
-                    if (mob != null && mob.isValid()) {
-                        population.add(mob); seen.add(mob.getUniqueId());
-                        lastNearPlayer.put(mob.getUniqueId(), now); spawned++;
-                    }
-                    break;
+                    if (mob == null || !mob.isValid()) break;
+                    population.add(mob); seen.add(mob.getUniqueId());
+                    lastNearPlayer.put(mob.getUniqueId(), now); spawned++;
+                    if (!islands || spawned >= 2 || population.size() >= limit) break;
                 }
             }
         }
-        lastNearPlayer.keySet().removeIf(id -> !seen.contains(id));
+        lastSeats = seats;
+        if (allWorlds) lastNearPlayer.keySet().retainAll(seen);
     }
 
     static boolean sheltered(Location point) {
         return WildSpawnRules.sheltered(point.getWorld().getName(), point.getBlockX(), point.getBlockZ());
     }
 
-    private Location candidate(Player player) {
-        double angle = ThreadLocalRandom.current().nextDouble(Math.PI * 2);
-        double distance = ThreadLocalRandom.current().nextDouble(32, 81);
+    private Location candidate(Player player, boolean islands, Location previous) {
+        var random = ThreadLocalRandom.current();
+        double angle = random.nextDouble(Math.PI * 2);
+        if (previous != null) {
+            double dx = player.getX() - previous.getX(), dz = player.getZ() - previous.getZ();
+            if (dx * dx + dz * dz > 1) angle = WildSpawnRules.tourAngle(dx, dz, random.nextDouble(-1, 1));
+        }
+        double distance = random.nextDouble(32, islands ? 60 : 81);
         int x = (int) Math.floor(player.getX() + Math.cos(angle) * distance);
         int z = (int) Math.floor(player.getZ() + Math.sin(angle) * distance);
         World world = player.getWorld();

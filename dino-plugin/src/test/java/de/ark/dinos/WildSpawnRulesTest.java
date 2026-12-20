@@ -6,6 +6,19 @@ import java.util.Set;
 public final class WildSpawnRulesTest {
     public static void main(String[] args) {
         String islands = "jurassic_archipelago";
+        check(WildSpawnRules.islands(islands) && !WildSpawnRules.islands("ark")
+                && !WildSpawnRules.islands("jurassic_archipelago_old"), "Only the island world gets extra wildlife");
+        check(WildSpawnRules.budget(true, 8) == 16 && WildSpawnRules.budget(true, 6) == 12, "Island player and nearby budgets");
+        check(WildSpawnRules.budget(false, 8) == 8 && WildSpawnRules.budget(false, 6) == 6, "Other worlds retain both budgets");
+        check(WildSpawnRules.budget(true, 0) == 0 && WildSpawnRules.budget(true, 32) == 32, "Disabled and maximum budgets remain bounded");
+        check(WildSpawnRules.limit(6, WildSpawnRules.budget(true, 8), 64) == 64, "Island boosts respect the world cap");
+        for (double direction : new double[]{0, Math.PI/2, Math.PI, -Math.PI/2}) {
+            for (double side : new double[]{-1, -.25, .25, 1}) {
+                double angle = WildSpawnRules.tourAngle(Math.cos(direction), Math.sin(direction), side);
+                check(Math.cos(angle - direction) > .6, "Tour encounters lie ahead of the car");
+                check(Math.sin(angle - direction) * Math.signum(side) > .3, "Tour encounters stay off the center line");
+            }
+        }
         var grassland = new HashSet<String>();
         int gallimimus = 0;
         for (int draw = 0; draw < 100; draw++) {

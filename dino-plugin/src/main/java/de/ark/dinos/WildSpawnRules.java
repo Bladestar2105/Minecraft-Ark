@@ -6,6 +6,17 @@ import java.util.Locale;
 final class WildSpawnRules {
     private static final String ISLANDS = "jurassic_archipelago";
 
+    static boolean islands(String world) { return ISLANDS.equals(world); }
+
+    static int budget(boolean islands, int configured) {
+        return islands ? Math.min(32, configured * 2) : configured;
+    }
+
+    // Sample ahead on either side of the road, independently of where riders look.
+    static double tourAngle(double dx, double dz, double side) {
+        return Math.atan2(dz, dx) + Math.copySign(Math.toRadians(20 + 30 * Math.abs(side)), side);
+    }
+
     static int limit(int players, int perPlayer, int hardLimit) {
         return (int) Math.min(Math.max(0, hardLimit), Math.max(0L, players) * Math.max(0L, perPlayer));
     }
