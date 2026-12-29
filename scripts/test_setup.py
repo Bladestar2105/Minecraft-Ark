@@ -23,7 +23,7 @@ class SetupTests(unittest.TestCase):
                 (root / 'data/ark').mkdir(parents=True)
                 (root / 'data/ark/level.dat').write_bytes(b'fixture')
                 (root / 'data/plugins').mkdir()
-                (root / 'data/plugins/ArkDinos-1.2.2.jar').write_bytes(b'fixture')
+                (root / 'data/plugins/ArkDinos-1.2.3.jar').write_bytes(b'fixture')
                 (root / '.env.example').write_text('EULA=FALSE\n')
                 dino_models_fixture(root)
                 if changed:
@@ -244,6 +244,18 @@ class SetupTests(unittest.TestCase):
             (private / "wardrobe-admin-token").write_text("a" * 64)
             with self.assertRaises(ValueError):
                 initialize_portal(root)
+
+    def test_crossplay_plugins_match_the_build_and_include_protocol_translation(self):
+        root = Path(__file__).resolve().parents[1]
+        runtime = json.loads((root / "dependencies-runtime.json").read_text())
+        build = json.loads((root / "dependencies-build.json").read_text())
+        plugins = {item["url"]: item["sha256"] for item in runtime
+                   if item["kind"] == "plugin" and "sha256" in item}
+        for prefix in ("geyser-spigot-", "floodgate-spigot-", "bettermodel-"):
+            pin, = [item for item in build if item["name"].startswith(prefix)]
+            self.assertEqual(plugins[pin["url"]], pin["sha256"])
+        # Geyser speaks Java 26.4.1 on a Paper 26.3 server.
+        self.assertIn("viaversion", [item.get("project") for item in runtime if item["kind"] == "plugin"])
 
     def test_runtime_manifest_preserves_world_enabled_datapack_names(self):
         root = Path(__file__).resolve().parents[1]

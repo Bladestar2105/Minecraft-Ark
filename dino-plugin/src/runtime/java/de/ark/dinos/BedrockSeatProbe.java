@@ -13,6 +13,7 @@ import org.cloudburstmc.protocol.bedrock.data.entity.EntityLinkData;
 import org.cloudburstmc.protocol.bedrock.packet.*;
 import org.geysermc.geyser.GeyserImpl;
 import org.geysermc.geyser.GeyserLogger;
+import org.geysermc.geyser.GeyserResources;
 import org.geysermc.geyser.api.GeyserApi;
 import org.geysermc.geyser.api.entity.data.GeyserEntityDataTypes;
 import org.geysermc.geyser.entity.VanillaEntities;
@@ -23,6 +24,7 @@ import org.geysermc.geyser.entity.type.living.ArmorStandEntity;
 import org.geysermc.geyser.entity.type.player.PlayerEntity;
 import org.geysermc.geyser.entity.type.player.SessionPlayerEntity;
 import org.geysermc.geyser.event.GeyserEventBus;
+import org.geysermc.geyser.registry.populator.DataComponentRegistryPopulator;
 import org.geysermc.geyser.session.GeyserSession;
 import org.geysermc.geyser.session.cache.EntityCache;
 import org.geysermc.geyser.translator.protocol.java.entity.JavaSetPassengersTranslator;
@@ -47,6 +49,7 @@ public final class BedrockSeatProbe {
         try (var singleton = mockStatic(GeyserImpl.class); var api = mockStatic(GeyserApi.class)) {
             singleton.when(GeyserImpl::getInstance).thenReturn(geyser);
             api.when(GeyserApi::api).thenReturn(geyser);
+            DataComponentRegistryPopulator.load(GeyserResources.DEFAULT);
             var plugin = mock(JavaPlugin.class);
             var server = mock(Server.class);
             var plugins = mock(PluginManager.class);

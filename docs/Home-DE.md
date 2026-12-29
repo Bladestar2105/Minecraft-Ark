@@ -20,4 +20,4 @@ Eine vorbereitete Survival-Abenteuerwelt mit getrennter Kreativwelt, Java-/Bedro
 
 Dieses offizielle Handbuch wird im Webinterface verlinkt. Anwendungs-/Pluginupdates und Weltstand sind getrennt: Das Weltarchiv allein installiert keine neuen Funktionen. Ein Anwendungs-ZIP ist nur verfügbar, wenn es dem gewählten [Anwendungsrelease](https://github.com/Bladestar2105/Minecraft-Ark/releases) beigefügt wurde; diese Anleitung behauptet kein Deployment.
 
-Vorlagenversionen: Minecraft/Paper 26.3, Paper-Build 241, Java 25. Eigener Code steht unter MIT, eigene Weltinhalte unter CC BY 4.0. Für Drittanbieterkomponenten gelten deren Lizenzen.
+Das Paket verwendet Paper 26.3 Build 278 und Java 25. Geyser und ViaVersion unterstützen Bedrock 26.40–26.71. Eigener Code steht unter MIT, eigene Weltinhalte unter CC BY 4.0. Für Drittanbieterkomponenten gelten deren Lizenzen.

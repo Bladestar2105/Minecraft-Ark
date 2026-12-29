@@ -1,6 +1,6 @@
 # Minecraft ARK 🦕
 
-A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/277 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
+A prepared survival adventure world, separate creative area and Java/Bedrock crossplay. **Minecraft Java 26.3 · Paper 26.3/278 · Java 25 · no client mods.** Both webinterfaces offer English and German; existing adventure content is mainly German.
 
 [Official wiki](https://github.com/Bladestar2105/Minecraft-Ark/wiki) · [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Home-DE) · [All-in-One guide](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One) · [Fixed world download](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/world-2026-11-06)
 
@@ -21,9 +21,9 @@ distinguish source pins, test runtimes and dated upstream checks.
 
 ## Choose an installation
 
-[`app-2026-12-20-5`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-20-5) includes the corrected [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago), remembers each player's zoom per world and makes [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) more frequent on the islands. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
+[`app-2026-12-29`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-29) uses Geyser 2.13.0-b1359 and ViaVersion 5.13.2 for [Bedrock 26.40–26.71](https://geysermc.org/wiki/geyser/supported-versions/) on stable Paper 26.3. Update ArkDinos 1.2.3 and BetterModel 3.9.0 together. The [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago) and [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) remain available. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
 
-**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-20-5-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
+**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-29-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
 
 ```sh
 python3 scripts/setup.py

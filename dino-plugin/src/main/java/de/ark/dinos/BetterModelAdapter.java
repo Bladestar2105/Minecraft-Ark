@@ -690,7 +690,7 @@ final class BetterModelAdapter implements Listener, AutoCloseable {
     }
 
     private record GrowthProgress(AnimationProgress source, Model model, BoneName bone) implements AnimationProgress {
-        @Override public float time() { return source.time(); }
+        @Override public float second() { return source.second(); }
         @Override public boolean skipInterpolation() { return source.skipInterpolation(); }
         @Override public boolean globalRotation() { return source.globalRotation(); }
         @Override public BoneMovement animate(KeyframeRuntimeContext context, BoneMovement movement, BoneMovement dest) {

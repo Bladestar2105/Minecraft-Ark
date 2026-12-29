@@ -44,6 +44,8 @@ export async function installModelStack(cache, directory, report, fallback) {
     await install(item, join(deps, item.name));
   }
   if (fallback === 'without-bridge') return;
+  const viaVersion = pinned('viaversion');
+  await install(viaVersion, join(cache, 'plugins', viaVersion.name));
   const geyser = pinned('geyser');
   await install(geyser, join(deps, 'geyser-spigot-' + geyser.version + '.jar'), 'geyser-spigot.jar');
   const floodgate = runtime.find(item => item.name.startsWith('floodgate-spigot-'));

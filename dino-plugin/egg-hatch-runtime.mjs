@@ -12,11 +12,11 @@ export async function configureHatchProtection({directory,modelCache,report}) {
     process.env.DINO_EGG_WAIT_REAL==='1'?'Ordinary ground uses a due-date fixture. The seven beginner-area nests wait their actual 20 minutes.':'After recording the real 20-minute deadline, the fixture makes each nest due so the native hatch runs immediately.',
   ];
   report.artifacts = {};
-  for (const name of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.21.jar','GriefPrevention.jar']) {
+  for (const name of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.22.jar','GriefPrevention.jar']) {
     const target=directory+'/plugins/'+name;
     await copyFile(name.startsWith('worldguard')?process.env.DINO_WORLDGUARD_JAR:modelCache+'/plugins/'+name,target);
   }
-  for(const name of ['paper.jar','plugins/ArkDinos.jar','plugins/worldguard-bukkit-7.0.21.jar','plugins/worldedit-bukkit-7.4.6.jar','plugins/GriefPrevention.jar']) {
+  for(const name of ['paper.jar','plugins/ArkDinos.jar','plugins/worldguard-bukkit-7.0.22.jar','plugins/worldedit-bukkit-7.4.6.jar','plugins/GriefPrevention.jar']) {
     report.artifacts[name]=createHash('sha256').update(await readFile(directory+'/'+name)).digest('hex');
   }
   const path=directory+'/plugins/WorldGuard/worlds/ark';

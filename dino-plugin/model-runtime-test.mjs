@@ -134,11 +134,11 @@ try {
   await installModelStack(cache, directory, report, fallback);
   if (gameplay) {
     report.protectionSha256={};
-    for(const name of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.21.jar','GriefPrevention.jar']) {
+    for(const name of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.22.jar','GriefPrevention.jar']) {
       await copyFile(`${cache}/plugins/${name}`,`${directory}/plugins/${name}`);
       report.protectionSha256[name]=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/${name}`)).digest('hex');
     }
-    await copyFile(process.env.DINO_PLUGIN_JAR ?? `${plugin}build/ArkDinos-1.2.2.jar`, `${directory}/plugins/ArkDinos.jar`);
+    await copyFile(process.env.DINO_PLUGIN_JAR ?? `${plugin}build/ArkDinos-1.2.3.jar`, `${directory}/plugins/ArkDinos.jar`);
     report.pluginSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/ArkDinos.jar`)).digest('hex');
     report.limits=['Direct Java protocol777 clients verify real ArkDinos gameplay and actual model/registry/packet state; visible Java/Bedrock/console rendering is a separate acceptance step.', 'Bridge pose checks enroll these Java clients in the actual Bridge viewer sets to receive real encoded GeyserUtils actors; they do not establish real Geyser/Bedrock sessions.'];
     await mkdir(`${directory}/plugins/ArkDinos`, {recursive:true});

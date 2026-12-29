@@ -138,8 +138,8 @@ try {
   for (const item of ['libraries', 'versions', 'cache']) await symlink(`${cache}/${item}`, `${directory}/${item}`);
   await mkdir(`${directory}/plugins`, { recursive: true });
   await copyFile(paperJar, `${directory}/paper.jar`);
-  report.jarSha256 = crypto.createHash('sha256').update(await readFile(`${build}/ArkDinos-1.2.2.jar`)).digest('hex');
-  await copyFile(`${build}/ArkDinos-1.2.2.jar`, `${directory}/plugins/ArkDinos.jar`);
+  report.jarSha256 = crypto.createHash('sha256').update(await readFile(`${build}/ArkDinos-1.2.3.jar`)).digest('hex');
+  await copyFile(`${build}/ArkDinos-1.2.3.jar`, `${directory}/plugins/ArkDinos.jar`);
   if(modelStack){
     await installModelStack(stackCache, directory, report);
     const generatedPack=`${directory}/plugins/Geyser-Spigot/extensions/geysermodelengineextension/ResourcePack/generated_pack`;

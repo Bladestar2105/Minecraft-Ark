@@ -128,10 +128,10 @@ try {
   await mkdir(`${directory}/plugins/ArkDinos`,{recursive:true});
   await mkdir(`${directory}/plugins/WorldGuard/worlds/ark`,{recursive:true});
   await copyFile(paperJar,`${directory}/paper.jar`);
-  await copyFile(process.env.DINO_PLUGIN_JAR??`${plugin}build/ArkDinos-1.2.2.jar`,`${directory}/plugins/ArkDinos.jar`);
+  await copyFile(process.env.DINO_PLUGIN_JAR??`${plugin}build/ArkDinos-1.2.3.jar`,`${directory}/plugins/ArkDinos.jar`);
   report.jarSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/ArkDinos.jar`)).digest('hex');
-  for(const jar of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.21.jar']) await copyFile((jar.startsWith('worldguard-')?process.env.DINO_WORLDGUARD_JAR:process.env.DINO_WORLDEDIT_JAR)??`${cache}/plugins/${jar}`,`${directory}/plugins/${jar}`);
-  report.worldguardSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/worldguard-bukkit-7.0.21.jar`)).digest('hex');
+  for(const jar of ['worldedit-bukkit-7.4.6.jar','worldguard-bukkit-7.0.22.jar']) await copyFile((jar.startsWith('worldguard-')?process.env.DINO_WORLDGUARD_JAR:process.env.DINO_WORLDEDIT_JAR)??`${cache}/plugins/${jar}`,`${directory}/plugins/${jar}`);
+  report.worldguardSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/worldguard-bukkit-7.0.22.jar`)).digest('hex');
   await copyFile(process.env.DINO_GRIEFPREVENTION_JAR??`${cache}/plugins/GriefPrevention.jar`,`${directory}/plugins/GriefPrevention.jar`);
   report.griefPreventionSha256=crypto.createHash('sha256').update(await readFile(`${directory}/plugins/GriefPrevention.jar`)).digest('hex');
   if(modelStack) {

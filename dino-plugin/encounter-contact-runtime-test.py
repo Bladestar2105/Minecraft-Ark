@@ -22,7 +22,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter-contact"
 BASE = ROOT / "dino-plugin/src/encounter"
-EXPECTED = "064c4337bea6a35a1689b95861d24935f32bbde9998e3152dd4656a2b78e62bc"
+EXPECTED = "114b2ea00fbdea89c5bc974f0c4cec176ea12d4722824a2ee94212eb95d68dd8"
 
 
 def sha(path):
@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--paper-cache", type=Path, required=True)
     parser.add_argument("--paper-jar", type=Path, required=True)
     parser.add_argument("--java-home", type=Path, required=True)
-    parser.add_argument("--plugin", type=Path, default=ROOT / "dino-plugin/build/ArkDinos-1.2.2.jar")
+    parser.add_argument("--plugin", type=Path, default=ROOT / "dino-plugin/build/ArkDinos-1.2.3.jar")
     parser.add_argument("--expect-sha256", default=EXPECTED, help="Reject a different JAR before launching Paper")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

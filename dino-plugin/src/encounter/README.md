@@ -9,11 +9,11 @@ world. `EncounterFixture.jar` is a test helper, not a production plugin.
 python3 dino-plugin/encounter-runtime-test.py \
   --java-home /path/to/jdk25 \
   --paper-cache /path/to/cached-server \
-  --paper-jar /path/to/paper-26.3-277.jar \
+  --paper-jar /path/to/paper-26.3-278.jar \
   --output output/scene-checks
 ```
 
-The default expected ArkDinos SHA256 starts with `064c4337…`. Testing a
+The default expected ArkDinos SHA256 starts with `114b2ea0…`. Testing a
 different candidate requires an explicit `--plugin-sha256` value, which is
 recorded with the actual JAR hash.
 

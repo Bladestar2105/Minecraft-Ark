@@ -2,7 +2,7 @@
 
 ## GeyserModelEngine task publication fix
 
-[GeyserModelEngine 1.0.10](https://github.com/GeyserExtensionists/GeyserModelEngine/tree/610f69444d486487711de776bcda61077a6b0aa1)
+[GeyserModelEngine 1.0.10](https://github.com/GeyserExtensionists/GeyserModelEngine/tree/d7d966049efb0f9b6c6baad7722cad7997cf97c4)
 starts a zero-delay task inside its constructor, before `BetterModelEntityData.entityTask`
 is assigned. A visible Bedrock viewer can be recorded before its actor spawn throws
 on the null task, preventing a retry. The [source patch](geyser-model-engine-task-publication.patch)
@@ -10,7 +10,7 @@ makes that field volatile and returns early from unpublished or replaced handler
 before they update viewers.
 
 To rebuild, use Java 25 with the exact upstream JAR whose SHA-256 is
-`3526a2a20a708f3daef563aea5667e96e0c469b31e55128af52778fd87aff621`.
+`48f53e0460c6103bcb9bba62911a5a7b76c3446e343d38e11ca66cb8c37befb6`.
 
 ```sh
 java dino-plugin/upstream-patches/GeyserModelEngineTaskPublicationFix.java /path/to/GeyserModelEngine-1.0.10.jar /private/output/GeyserModelEngine-1.0.10.jar
@@ -21,7 +21,7 @@ every other entry's content. Recompression may change ZIP storage metadata.
 It needs no Gradle dependency downloads, rejects a different or signed baseline,
 never overwrites an input or output, and prints the rebuilt SHA-256. Two independent
 rebuilds with Java 25.0.5+8 produced
-`a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c`.
+`2073e07fc7e78f24a5ab8d38846383bcf3ad744bd7dfaa7db7d86094d109cdb8`.
 Compare that hash before using the output. For a full upstream source build, apply
 the source patch to the linked commit.
 
@@ -64,7 +64,7 @@ validates the current entity's registered definitions, canonicalizes identifiers
 mismatches, and uses the declared Boolean/Integer property object for accepted
 updates. A rejected or malformed update neither mutates nor flushes pending
 properties. The source baseline is GeyserUtils commit
-`fff5e1f7fafe0ecf926c9bda9325ab5236b4283e`.
+`df79d2175dc225b8e1ffd4396bbdd7313cd05bbd`.
 
 Rebuild the pinned original extension with Java25:
 
@@ -72,15 +72,15 @@ Rebuild the pinned original extension with Java25:
 java dino-plugin/upstream-patches/GeyserUtilsEntityPropertyValidationFix.java /path/to/upstream/geyserutils-geyser-1.0-SNAPSHOT.jar /private/output/geyserutils-geyser-1.0-SNAPSHOT.jar
 ```
 
-- Original SHA-256: `8ed7b7dbece8341277652d4ee01706913e725cdf19b9664025bbb870299ec12a`.
-- Derived SHA-256 with Temurin25.0.5+8: `3d764418b47dfbaba0fb20bd3d3fa471b02e77a4a32c73d147a6e366bfe1214a`.
+- Original SHA-256: `cef0d67048d6ef560127bce674f9865f1b18da3046ee12380cc5ced10671937e`.
+- Derived SHA-256 with Temurin25.0.5+8: `e64c4a787433750c879997733a4977a872687bb33a5b331c7b646778c27a7c81`.
 
 The standalone transformer changes only `GeyserUtils.class`. It preserves the old
 receiver and its stack maps under a private name, adds a small dispatcher for
 `EntityPropertyPacket`, and implements the source patch's validated handling in a
 private helper. Every other packet type still uses the unchanged original body.
 This avoids rebuilding unrelated dependencies or requiring a server classpath
-while applying the patch. All 3,423 JAR entries are retained, and repeated builds
+while applying the patch. All 3,425 JAR entries are retained, and repeated builds
 produce identical bytes. The original input, pre-existing outputs, signed inputs
 and unexpected input hashes are protected in the same way as the other patches.
 
@@ -89,9 +89,9 @@ new output checksum. Source setup applies the transformer automatically. Binary
 packages include the verified extension at
 `runtime-dependencies/geyserutils-geyser-1.0-SNAPSHOT.jar`; fresh setup installs it
 under `data/plugins/Geyser-Spigot/extensions` without a host JDK or download.
-The separate Spigot-side GeyserUtils plugin and the Geyser version pin are unchanged.
-`dependencies-production.json` remains an observation of the previous deployment;
-this PR does not assert that the new extension is already installed.
+Use the matching Spigot-side GeyserUtils plugin from the same upstream build.
+The `latest` asset names are reused across builds. Verify both SHA-256 values
+against `dependencies-runtime.json` before updating an existing installation.
 
 ### Regression checks
 
@@ -107,7 +107,7 @@ If an older checkout cached the pristine extension at
 build-cache entry. Remove that one cached file and rerun to rebuild the pinned patch.
 
 The receiver suite loads the actual checksum-verified, classfile-patched JAR with
-Geyser **2.12.2-b1333** (the current pin) and both historical 2.12.1 builds **b1298** and **b1303**.
+Geyser **2.13.0-b1359** and the earlier builds **2.12.2-b1333**, **2.12.1-b1298** and **2.12.1-b1303**.
 There is no upstream source project's `target/classes` on the test classpath.
 The real receiver, identifiers and property manager are used; the session/entity
 lookup and final network-send boundary are substituted. Tests cover undeclared

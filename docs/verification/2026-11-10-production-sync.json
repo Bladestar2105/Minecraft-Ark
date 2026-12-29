@@ -995,23 +995,23 @@
     },
     "dependency_artifacts": {
       "ArkDinos": {
-        "file": "/Users/stelios/Programmierung/Minecraft/output/dino-current-runtime-20261110/candidate-6bb0c5ef/ArkDinos-1.2.0.jar",
+        "file": "ArkDinos-1.2.0.jar",
         "sha256": "6bb0c5efce44532ea66c18e3cfbffa1c973c893d3fcfbd93d29a5115f47df970"
       },
       "Paper": {
-        "file": "/Users/stelios/Programmierung/Minecraft/output/live-dependency-stack-20261110/private/server/paper.jar",
+        "file": "paper.jar",
         "sha256": "d158542561e440c4026be7ccb32f551ee88313864792f38ea0ce5d1b88f1b27c"
       },
       "WorldEdit": {
-        "file": "/Users/stelios/Programmierung/Minecraft/output/live-dependency-stack-20261110/private/server/plugins/worldedit-bukkit-7.4.6.jar",
+        "file": "plugins/worldedit-bukkit-7.4.6.jar",
         "sha256": "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91"
       },
       "WorldGuard": {
-        "file": "/Users/stelios/Programmierung/Minecraft/output/live-dependency-stack-20261110/private/server/plugins/worldguard-bukkit-7.0.21.jar",
+        "file": "plugins/worldguard-bukkit-7.0.21.jar",
         "sha256": "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9"
       },
       "GriefPrevention": {
-        "file": "/Users/stelios/Programmierung/Minecraft/output/live-dependency-stack-20261110/private/server/plugins/GriefPrevention.jar",
+        "file": "plugins/GriefPrevention.jar",
         "sha256": "83d199575808ddbab49de36990b99ed1e5549a8c4e844a9906ac30e90fe51701"
       }
     },
@@ -1123,7 +1123,7 @@
         {
           "name": "Corner recovery makes net inward progress and accepts a fresh native path without jitter-only success",
           "status": "failed",
-          "error": "AssertionError [ERR_ASSERTION]: Corner failed to move at least3 blocks inward: 0\n    at file:///Users/stelios/Programmierung/Minecraft/output/main-release-20261107/repository/dino-plugin/aquatic-runtime-test.mjs:272:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///Users/stelios/Programmierung/Minecraft/output/main-release-20261107/repository/dino-plugin/aquatic-runtime-test.mjs:102:148)\n    at async file:///Users/stelios/Programmierung/Minecraft/output/main-release-20261107/repository/dino-plugin/aquatic-runtime-test.mjs:265:3"
+          "error": "AssertionError [ERR_ASSERTION]: Corner failed to move at least3 blocks inward: 0\n    at dino-plugin/aquatic-runtime-test.mjs:272:12\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (dino-plugin/aquatic-runtime-test.mjs:102:148)\n    at async dino-plugin/aquatic-runtime-test.mjs:265:3"
         }
       ],
       "probe": {

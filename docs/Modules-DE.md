@@ -2,14 +2,15 @@
 
 [English](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) · [Installation](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation-DE) · [All-in-One](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One-DE)
 
-Das Paket enthält sieben getrennt gebaute Projektplugins. Der neue Standardstack installiert sechs; **ArkAccessBridge ist ausgenommen**.
+Das Paket enthält acht Projektplugins. Das Setup installiert sechs davon. **ArkAccessBridge und ArkJurassic sind optional.**
 
 | CLI-Name | Plugin | Aufgabe | Abhängigkeit |
 | --- | --- | --- | --- |
 | `accounts` | ArkAccounts | Gemeinsame Passwörter, Wiederherstellung, Profil/Statistiken, gemeinsame Spieleranmeldung, aktuelle OP-Prüfung und private API | Grundlage für Wardrobe/Support |
 | `wardrobe` | ArkWardrobe | Eigene Skins, Editorablage, Aktivierung und Signierung | ArkAccounts; SkinsRestorer |
 | `support` | ArkSupport | Dauerhafte Anfragen, Antworten und Hinweise im Spiel | ArkAccounts |
-| `dino` | ArkDinos 1.2.2 | Acht Modelle, Weltbegegnungen, Zähmen, Reitfreigabe, Oberflächenschwimmen, Kampf und Pteranodon-Flug | BetterModel, Geyser-Bridge/-Utilities, PacketEvents und Java-/Bedrock-Pakete |
+| `dino` | ArkDinos 1.2.3 | Neun Modelle, Weltbegegnungen, Zähmen, Reitfreigabe, Oberflächenschwimmen, Kampf und Pteranodon-Flug | BetterModel, Geyser-Bridge/-Utilities, PacketEvents und Java-/Bedrock-Pakete |
+| `jurassic` | ArkJurassic | Inselwelt und Parktour | Optional, mit `dino` und `atlas` für Tiere und Karten |
 | `atlas` | ArkAtlas | Atlas im Spiel | Getrenntes Spielplugin |
 | `panel` | ArkPanelBridge | Laufzeitdaten und Verwaltungsbrücke | Getrenntes Verwaltungsplugin |
 | `access` | ArkAccessBridge | Integration bestehender Offline-/AuthMe-Installationen (1.1.1) | Getrennt geprüfte Migration; kein Standard im neuen Stack |
@@ -24,7 +25,7 @@ Bei geprüften vorgebauten JARs werden die Namen durch Kommas getrennt:
 python3 scripts/setup.py --modules dino,atlas,panel,accounts,support
 ```
 
-Dieses Beispiel behält Support und lässt Wardrobe weg. `wardrobe` oder `support` ohne `accounts` wird abgelehnt. Führe das Setup in einem neuen Verzeichnis aus, bevor `.env`, `data`, `secrets` oder `panel-state` angelegt werden. Beim Quellcodebau zuerst `python3 scripts/build_plugins.py` ausführen. Die Auswahl bestimmt die Installation; das ZIP enthält trotzdem alle sieben JARs.
+Dieses Beispiel behält Support und lässt Wardrobe weg. `wardrobe` oder `support` ohne `accounts` wird abgelehnt. Führe das Setup in einem neuen Verzeichnis aus, bevor `.env`, `data`, `secrets` oder `panel-state` angelegt werden. Beim Quellcodebau zuerst `python3 scripts/build_plugins.py` ausführen. Die Auswahl bestimmt die Installation; das ZIP enthält trotzdem alle acht JARs.
 
 Der Browser fragt die tatsächlich verfügbaren Serverfunktionen ab. Ohne Wardrobe werden Skins und Signierung ausgeblendet, ohne Support die Anfragen. Profil/Konto und Passwortzurücksetzungen der Verwaltung unter **Spieler** gehören zu Accounts und bleiben verfügbar. Eine fehlgeschlagene Modulabfrage zeigt eine Fehlermeldung mit Wiederholungsmöglichkeit statt eine erfolgreiche Installation zu behaupten.
 

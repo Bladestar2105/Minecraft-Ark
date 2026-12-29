@@ -9,7 +9,7 @@ import static java.lang.constant.ConstantDescs.*;
 
 /** Apply the reviewed entity-property receiver guard to the pinned GeyserUtils jar; Java25, no dependencies. */
 public final class GeyserUtilsEntityPropertyValidationFix {
-    private static final String INPUT_SHA = "8ed7b7dbece8341277652d4ee01706913e725cdf19b9664025bbb870299ec12a";
+    private static final String INPUT_SHA = "cef0d67048d6ef560127bce674f9865f1b18da3046ee12380cc5ced10671937e";
     private static final String TARGET = "me/zimzaza4/geyserutils/geyser/GeyserUtils.class";
     private static final String HELPER = "ark$handleEntityProperty";
     private static final String OTHER_PACKETS = "ark$handleOtherCustomPacket";

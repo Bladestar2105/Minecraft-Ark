@@ -1,8 +1,8 @@
 [
   {
-    "name": "paper-api-26.3.build.277-stable.jar",
-    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.277-stable/paper-api-26.3.build.277-stable.jar",
-    "sha256": "22b7a285faddef87baf2c26f5b309973181a1e7823553c1c2dbcd2711e300cce"
+    "name": "paper-api-26.3.build.278-stable.jar",
+    "url": "https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.3.build.278-stable/paper-api-26.3.build.278-stable.jar",
+    "sha256": "f6fb2faf1d03cbe62b012e278e7d967fe7a480cd109b5499e8d269b4079c888f"
   },
   {
     "name": "adventure-api-5.2.0.jar",
@@ -75,9 +75,9 @@
     "sha256": "9825ee68a0dc4cd2b53e2f532502401b2211bad9b77e8b04882d9e64487283ff"
   },
   {
-    "name": "floodgate-spigot-2.2.5-b141.jar",
-    "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot",
-    "sha256": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e"
+    "name": "floodgate-spigot-2.2.5-b143.jar",
+    "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot",
+    "sha256": "139e2cf7fbe5cc58f2533c1fc560395cbf1b7cd304667c6b19537e1486c628f1"
   },
   {
     "name": "packetevents-spigot-2.15.1.jar",
@@ -92,14 +92,14 @@
     "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3"
   },
   {
-    "name": "bettermodel-3.8.0-paper.jar",
-    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.8.0/bettermodel-3.8.0-paper.jar",
-    "sha256": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3"
+    "name": "bettermodel-3.9.0-paper.jar",
+    "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/FdCNwdpK/bettermodel-3.9.0-paper.jar",
+    "sha256": "d562d9636364a42447060acfe44de8fab47b158f072fcce6b0a4c8da47b7bc92"
   },
   {
-    "name": "geyser-spigot-2.12.2-b1333.jar",
-    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/spigot",
-    "sha256": "619df9192645e3a79f4f5444495f3feb8800224085c101e1f423e7ee7ce30dc7"
+    "name": "geyser-spigot-2.13.0-b1359.jar",
+    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1359/downloads/spigot",
+    "sha256": "0303a7bbdab52ba7d8474b45aea3336119228687ef696cae9d95f397ba32695a"
   },
   {
     "name": "worldedit-bukkit-7.4.6.jar",
@@ -107,8 +107,8 @@
     "sha256": "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91"
   },
   {
-    "name": "worldguard-bukkit-7.0.21-api.jar",
-    "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
-    "sha256": "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9"
+    "name": "worldguard-bukkit-7.0.22-api.jar",
+    "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/dsmlZDF4/worldguard-bukkit-7.0.22.jar",
+    "sha256": "63cd44720f57312dc23bdeddab8996c4a9453f977ed7fece546fedb916e42291"
   }
 ]

@@ -7,18 +7,18 @@ Use Docker with Compose v2, Python 3.10+ and **JDK 25** for the source build. Pr
 ## Fresh source checkout
 
 ```sh
-git clone --branch app-2026-11-16 https://github.com/Bladestar2105/Minecraft-Ark.git
+git clone --branch app-2026-12-29 https://github.com/Bladestar2105/Minecraft-Ark.git
 cd Minecraft-Ark
 # Set JAVA_HOME to JDK 25 if PATH uses another JDK.
 python3 scripts/build_plugins.py
 python3 scripts/setup.py
 ```
 
-Do **not** create `.env`, `data`, `secrets` or `panel-state` before fresh setup. It refuses existing installations. The build creates all seven project JARs and their hash manifest. Setup installs six default modules, downloads the fixed [world-2026-11-06 snapshot](https://github.com/Bladestar2105/Minecraft-Ark/wiki/World-Download), installs pinned third-party dependencies and generates local `.env`/secrets. [Module selection](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) can omit Wardrobe or Support; both require Accounts.
+Do **not** create `.env`, `data`, `secrets` or `panel-state` before fresh setup. It refuses existing installations. The build creates all eight project JARs and their hash manifest. Setup installs six default modules, downloads the fixed [world-2026-11-06 snapshot](https://github.com/Bladestar2105/Minecraft-Ark/wiki/World-Download), installs pinned third-party dependencies and generates local `.env`/secrets. [Module selection](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) can omit Wardrobe or Support; both require Accounts.
 
 If you use a verified binary ZIP, skip the JDK/build step and follow [All-in-One](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One). Setup never accepts the EULA or starts services.
 
-With the dinosaur module, provide a player-reachable address during setup: `python3 scripts/setup.py --portal-url https://mc.example.org/`. Java downloads the generated model pack through `/resources/dinos.zip`; `localhost` is suitable only for local tests. This requires the default `admin` profile. Without that profile, host the generated `data/plugins/BetterModel/build.zip` yourself and update `resource-pack` in `data/server.properties`. Java and Bedrock require their respective resource packs. The eight models and flight controls are a prototype; visual acceptance on actual Java/Bedrock devices remains open.
+With the dinosaur module, provide a player-reachable address during setup: `python3 scripts/setup.py --portal-url https://mc.example.org/`. Java downloads the generated model pack through `/resources/dinos.zip`; `localhost` is suitable only for local tests. This requires the default `admin` profile. Without that profile, host the generated `data/plugins/BetterModel/build.zip` yourself and update `resource-pack` in `data/server.properties`. Java and Bedrock require their respective resource packs. Check rendering and controls for all nine models on the devices you use.
 
 ## Review and start
 
@@ -36,6 +36,8 @@ The generated configuration enables the admin/player applications through `COMPO
 
 The fresh stack uses Java `online-mode=true` and Floodgate for Bedrock; AuthMe/ArkAccessBridge are not installed by default. Existing offline/AuthMe servers need a separate identity migration. Never switch an active server's online/offline mode casually or copy private account links into a public package.
 
+**Existing ArkAccessBridge installations** must keep AuthMe 6.1.0 out of this upgrade. Its premium login API is incompatible with ArkAccessBridge 1.1.1. Preserve account protection and test a compatible pairing in isolation before changing either plugin.
+
 ## Public HTTPS access
 
 For a public address such as `https://mc.example.org`, let Caddy terminate HTTPS and proxy the entire hostname to the panel's private HTTP port 8090. Preserve the original `Host` and forward `X-Forwarded-Proto`. Players and administrators share the login and interface at `/`; personal API requests use `/api/player/*`, and port 8091 remains internal. If Caddy runs on another host, bind 8090 to a dedicated private interface and allow only the proxy through the firewall; the default loopback binding is reachable only locally.
@@ -50,6 +52,8 @@ Replace the example hostname in both allowlists. The documentation-only IP `192.
 HTTPS proxying does not replace the existing game-port forwarding: keep Java TCP 25565 and Bedrock TCP/UDP 19132 for the current Geyser/NetherNet configuration. No PROXY protocol or Caddy Layer 4 change is needed. If you already operate private console DNS, retain TCP/UDP 53 for its intended clients only.
 
 ## Before inviting players
+
+On Paper 26.3 build 278, Geyser 2.13.0-b1359 needs the Java 26.4.1 protocol. Setup installs [ViaVersion 5.13.2](https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.2) to support it. Check both plugins in the server console with `version ViaVersion` and `geyser version`.
 
 Check Multiverse-Core/-Inventories/-Portals, protection, quests, Geyser/Floodgate and selected project modules. Keep the server closed if inventory separation or protection is unavailable. Use a fresh non-OP test player to visit both worlds, recover separate inventories, build outside protected areas and try an atlas, dinosaur and quest.
 

@@ -9,9 +9,9 @@ import java.util.HexFormat;
 import java.util.zip.*;
 import static java.lang.constant.ConstantDescs.*;
 
-/** Rebuilds one optional hook at WorldGuard 7.0.21's regional DENY_SPAWN check. */
+/** Rebuilds one optional hook at WorldGuard 7.0.22's regional DENY_SPAWN check. */
 public final class WorldGuardOwnedHatchFix {
-    private static final String INPUT_SHA = "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9";
+    private static final String INPUT_SHA = "63cd44720f57312dc23bdeddab8996c4a9453f977ed7fece546fedb916e42291";
     private static final ClassDesc LISTENER = ClassDesc.of("com.sk89q.worldguard.bukkit.listener.WorldGuardEntityListener");
     private static final ClassDesc EVENT = ClassDesc.of("org.bukkit.event.entity.CreatureSpawnEvent");
     private static final ClassDesc REASON = EVENT.nested("SpawnReason");

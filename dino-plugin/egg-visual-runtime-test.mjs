@@ -133,7 +133,7 @@ async function stop(){clients.forEach(c=>c.close());await command('save-all flus
 try {
  for(const name of ['libraries','versions','cache'])await symlink(`${cache}/${name}`,`${directory}/${name}`);
  await mkdir(`${directory}/plugins/ArkDinos`,{recursive:true});await copyFile(paperJar,`${directory}/paper.jar`);
- await copyFile(process.env.DINO_EGG_PLUGIN_JAR??`${plugin}build/ArkDinos-1.2.2.jar`,`${directory}/plugins/ArkDinos.jar`);
+ await copyFile(process.env.DINO_EGG_PLUGIN_JAR??`${plugin}build/ArkDinos-1.2.3.jar`,`${directory}/plugins/ArkDinos.jar`);
  const modelCache=process.env.DINO_MODEL_STACK_CACHE??`${root}output/live-dependency-stack-20261110/private/server`;
  if(protectedHatches)await configureHatchProtection({directory,modelCache,report,root});
  if(!process.env.DINO_EGG_FALLBACK){

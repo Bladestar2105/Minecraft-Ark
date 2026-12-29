@@ -22,7 +22,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "dino-plugin/src/encounter"
-DEFAULT_PLUGIN_SHA256 = "064c4337bea6a35a1689b95861d24935f32bbde9998e3152dd4656a2b78e62bc"
+DEFAULT_PLUGIN_SHA256 = "114b2ea00fbdea89c5bc974f0c4cec176ea12d4722824a2ee94212eb95d68dd8"
 
 
 def install_model_plugins(source, plugins):
@@ -52,7 +52,7 @@ def main():
     parser.add_argument("--paper-cache", type=Path, default=os.environ.get("SCENE_PAPER_CACHE"))
     parser.add_argument("--paper-jar", type=Path, default=os.environ.get("SCENE_PAPER_JAR"))
     parser.add_argument("--java-home", type=Path, default=os.environ.get("JAVA_HOME"))
-    parser.add_argument("--plugin", type=Path, default=ROOT / "dino-plugin/build/ArkDinos-1.2.2.jar")
+    parser.add_argument("--plugin", type=Path, default=ROOT / "dino-plugin/build/ArkDinos-1.2.3.jar")
     parser.add_argument("--plugin-sha256", default=DEFAULT_PLUGIN_SHA256, help="Require the reviewed JAR hash; override explicitly for another candidate")
     parser.add_argument("--output", type=Path, default=os.environ.get("SCENE_TEST_OUTPUT", tempfile.gettempdir()))
     parser.add_argument("--chase-only", action="store_true", help="Observe the whole unchanged encounter; require real chase/flee and automatic cleanup")

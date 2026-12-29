@@ -1,11 +1,11 @@
 [
   {
     "project": "multiverse-core",
-    "name": "multiverse-core-5.8.2.jar",
-    "version_id": "de7TbcZG",
-    "version": "5.8.2",
-    "url": "https://cdn.modrinth.com/data/3wmN97b8/versions/de7TbcZG/multiverse-core-5.8.2.jar",
-    "sha512": "1165c96755229583477d120485b49ddf731f44a97e17b99f955892e8e90d1f6b24d2e06bd15b6fc4240197c32970592a2af2febe31044afed949dc2d722d17a8",
+    "name": "multiverse-core-5.9.0.jar",
+    "version_id": "2KFzaPNh",
+    "version": "5.9.0",
+    "url": "https://cdn.modrinth.com/data/3wmN97b8/versions/2KFzaPNh/multiverse-core-5.9.0.jar",
+    "sha512": "ffac44429f64e68a5dea9b0463e2ac70daedbe0e13bb2f7285355a94c30cfbb67c0076a6a9c5cbdeda647523b4f140f0f61d051f1ddfc71ffbb665c384fa4760",
     "kind": "plugin"
   },
   {
@@ -19,11 +19,11 @@
   },
   {
     "project": "multiverse-inventories",
-    "name": "multiverse-inventories-5.3.6.jar",
-    "version_id": "86s1EwyC",
-    "version": "5.3.6",
-    "url": "https://cdn.modrinth.com/data/qvdtDX3s/versions/86s1EwyC/multiverse-inventories-5.3.6.jar",
-    "sha512": "e587c873e1a01a48d79dabadc629113d68fe11240b85c970f481b62ebfcf5f8c3adffa9c5a5c601db0437b5c873312a02492a191ac8504a66ce4fed48a0d7438",
+    "name": "multiverse-inventories-5.3.7.jar",
+    "version_id": "HfOi4VU9",
+    "version": "5.3.7",
+    "url": "https://cdn.modrinth.com/data/qvdtDX3s/versions/HfOi4VU9/multiverse-inventories-5.3.7.jar",
+    "sha512": "817617ee4d81af7ee8313b1965aa386e02a98972ee5128d3bd1e08211a7e4e67ca73c05666d437d8a8046d5a8cdc60c28ae742a1fc6b4302f7f7ed3d33d56e21",
     "kind": "plugin"
   },
   {
@@ -37,15 +37,15 @@
   },
   {
     "project": "worldguard",
-    "name": "worldguard-bukkit-7.0.21.jar",
-    "version_id": "fiHLM6oY",
-    "version": "7.0.21",
-    "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
+    "name": "worldguard-bukkit-7.0.22.jar",
+    "version_id": "dsmlZDF4",
+    "version": "7.0.22",
+    "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/dsmlZDF4/worldguard-bukkit-7.0.22.jar",
     "kind": "plugin",
-    "source_sha256": "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9",
-    "sha256": "347616fd03d7c6b7f5599db030a93ccc7c3256f650126c5c7065de2a67703e20",
+    "source_sha256": "63cd44720f57312dc23bdeddab8996c4a9453f977ed7fece546fedb916e42291",
+    "sha256": "3b5278a95d59021f0df74f477e7a7d1cf8320e2833f6fac38fadc3a8bd706e66",
     "patch": "worldguard-owned-egg-hatch",
-    "bundled_path": "runtime-dependencies/worldguard-bukkit-7.0.21.jar"
+    "bundled_path": "runtime-dependencies/worldguard-bukkit-7.0.22.jar"
   },
   {
     "project": "griefprevention",
@@ -95,17 +95,25 @@
     "kind": "datapack"
   },
   {
-    "project": "geyser",
-    "name": "Geyser-Spigot.jar",
-    "version": "2.12.2-b1333",
-    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/spigot",
-    "sha256": "619df9192645e3a79f4f5444495f3feb8800224085c101e1f423e7ee7ce30dc7",
+    "project": "viaversion",
+    "name": "ViaVersion-5.13.2.jar",
+    "version": "5.13.2",
+    "url": "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar",
+    "sha256": "89272f936bc2248a0329a35962f1d8ef56ce0fb4f1bab203ecb6145502f4dc00",
     "kind": "plugin"
   },
   {
-    "name": "floodgate-spigot-2.2.5-b141.jar",
-    "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot",
-    "sha256": "21570aff9ce17d6983928e8552777760e1ede5050026b04c686b0ae112e6fd7e",
+    "project": "geyser",
+    "name": "Geyser-Spigot.jar",
+    "version": "2.13.0-b1359",
+    "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.13.0/builds/1359/downloads/spigot",
+    "sha256": "0303a7bbdab52ba7d8474b45aea3336119228687ef696cae9d95f397ba32695a",
+    "kind": "plugin"
+  },
+  {
+    "name": "floodgate-spigot-2.2.5-b143.jar",
+    "url": "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot",
+    "sha256": "139e2cf7fbe5cc58f2533c1fc560395cbf1b7cd304667c6b19537e1486c628f1",
     "kind": "plugin"
   },
   {
@@ -132,10 +140,10 @@
   },
   {
     "project": "bettermodel",
-    "name": "bettermodel-3.8.0-paper.jar",
-    "version": "3.8.0",
-    "url": "https://github.com/toxicity188/BetterModel/releases/download/3.8.0/bettermodel-3.8.0-paper.jar",
-    "sha256": "84564db15e8faed0e475c1e4eca6ab9da4b23fe187557e8a6a4649371ce03cf3",
+    "name": "bettermodel-3.9.0-paper.jar",
+    "version": "3.9.0",
+    "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/FdCNwdpK/bettermodel-3.9.0-paper.jar",
+    "sha256": "d562d9636364a42447060acfe44de8fab47b158f072fcce6b0a4c8da47b7bc92",
     "kind": "plugin"
   },
   {
@@ -143,9 +151,9 @@
     "name": "GeyserModelEngine-1.0.10.jar",
     "version": "1.0.10+task-publication",
     "url": "https://github.com/GeyserExtensionists/GeyserModelEngine/releases/download/latest/GeyserModelEngine-1.0.10.jar",
-    "sha256": "a2852e583e7eef29e637b639809b93e53c475b224cfc20598aa049aacf12940c",
+    "sha256": "2073e07fc7e78f24a5ab8d38846383bcf3ad744bd7dfaa7db7d86094d109cdb8",
     "kind": "plugin",
-    "source_sha256": "3526a2a20a708f3daef563aea5667e96e0c469b31e55128af52778fd87aff621",
+    "source_sha256": "48f53e0460c6103bcb9bba62911a5a7b76c3446e343d38e11ca66cb8c37befb6",
     "patch": "geyser-model-engine-task-publication",
     "bundled_path": "runtime-dependencies/GeyserModelEngine-1.0.10.jar"
   },
@@ -162,7 +170,7 @@
     "name": "geyserutils-spigot-1.0-SNAPSHOT.jar",
     "version": "1.0-SNAPSHOT",
     "url": "https://github.com/GeyserExtensionists/GeyserUtils/releases/download/latest/geyserutils-spigot-1.0-SNAPSHOT.jar",
-    "sha256": "1de02334a7449929aa0577876ea2bba12eb5fb314048e9fbc21e4171b09c2542",
+    "sha256": "583c757dfce75f5231d8be9b2609217344bbdff474a6c4167bc8de5a5ceadfa4",
     "kind": "plugin"
   },
   {
@@ -170,9 +178,9 @@
     "name": "geyserutils-geyser-1.0-SNAPSHOT.jar",
     "version": "1.0-SNAPSHOT+property-validation",
     "url": "https://github.com/GeyserExtensionists/GeyserUtils/releases/download/latest/geyserutils-geyser-1.0-SNAPSHOT.jar",
-    "sha256": "3d764418b47dfbaba0fb20bd3d3fa471b02e77a4a32c73d147a6e366bfe1214a",
+    "sha256": "e64c4a787433750c879997733a4977a872687bb33a5b331c7b646778c27a7c81",
     "kind": "geyser-extension",
-    "source_sha256": "8ed7b7dbece8341277652d4ee01706913e725cdf19b9664025bbb870299ec12a",
+    "source_sha256": "cef0d67048d6ef560127bce674f9865f1b18da3046ee12380cc5ced10671937e",
     "patch": "geyser-utils-entity-property-validation",
     "bundled_path": "runtime-dependencies/geyserutils-geyser-1.0-SNAPSHOT.jar"
   },

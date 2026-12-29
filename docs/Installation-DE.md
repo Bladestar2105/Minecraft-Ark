@@ -7,18 +7,18 @@ Für den Quellcodebau werden Docker mit Compose v2, Python 3.10+ und **JDK 25** 
 ## Neuer Quellcode-Checkout
 
 ```sh
-git clone --branch app-2026-11-16 https://github.com/Bladestar2105/Minecraft-Ark.git
+git clone --branch app-2026-12-29 https://github.com/Bladestar2105/Minecraft-Ark.git
 cd Minecraft-Ark
 # JAVA_HOME auf JDK 25 setzen, falls PATH ein anderes JDK verwendet.
 python3 scripts/build_plugins.py
 python3 scripts/setup.py
 ```
 
-Lege `.env`, `data`, `secrets` oder `panel-state` **nicht** vor dem neuen Setup an. Vorhandene Installationen werden abgelehnt. Der Bau erzeugt alle sieben Projekt-JARs und deren Hashmanifest. Das Setup installiert sechs Standardmodule, lädt den festen [Weltstand world-2026-11-06](https://github.com/Bladestar2105/Minecraft-Ark/wiki/World-Download-DE), installiert festgelegte Fremdabhängigkeiten und erzeugt lokale `.env`-/Geheimnisdateien. Über die [Modulauswahl](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules-DE) können Wardrobe oder Support entfallen; beide benötigen Accounts.
+Lege `.env`, `data`, `secrets` oder `panel-state` **nicht** vor dem neuen Setup an. Vorhandene Installationen werden abgelehnt. Der Bau erzeugt alle acht Projekt-JARs und deren Hashmanifest. Das Setup installiert sechs Standardmodule, lädt den festen [Weltstand world-2026-11-06](https://github.com/Bladestar2105/Minecraft-Ark/wiki/World-Download-DE), installiert festgelegte Fremdabhängigkeiten und erzeugt lokale `.env`-/Geheimnisdateien. Über die [Modulauswahl](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules-DE) können Wardrobe oder Support entfallen; beide benötigen Accounts.
 
 Bei einem geprüften Binär-ZIP entfällt der JDK-/Bauschritt; siehe [All-in-One](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One-DE). Das Setup akzeptiert keine EULA und startet keine Dienste.
 
-Mit dem Dino-Modul gib beim Setup eine für Spieler erreichbare Adresse an: `python3 scripts/setup.py --portal-url https://mc.example.org/`. Java lädt das erzeugte Modellpaket über `/resources/dinos.zip`; `localhost` eignet sich nur für lokale Tests. Das voreingestellte Profil `admin` muss dafür laufen. Ohne dieses Profil musst du das erzeugte `data/plugins/BetterModel/build.zip` selbst bereitstellen und `resource-pack` in `data/server.properties` anpassen. Java und Bedrock verlangen das jeweilige Ressourcenpaket. Die acht Modelle und Flugsteuerung sind ein Prototyp; die Sichtprüfung auf echten Java-/Bedrock-Geräten steht noch aus.
+Mit dem Dino-Modul gib beim Setup eine für Spieler erreichbare Adresse an: `python3 scripts/setup.py --portal-url https://mc.example.org/`. Java lädt das erzeugte Modellpaket über `/resources/dinos.zip`; `localhost` eignet sich nur für lokale Tests. Das voreingestellte Profil `admin` muss dafür laufen. Ohne dieses Profil musst du das erzeugte `data/plugins/BetterModel/build.zip` selbst bereitstellen und `resource-pack` in `data/server.properties` anpassen. Java und Bedrock verlangen das jeweilige Ressourcenpaket. Prüfe Darstellung und Steuerung der neun Modelle auf den verwendeten Geräten.
 
 ## Prüfen und starten
 
@@ -36,6 +36,8 @@ Die erzeugte Konfiguration aktiviert Verwaltung und Spieleranwendung mit `COMPOS
 
 Der neue Stack verwendet Java-`online-mode=true` und Floodgate für Bedrock; AuthMe/ArkAccessBridge werden nicht standardmäßig installiert. Bestehende Offline-/AuthMe-Server benötigen eine getrennte Identitätsmigration. Ändere den Identitätsmodus eines aktiven Servers nicht beiläufig und übernimm keine privaten Kontoverknüpfungen in öffentliche Pakete.
 
+**Bei bestehender ArkAccessBridge** darf AuthMe 6.1.0 nicht mit diesem Update eingespielt werden. Die geänderte Premium-Anmeldung ist mit ArkAccessBridge 1.1.1 inkompatibel. Behalte den Kontoschutz bei und prüfe eine kompatible Kombination separat, bevor du eines der beiden Plugins wechselst.
+
 ## Öffentlicher HTTPS-Zugang
 
 Für eine öffentliche Adresse wie `https://mc.example.org` übernimmt Caddy HTTPS und leitet den gesamten Hostnamen an den privaten HTTP-Port 8090 des Panels weiter. Erhalte den ursprünglichen `Host` und leite `X-Forwarded-Proto` weiter. Spieler und Verwaltung verwenden Anmeldung und Oberfläche unter `/`; persönliche API-Anfragen nutzen `/api/player/*`, Port 8091 bleibt intern. Läuft Caddy auf einem anderen Host, binde 8090 an eine bestimmte private Schnittstelle und erlaube in der Firewall nur den Proxy; die voreingestellte Loopback-Bindung ist ausschließlich lokal erreichbar.
@@ -50,6 +52,8 @@ Ersetze den Beispielhostnamen in beiden Zulassungslisten. Die reine Dokumentatio
 Der HTTPS-Proxy ersetzt keine vorhandenen Spielport-Weiterleitungen: Behalte Java TCP 25565 und Bedrock TCP/UDP 19132 für die aktuelle Geyser-/NetherNet-Konfiguration bei. Weder PROXY-Protokoll noch Änderungen an Caddy Layer 4 sind nötig. Betreibst du bereits privates Konsolen-DNS, bleiben TCP/UDP 53 auf dessen vorgesehene Clients begrenzt.
 
 ## Vor der Einladung von Spielern
+
+Auf Paper 26.3 Build 278 benötigt Geyser 2.13.0-b1359 das Java-Protokoll von 26.4.1. Das Setup installiert dafür [ViaVersion 5.13.2](https://github.com/ViaVersion/ViaVersion/releases/tag/5.13.2). Prüfe mit `version ViaVersion` und `geyser version` in der Konsole, ob beide Plugins aktiv sind.
 
 Prüfe Multiverse-Core/-Inventories/-Portals, Schutz, Missionen, Geyser/Floodgate und die gewählten Projektmodule. Bleibt Inventartrennung oder Schutz aus, halte den Server geschlossen. Teste mit einem neuen Nicht-OP-Spieler beide Welten, getrennte Inventare, Bauen außerhalb geschützter Bereiche sowie Atlas, Dino und eine Mission.
 

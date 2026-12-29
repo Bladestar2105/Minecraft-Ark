@@ -33,11 +33,11 @@ progress and points needed for the next rank.
 
 ## Dinosaurs
 
-ArkDinos 1.2.2 includes eight original species: T-Rex, Triceratops, Stegosaurus, Brachiosaurus, Velociraptor, Pteranodon, Dilophosaurus and wild Mosasaurus. Accept the server resource packs on Java and Bedrock. Wild animals can appear throughout suitable loaded terrain in configured dinosaur worlds and wander without a fixed home territory. Fences already present in older worlds remain physical obstacles.
+ArkDinos 1.2.3 has nine species, including Gallimimus on the Jurassic islands. The original eight are T-Rex, Triceratops, Stegosaurus, Brachiosaurus, Velociraptor, Pteranodon, Dilophosaurus and the wild Mosasaurus. Accept the server resource packs on Java and Bedrock. Wild animals can appear throughout suitable loaded terrain in configured dinosaur worlds and wander without a fixed home territory. Fences already present in older worlds remain physical obstacles.
 
 Taming in dinosaur worlds requires species food and a finishing item. **T-Rex needs twelve raw-meat feeds, twenty seconds apart, then a bone**; Raptor and Dilo need five meat feeds, ten seconds apart, then a bone. See [all food recipes](Dino-Riding.md) for fish eaters and herbivores. The legacy single-seed system only applies outside prototype worlds.
 
-**Empty main hand + use** mounts an available adult. For its owner, **sneak + use** opens Follow, Stay, Free wander, riding permission and separately confirmed Release. Pets start private; “Reiten: öffentlich” allows guests to ride without transferring ownership or care rights. There is still one seat. Sprint accelerates and sneak dismounts. Pteranodon takes off with jump and flies at twelve blocks per second, or eighteen while sprinting.
+**Empty main hand + use** mounts an available adult. For its owner, **sneak + use** opens Follow, Stay, Free wander, riding permission and separately confirmed Release. Pets start private; “Reiten: öffentlich” allows guests to ride without transferring ownership or care rights. In dinosaur worlds, adult T-Rex, Triceratops, Stegosaurus and Brachiosaurus can carry a [second rider](Dino-Riding.md#riding-together) when public riding is enabled. Sprint accelerates and sneak dismounts. Pteranodon takes off with jump and flies at twelve blocks per second, or eighteen while sprinting.
 
 Land dinosaurs rise to an open water surface while ridden, in Stay and with an offline owner. Wild predators hunt Survival players. Owned adults defend their owner and themselves; Stay pauses automatic combat. The attack button commands an aimed mounted attack. Owners and tame pets are protected, and server protection rules apply to other players. Animals neither load distant chunks nor teleport after you. See [riding details and limits](Dino-Riding.md).
 
@@ -77,6 +77,6 @@ Read [Account security](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Acco
 
 In Survival, feed an injured owned animal its normal primary food to restore up to two hearts every two seconds before growth or breeding. `/dinos` lists only your tamed animals. Hold a normal compass in either hand and click **[Kompass]** to select one. It follows loaded animals and otherwise points to the last recorded position. Travel to the target world and select it again for cross-world targets. Animals already unloaded before this update are first indexed when their area next loads.
 
-T-Rex hits deal five hearts on Normal before armor. Accepted taming food protects only the feeding player while progress remains valid; their positive melee or arrow hit clears that progress and protection. The recipe remains twelve feeds twenty seconds apart and one bone. An owned adult Pteranodon in Follow can accompany its owner flying another owned Pteranodon.
+T-Rex hits deal five hearts on Normal before armor. A wild T-Rex can still attack you during taming. The recipe remains twelve feeds twenty seconds apart and one bone. An owned adult Pteranodon in Follow can accompany its owner flying another owned Pteranodon.
 
 Wild Pteranodons make flights between clear, loaded perches. Hold raw cod, salmon or tropical fish in either hand to lure a nearby animal in sight to land. They remain peaceful until actually hurt, then land and retaliate against the attacker on the ground. A hit temporarily keeps them grounded.
