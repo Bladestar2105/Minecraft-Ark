@@ -17,7 +17,7 @@ import package
 PLUGINS = {"dino": ("ArkDinos", "1.2.3"), "atlas": ("ArkAtlas", "1.0.2"),
            "panel": ("ArkPanelBridge", "1.0.0"), "accounts": ("ArkAccounts", "1.0.2"),
            "wardrobe": ("ArkWardrobe", "1.0.0"), "support": ("ArkSupport", "1.0.2"),
-           "access": ("ArkAccessBridge", "1.1.1"), "jurassic": ("ArkJurassic", "0.1.0")}
+           "access": ("ArkAccessBridge", "1.2.0"), "jurassic": ("ArkJurassic", "0.1.0")}
 
 
 def plugins_fixture(root):

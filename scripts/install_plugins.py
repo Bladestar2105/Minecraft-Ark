@@ -16,7 +16,7 @@ from fetch_world import safe_path
 PLUGINS = {"dino": ("ArkDinos", "1.2.3"), "atlas": ("ArkAtlas", "1.0.2"),
            "panel": ("ArkPanelBridge", "1.0.0"), "accounts": ("ArkAccounts", "1.0.2"),
            "wardrobe": ("ArkWardrobe", "1.0.0"), "support": ("ArkSupport", "1.0.2"),
-           "access": ("ArkAccessBridge", "1.1.1"), "jurassic": ("ArkJurassic", "0.1.0")}
+           "access": ("ArkAccessBridge", "1.2.0"), "jurassic": ("ArkJurassic", "0.1.0")}
 DEFAULT_MODULES = [module for module in PLUGINS if module not in {"access", "jurassic"}]
 JURASSIC_ATLAS = "config/arkatlas/jurassic_archipelago"
 ATLAS_FILES = ("terrain.png", "sites.yml", "terrain-report.json")

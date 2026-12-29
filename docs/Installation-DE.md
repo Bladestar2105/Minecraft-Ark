@@ -7,7 +7,7 @@ Für den Quellcodebau werden Docker mit Compose v2, Python 3.10+ und **JDK 25** 
 ## Neuer Quellcode-Checkout
 
 ```sh
-git clone --branch app-2026-12-29 https://github.com/Bladestar2105/Minecraft-Ark.git
+git clone --branch app-2026-12-29.1 https://github.com/Bladestar2105/Minecraft-Ark.git
 cd Minecraft-Ark
 # JAVA_HOME auf JDK 25 setzen, falls PATH ein anderes JDK verwendet.
 python3 scripts/build_plugins.py
@@ -36,7 +36,13 @@ Die erzeugte Konfiguration aktiviert Verwaltung und Spieleranwendung mit `COMPOS
 
 Der neue Stack verwendet Java-`online-mode=true` und Floodgate für Bedrock; AuthMe/ArkAccessBridge werden nicht standardmäßig installiert. Bestehende Offline-/AuthMe-Server benötigen eine getrennte Identitätsmigration. Ändere den Identitätsmodus eines aktiven Servers nicht beiläufig und übernimm keine privaten Kontoverknüpfungen in öffentliche Pakete.
 
-**Bei bestehender ArkAccessBridge** darf AuthMe 6.1.0 nicht mit diesem Update eingespielt werden. Die geänderte Premium-Anmeldung ist mit ArkAccessBridge 1.1.1 inkompatibel. Behalte den Kontoschutz bei und prüfe eine kompatible Kombination separat, bevor du eines der beiden Plugins wechselst.
+## ArkAccessBridge aktualisieren
+
+Auf bestehenden Servern mit ArkAccessBridge gehören **ArkAccessBridge 1.2.0** und [AuthMe 6.1.0 für Paper](https://github.com/AuthMe/AuthMeReloaded/releases/tag/6.1.0) (Build 2795) zusammen. Das Setup installiert AuthMe nicht automatisch.
+
+1. Teste das Update zuerst auf einer isolierten Kopie. Stoppe vor dem Austausch den Server und sichere die bisherigen JARs, Kontodaten, Identitätszuordnungen und Konfigurationen.
+2. Ersetze beide JARs zusammen. Belasse pro Plugin nur eine Version. Behalte PacketEvents 2.15.1 und die privaten Zuordnungen bei. In AuthMe bleibt `settings.enablePremium` deaktiviert, weil ArkAccessBridge die Premium-Anmeldung prüft.
+3. Starte den Server und führe in der Konsole `arkaccess status` aus. Öffne den Zugang erst, wenn `ARKACCESS READY` erscheint und du die verwendeten Anmeldewege geprüft hast. Bei Problemen stelle beide alten JARs und die zugehörigen Daten gemeinsam wieder her.
 
 ## Öffentlicher HTTPS-Zugang
 

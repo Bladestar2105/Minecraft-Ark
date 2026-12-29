@@ -7,7 +7,7 @@ Use Docker with Compose v2, Python 3.10+ and **JDK 25** for the source build. Pr
 ## Fresh source checkout
 
 ```sh
-git clone --branch app-2026-12-29 https://github.com/Bladestar2105/Minecraft-Ark.git
+git clone --branch app-2026-12-29.1 https://github.com/Bladestar2105/Minecraft-Ark.git
 cd Minecraft-Ark
 # Set JAVA_HOME to JDK 25 if PATH uses another JDK.
 python3 scripts/build_plugins.py
@@ -36,7 +36,13 @@ The generated configuration enables the admin/player applications through `COMPO
 
 The fresh stack uses Java `online-mode=true` and Floodgate for Bedrock; AuthMe/ArkAccessBridge are not installed by default. Existing offline/AuthMe servers need a separate identity migration. Never switch an active server's online/offline mode casually or copy private account links into a public package.
 
-**Existing ArkAccessBridge installations** must keep AuthMe 6.1.0 out of this upgrade. Its premium login API is incompatible with ArkAccessBridge 1.1.1. Preserve account protection and test a compatible pairing in isolation before changing either plugin.
+## Upgrading ArkAccessBridge
+
+On existing servers that use ArkAccessBridge, pair **ArkAccessBridge 1.2.0** with [AuthMe 6.1.0 for Paper](https://github.com/AuthMe/AuthMeReloaded/releases/tag/6.1.0) (build 2795). Setup does not install AuthMe automatically.
+
+1. Test the upgrade on an isolated copy first. Stop the server before replacing files and back up the previous JARs, accounts, identity mappings and configuration.
+2. Replace both JARs together. Keep only one version of each plugin. Preserve PacketEvents 2.15.1 and private identity mappings. Keep AuthMe's `settings.enablePremium` disabled because ArkAccessBridge verifies premium logins.
+3. Start the server and run `arkaccess status` in the console. Keep access closed until you see `ARKACCESS READY` and have tested the login methods you use. If a check fails, restore both previous JARs and their matching data together.
 
 ## Public HTTPS access
 

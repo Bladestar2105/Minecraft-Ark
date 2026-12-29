@@ -10,17 +10,21 @@ import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientEncryptionResponse;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientLoginStart;
 import com.github.retrooper.packetevents.wrapper.login.server.WrapperLoginServerEncryptionRequest;
+import fr.xephi.authme.premium.MojangSessionClient;
+import fr.xephi.authme.premium.PremiumHandshake;
+import fr.xephi.authme.service.MojangApiService;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
 import java.net.SocketAddress;
-import java.security.PublicKey;
+import java.security.GeneralSecurityException;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
@@ -32,7 +36,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Reuses AuthMe 6.0.1's verifier and codecs, without its name-keyed premium bypass cache. */
+/** Each AuthMe handshake and session result belongs to one live connection. */
 final class PremiumVerifier extends PacketListenerAbstract implements AutoCloseable {
     private enum Phase { PREPARING, CHALLENGED, VERIFYING, VERIFIED, CLOSED }
     static final class Session {
@@ -64,10 +68,11 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
     private final Predicate<String> registered;
     private final BiPredicate<String, SocketAddress> bedrock;
     private final Consumer<Throwable> fatal;
-    private final Object verifier;
-    private final Object mojang;
-    private final Method lookup;
-    private final Method publicKey, start, cleanup, decrypt, complete;
+    private final PremiumHandshake<Void> handshake = new PremiumHandshake<>();
+    private final MojangApiService mojang;
+    private final MojangSessionClient sessionClient;
+    private final ThreadPoolExecutor lookups = new ThreadPoolExecutor(4, 4, 60, TimeUnit.SECONDS,
+        new ArrayBlockingQueue<>(32), Thread.ofPlatform().daemon().name("ark-login-", 0).factory());
     private final Constructor<?> decoder, encoder;
     private final ConcurrentHashMap<Channel, Session> sessions = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<SocketAddress, Session> addresses = new ConcurrentHashMap<>();
@@ -80,18 +85,12 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
         var field = auth.getClass().getDeclaredField("injector");
         field.setAccessible(true);
         Object injector = field.get(auth);
-        Class<?> type = loader.loadClass("fr.xephi.authme.service.PremiumLoginVerifier");
-        verifier = loader.loadClass("ch.jalu.injector.Injector").getMethod("getSingleton", Class.class).invoke(injector, type);
-        Class<?> mojangType = loader.loadClass("fr.xephi.authme.service.MojangApiService");
-        mojang = loader.loadClass("ch.jalu.injector.Injector").getMethod("getSingleton", Class.class).invoke(injector, mojangType);
-        lookup = mojangType.getMethod("fetchUuidByName", String.class);
-        publicKey = type.getMethod("getPublicKey");
-        start = type.getMethod("startVerification", String.class, String.class, UUID.class);
-        cleanup = type.getMethod("cleanupPending", String.class);
-        decrypt = type.getMethod("decryptData", byte[].class);
-        complete = type.getMethod("completeVerification", String.class, byte[].class, byte[].class);
-        decoder = loader.loadClass("fr.xephi.authme.listener.packetevents.AesCfb8Decoder").getDeclaredConstructor(Cipher.class);
-        encoder = loader.loadClass("fr.xephi.authme.listener.packetevents.AesCfb8Encoder").getDeclaredConstructor(Cipher.class);
+        mojang = (MojangApiService) loader.loadClass("ch.jalu.injector.Injector")
+            .getMethod("getSingleton", Class.class).invoke(injector, MojangApiService.class);
+        sessionClient = new MojangSessionClient(plugin.getLogger()::warning);
+        // AuthMe keeps its Netty codecs package-private.
+        decoder = loader.loadClass("fr.xephi.authme.premium.packetevents.AesCfb8Decoder").getDeclaredConstructor(Cipher.class);
+        encoder = loader.loadClass("fr.xephi.authme.premium.packetevents.AesCfb8Encoder").getDeclaredConstructor(Cipher.class);
         decoder.setAccessible(true); encoder.setAccessible(true);
         PacketEvents.getAPI().getEventManager().registerListener(this);
     }
@@ -125,13 +124,13 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
         addresses.put(channel.remoteAddress(), session);
         channel.closeFuture().addListener(ignored -> remove(session));
         session.timeout = channel.eventLoop().schedule(() -> reject(session), 30, TimeUnit.SECONDS);
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        lookups.execute(() -> {
             try {
                 session.registeredAtStart = registered.test(name);
                 if (known != null && !session.registeredAtStart) {
                     throw new IllegalStateException("A bound premium account is no longer registered");
                 }
-                session.expectedUuid = known == null ? lookup(name).orElse(null) : known.mojangUuid();
+                session.expectedUuid = known == null ? mojang.fetchUuidByName(name).orElse(null) : known.mojangUuid();
                 if (known == null && (session.expectedUuid == null || !session.expectedUuid.equals(claimed))) {
                     channel.eventLoop().execute(() -> {
                         if (!pending(session, Phase.PREPARING)) return;
@@ -143,16 +142,15 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
                 channel.eventLoop().execute(() -> {
                     if (!pending(session, Phase.PREPARING)) return;
                     try {
-                        byte[] token = (byte[]) start.invoke(verifier, session.nativeKey, name, claimed);
+                        var login = handshake.start(session.nativeKey, name, null, false);
                         session.phase = Phase.CHALLENGED;
-                        user.sendPacket(new WrapperLoginServerEncryptionRequest("", (PublicKey) publicKey.invoke(verifier), token, true));
+                        user.sendPacket(new WrapperLoginServerEncryptionRequest("", handshake.getRsaPublicKey(), login.verifyToken(), true));
                     } catch (Exception failure) { reject(session); fatal.accept(failure); }
                 });
             } catch (Exception failure) { reject(session); fatal.accept(failure); }
         });
     }
 
-    @SuppressWarnings("unchecked")
     private void encryptionResponse(PacketReceiveEvent event) throws Exception {
         Session session = sessions.get((Channel) event.getUser().getChannel());
         if (session == null) return;
@@ -161,17 +159,17 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
         var response = new WrapperLoginClientEncryptionResponse(event);
         Optional<byte[]> token = response.getEncryptedVerifyToken();
         if (token.isEmpty()) { reject(session); return; }
-        byte[] sharedSecret;
-        try { sharedSecret = (byte[]) decrypt.invoke(verifier, (Object) response.getEncryptedSharedSecret().clone()); }
-        catch (Exception invalid) { reject(session); return; }
-        if (sharedSecret.length != 16) { reject(session); return; }
-        installEncryption(session.channel, sharedSecret);
+        PremiumHandshake.LegacySession login;
+        try {
+            login = handshake.completeLegacy(session.nativeKey, response.getEncryptedSharedSecret().clone(), token.get().clone());
+        } catch (GeneralSecurityException invalid) { reject(session); return; }
+        if (login.sharedSecret().length != 16 || login.serverId() == null) { reject(session); return; }
+        installEncryption(session.channel, login.sharedSecret());
         session.phase = Phase.VERIFYING;
-        var future = (CompletableFuture<Optional<UUID>>) complete.invoke(verifier, session.nativeKey, sharedSecret, token.get().clone());
+        var future = CompletableFuture.supplyAsync(() -> sessionClient.hasJoined(session.name, login.serverId()), lookups);
         future.whenComplete((result, error) -> session.channel.eventLoop().execute(() -> {
             if (!pending(session, Phase.VERIFYING)) return;
-            if (error != null || result == null || result.isEmpty() || result.get().version() != 4
-                || !session.expectedUuid.equals(result.get())) {
+            if (error != null || result == null || !PremiumRules.verified(session.expectedUuid, result.orElse(null))) {
                 reject(session); return;
             }
             session.mojangUuid = result.get();
@@ -179,12 +177,6 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
             session.timeout.cancel(false);
             resume(session);
         }));
-    }
-
-    @SuppressWarnings("unchecked")
-    private Optional<UUID> lookup(String name) {
-        try { return (Optional<UUID>) lookup.invoke(mojang, name); }
-        catch (ReflectiveOperationException unavailable) { return Optional.empty(); }
     }
 
     private void resume(Session session) {
@@ -233,13 +225,13 @@ final class PremiumVerifier extends PacketListenerAbstract implements AutoClosea
         addresses.remove(session.channel.remoteAddress(), session);
         session.phase = Phase.CLOSED;
         if (session.timeout != null) session.timeout.cancel(false);
-        try { cleanup.invoke(verifier, session.nativeKey); }
-        catch (Exception failure) { fatal.accept(failure); }
+        handshake.remove(session.nativeKey);
     }
 
     @Override
     public void close() {
         PacketEvents.getAPI().getEventManager().unregisterListener(this);
         sessions.values().forEach(this::reject);
+        lookups.shutdownNow();
     }
 }

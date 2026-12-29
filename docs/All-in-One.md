@@ -2,11 +2,13 @@
 
 [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One-DE) · [Source installation](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation) · [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules)
 
-The stable application release [`app-2026-12-29`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-29) provides `Minecraft-Ark-app-2026-12-29-all-in-one.zip` with the Docker stack, web applications, setup/configuration sources and all eight verified project JARs. The large world, server and remaining third-party plugins download separately; personal accounts and secrets are excluded. Download the ZIP and `SHA256SUMS` from that same application release.
+The stable application release [`app-2026-12-29.1`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-29.1) provides `Minecraft-Ark-app-2026-12-29.1-all-in-one.zip` with the Docker stack, web applications, setup/configuration sources and all eight verified project JARs. The large world, server and remaining third-party plugins download separately; personal accounts and secrets are excluded. Download the ZIP and `SHA256SUMS` from that same application release.
 
 Requirements on the host: Docker with Compose v2, Python 3.10+, an archive extractor and internet access. **No host JDK is required for the binary package.** Java 25 runs inside the game container. Allow space for the world archive, extracted world, map rendering and private backups; at least 8 GiB host RAM is a starting recommendation, not a capacity guarantee.
 
 The `runtime-dependencies/` directory contains patched builds of GeyserModelEngine, GeyserUtils, Quests and WorldGuard. Setup verifies them before installation. The package includes download URLs, checksums and source patches.
+
+**If you use ArkAccessBridge**, [upgrade to ArkAccessBridge 1.2.0 and AuthMe 6.1.0 for Paper together](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation#upgrading-arkaccessbridge).
 
 ## Fresh setup
 

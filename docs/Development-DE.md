@@ -2,7 +2,7 @@
 
 [English](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Development) · [Module](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules-DE) · [All-in-One](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One-DE)
 
-Das Projekt enthält acht Plugins. Dazu gehören `accounts-plugin`, `wardrobe-plugin`, `support-plugin`, `dino-plugin`, `atlas-plugin`, `panel-plugin` sowie die optionalen Module `access-plugin` (ArkAccessBridge 1.1.1) und `jurassic-plugin` (ArkJurassic 0.1.0). `panel` enthält die getrennte Flask-Spieleranwendung und Verwaltung. [Module](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules-DE) beschreibt ihre Aufgaben; die Konto-/Sitzungsverwaltung gehört zu ArkAccounts, nicht Wardrobe.
+Das Projekt enthält acht Plugins. Dazu gehören `accounts-plugin`, `wardrobe-plugin`, `support-plugin`, `dino-plugin`, `atlas-plugin`, `panel-plugin` sowie die optionalen Module `access-plugin` (ArkAccessBridge 1.2.0) und `jurassic-plugin` (ArkJurassic 0.1.0). `panel` enthält die getrennte Flask-Spieleranwendung und Verwaltung. [Module](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules-DE) beschreibt ihre Aufgaben; die Konto-/Sitzungsverwaltung gehört zu ArkAccounts, nicht Wardrobe.
 
 ## In einem neuen öffentlichen Checkout bauen
 
@@ -43,7 +43,7 @@ Halte persönliche `/api/player/*` und Verwaltungs-APIs hinter der gemeinsamen H
 
 ArkAccounts 1.0.1 stellt ausschließlich für den Admin-Dienst `POST /v1/admin/auth/player-check` bereit: Ein gewöhnlicher Spielertoken liefert die maßgebliche Sitzungsidentität und den aktuellen `is_op` als echtes Boolean. Der Hauptserver prüft damit Verwaltungszugriff; kein Adminschlüssel gelangt in den Browser. Das native `GET /v1/session` bleibt unverändert. Persönliche Webrouten verwenden `/api/player/*`; `/api/session`, `/api/login`, `/api/logout` und `/api/recover` verwalten gemeinsam die Anmeldung unter der Hauptadresse. Alte HTML-Seiten unter `/play/` leiten auf `/` weiter; `/play/api/*` und `/api/player/login|logout|session|recover` liefern404. Das veraltete `/api/operator/login` bleibt nur für Altintegrationen ohne UI und ist kein Alias für gewöhnliche `/web`-Codes. Bewahre [Anfragelimits](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Security-DE#anfragelimits), `Retry-After`, exaktes Proxyvertrauen und den Geltungsbereich pro einzelnem Worker.
 
-Standardmäßig werden sechs Module ohne ArkAccessBridge installiert. Die Access-1.1.1-Integration betrifft getrennt geprüfte bestehende Offline-/AuthMe-Installationen; eine globale Verknüpfung allein belegt keinen Zugang zu einem vorhandenen Konto. Veröffentliche keine privaten UUID-/Kontenzuordnungen.
+Das Setup installiert standardmäßig sechs Module. Für bestehende AuthMe-Server gilt die [Anleitung für ArkAccessBridge 1.2.0 und AuthMe 6.1.0](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation-DE#arkaccessbridge-aktualisieren). Eine globale Verknüpfung allein belegt keinen Zugang zu einem vorhandenen Konto. Veröffentliche keine privaten UUID- oder Kontozuordnungen.
 
 Trenne echte Microsoft-/Minecraft-Signierung und Java-/Bedrock-/Geräteabnahme von Testdiensten. Tests belegen weder echten Minecraft-Zugang einer Betreiber-OAuth-Anwendung noch Konsolensteuerung. Der Weltstand bleibt fest; private Reset-/Deploymentwerkzeuge gehören nicht zum öffentlichen Schnellstart.
 

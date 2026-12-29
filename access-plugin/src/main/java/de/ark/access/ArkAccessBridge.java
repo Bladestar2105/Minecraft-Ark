@@ -55,6 +55,9 @@ public final class ArkAccessBridge extends JavaPlugin implements Listener {
             if (auth == null || !auth.isEnabled()) throw new IllegalStateException("AuthMe must be enabled");
             Plugin packets = getServer().getPluginManager().getPlugin("packetevents");
             if (packets == null || !packets.isEnabled()) throw new IllegalStateException("PacketEvents must be enabled");
+            if (!"6.1.0-b2795".equals(auth.getPluginMeta().getVersion()) || !"26.3".equals(getServer().getMinecraftVersion())) {
+                throw new IllegalStateException("Premium login requires AuthMe 6.1.0-b2795 on Paper 26.3");
+            }
             validateAuthConfiguration(auth);
             Class<?> apiType = auth.getClass().getClassLoader().loadClass("fr.xephi.authme.api.v3.AuthMeApi");
             authApi = apiType.getMethod("getInstance").invoke(null);

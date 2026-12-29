@@ -110,5 +110,10 @@
     "name": "worldguard-bukkit-7.0.22-api.jar",
     "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/dsmlZDF4/worldguard-bukkit-7.0.22.jar",
     "sha256": "63cd44720f57312dc23bdeddab8996c4a9453f977ed7fece546fedb916e42291"
+  },
+  {
+    "name": "AuthMe-6.1.0-Paper.jar",
+    "url": "https://cdn.modrinth.com/data/9js4IEHC/versions/KsbSNRYB/AuthMe-6.1.0-Paper.jar",
+    "sha256": "5fcab1fe8c3bc367880c7d4c2d10788c5e654963f51e3e807acb3ada0d60ce07"
   }
 ]

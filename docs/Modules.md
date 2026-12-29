@@ -13,7 +13,7 @@ The package contains eight project plugins. Setup installs six by default. **Ark
 | `jurassic` | ArkJurassic | Island world and park tour | Optional, pair with `dino` and `atlas` for animals and maps |
 | `atlas` | ArkAtlas | In-game atlas | Separate gameplay plugin |
 | `panel` | ArkPanelBridge | Runtime data and management bridge | Separate administration plugin |
-| `access` | ArkAccessBridge | Existing offline/AuthMe integration (1.1.1) | Separate reviewed migration; not fresh-stack default |
+| `access` | ArkAccessBridge 1.2.0 | Login protection for existing offline servers | [AuthMe 6.1.0 for Paper](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation#upgrading-arkaccessbridge) and PacketEvents 2.15.1 |
 
 ArkAccounts owns account state and the private listener on port 8101. Wardrobe and Support register optional features there; they do not replace account authority or open another public port. With AuthMe installed, its existing password checks remain authoritative. The fresh online-mode stack does not require AuthMe.
 

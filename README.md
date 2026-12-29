@@ -21,9 +21,9 @@ distinguish source pins, test runtimes and dated upstream checks.
 
 ## Choose an installation
 
-[`app-2026-12-29`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-29) uses Geyser 2.13.0-b1359 and ViaVersion 5.13.2 for [Bedrock 26.40–26.71](https://geysermc.org/wiki/geyser/supported-versions/) on stable Paper 26.3. Update ArkDinos 1.2.3 and BetterModel 3.9.0 together. The [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago) and [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) remain available. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
+[`app-2026-12-29.1`](https://github.com/Bladestar2105/Minecraft-Ark/releases/tag/app-2026-12-29.1) uses Geyser 2.13.0-b1359 and ViaVersion 5.13.2 for [Bedrock 26.40–26.71](https://geysermc.org/wiki/geyser/supported-versions/) on stable Paper 26.3. Update ArkDinos 1.2.3 and BetterModel 3.9.0 together. The [in-game Jurassic atlas](atlas-plugin/README.md#jurassic-archipelago) and [wild dinosaur encounters](world-design/jurassic/README.md#animals-and-optional-scene) remain available. For another source revision, build below or use a matching successful [Checks workflow artifact](https://github.com/Bladestar2105/Minecraft-Ark/actions/workflows/checks.yml).
 
-**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-29-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
+**Binary All-in-One** includes the Docker stack and all eight project JARs. Verify `Minecraft-Ark-app-2026-12-29.1-all-in-one.zip` against the release's `SHA256SUMS` and extract into a new empty directory. Choose the [Jurassic setup command](#independent-modules-and-sign-ins) for the island world or run the default setup below.
 
 ```sh
 python3 scripts/setup.py
@@ -73,7 +73,7 @@ ArkWardrobe adds the own editor/library, `/wardrobe list` and `/wardrobe wear <n
 
 ## Security, acceptance and licenses
 
-The fresh stack uses Java `online-mode=true` and Floodgate, not mandatory AuthMe/ArkAccessBridge. Existing offline/AuthMe servers need reviewed migration; a global link alone cannot unlock an existing unbound AuthMe account. Preserve verified local mutual linking and private identity data. [Security](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Security).
+The fresh stack uses Java `online-mode=true` and Floodgate. Existing offline servers that use ArkAccessBridge must [upgrade to ArkAccessBridge 1.2.0 and AuthMe 6.1.0 for Paper together](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation#upgrading-arkaccessbridge). A global link alone cannot unlock an existing unbound AuthMe account. Preserve verified local mutual links and private identity data. See [Security](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Security).
 
 Java defaults to port 25565, Bedrock to 19132. PS5/Switch may need a separate connection method. Real OAuth/Minecraft access, client skin display and Bedrock/console controls require actual account/device acceptance; fixture tests do not establish them. No production deployment is implied by these instructions.
 

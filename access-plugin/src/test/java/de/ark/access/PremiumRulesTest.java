@@ -16,7 +16,11 @@ public final class PremiumRulesTest {
         check(PremiumRules.action(false, false, true) == PremiumRules.Action.REJECT, "registration races must not become forced login");
         check(PremiumRules.action(true, true, false) == PremiumRules.Action.REJECT, "deleted bound accounts must not reopen registration");
         check(PremiumRules.action(false, true, false) == PremiumRules.Action.REJECT, "deleted protected accounts must not become new accounts");
-        System.out.println("PremiumRulesTest: 10 security assertions passed");
+        check(PremiumRules.verified(v4, v4), "matching Mojang session confirms the expected account");
+        check(!PremiumRules.verified(v4, null), "missing session result must fail closed");
+        check(!PremiumRules.verified(v4, UUID.fromString("33333333-3333-4333-8333-333333333333")), "another account cannot confirm this session");
+        check(!PremiumRules.verified(v3, v3), "an offline UUID is never a premium session");
+        System.out.println("PremiumRulesTest: 14 security assertions passed");
     }
 
     private static void check(boolean condition, String message) {

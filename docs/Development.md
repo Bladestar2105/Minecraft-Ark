@@ -2,7 +2,7 @@
 
 [Deutsch](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Development-DE) · [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) · [All-in-One](https://github.com/Bladestar2105/Minecraft-Ark/wiki/All-in-One)
 
-The eight plugins are `accounts-plugin`, `wardrobe-plugin`, `support-plugin`, `dino-plugin`, `atlas-plugin`, `panel-plugin` and two optional modules, `access-plugin` (ArkAccessBridge 1.1.1) and `jurassic-plugin` (ArkJurassic 0.1.0). `panel` contains the isolated Flask player app and administration app. [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) defines their responsibilities; account/session authority is ArkAccounts, not Wardrobe.
+The eight plugins are `accounts-plugin`, `wardrobe-plugin`, `support-plugin`, `dino-plugin`, `atlas-plugin`, `panel-plugin` and two optional modules, `access-plugin` (ArkAccessBridge 1.2.0) and `jurassic-plugin` (ArkJurassic 0.1.0). `panel` contains the isolated Flask player app and administration app. [Modules](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Modules) defines their responsibilities; account/session authority is ArkAccounts, not Wardrobe.
 
 ## Build from a clean public checkout
 
@@ -43,7 +43,7 @@ Keep personal `/api/player/*` and administrative APIs explicitly separated behin
 
 ArkAccounts 1.0.1 exposes admin-service-only `POST /v1/admin/auth/player-check`: it accepts an ordinary player token and returns the canonical session identity and a strict Boolean current `is_op`. The root server checks this for administrative access; no admin key reaches the browser. Normal native `GET /v1/session` remains unchanged. Personal web routes use `/api/player/*`; root `/api/session`, `/api/login`, `/api/logout` and `/api/recover` own the shared authentication flow. Old `/play/` HTML pages redirect to `/`; `/play/api/*` and `/api/player/login|logout|session|recover` return404. Deprecated `/api/operator/login` remains only for legacy integrations, has no UI, and is not an alias for ordinary `/web` codes. Keep the [request budgets](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Security#request-budgets), `Retry-After`, exact proxy trust and single-worker counter scope intact.
 
-The default installer selects six modules and omits ArkAccessBridge. The Access 1.1.1 integration is for separately reviewed existing offline/AuthMe installations; do not infer existing account access from a global linking record alone. Never publish private UUID/account mappings.
+The default installer selects six modules. For existing AuthMe servers, follow the [ArkAccessBridge 1.2.0 and AuthMe 6.1.0 upgrade instructions](https://github.com/Bladestar2105/Minecraft-Ark/wiki/Installation#upgrading-arkaccessbridge). A global link alone does not establish access to an existing account. Never publish private UUID or account mappings.
 
 Report real Microsoft/Minecraft signing and Java/Bedrock/device acceptance separately from fixtures. Tests cannot demonstrate an operator-created OAuth application's real Minecraft access or console steering. The world snapshot remains fixed; private reset/deployment machinery is not a public quick-start requirement.
 

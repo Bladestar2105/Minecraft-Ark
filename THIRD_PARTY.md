@@ -24,7 +24,7 @@ This project's licenses do not replace their terms.
 | Adventure, Guava, Netty, Gson, Brigadier, SnakeYAML and others | `dependencies-build.json` | API build dependencies from Maven Central, Paper, Minecraft and their publishers |
 | BetterModel / GeyserModelEngine | 3.9.0 / 1.0.10 | [BetterModel for Paper](https://modrinth.com/plugin/bettermodel/version/FdCNwdpK) and [GeyserModelEngine](https://github.com/GeyserExtensionists/GeyserModelEngine). The patched Paper bridge includes the upstream notice. |
 | NBT API / SkinsRestorer | 2.16.2 / 15.12.7 | [NBT API](https://github.com/tr7zw/Item-NBT-API) and [SkinsRestorer](https://github.com/SkinsRestorer/SkinsRestorer) |
-| PacketEvents / AuthMe | 2.15.1 / 6.0.1 | Dinosaur models and optional ArkAccessBridge integration. [PacketEvents](https://github.com/retrooper/packetevents/releases/tag/v2.15.1), [AuthMe](https://github.com/AuthMe/AuthMeReloaded) is optional for existing servers. ArkAccessBridge 1.1.1 is incompatible with AuthMe 6.1.0 |
+| PacketEvents / AuthMe | 2.15.1 / 6.1.0 | [PacketEvents](https://github.com/retrooper/packetevents/releases/tag/v2.15.1) supports dinosaur models and the optional login guard. ArkAccessBridge 1.2.0 uses [AuthMe for Paper](https://github.com/AuthMe/AuthMeReloaded/releases/tag/6.1.0) build 2795. Download AuthMe separately for existing servers that use this integration. |
 
 Geophilic and Dungeons and Taverns are not redistributed with the world archive
 because they retain their own terms. The installer downloads the exact datapack

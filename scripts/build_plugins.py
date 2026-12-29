@@ -89,7 +89,7 @@ def build():
              "wardrobe": ["WardrobeTest", "SignersTest", "CommandPolicyTest", "WardrobeRoutesTest"],
              "support": ["SupportTest", "SupportRoutesTest", "SupportDeleteTest", "SupportNotificationsTest"]}
     versions = {"jurassic": "ArkJurassic-0.1.0", "dino": "ArkDinos-1.2.3", "atlas": "ArkAtlas-1.0.2",
-                "panel": "ArkPanelBridge-1.0.0", "access": "ArkAccessBridge-1.1.1", "accounts": "ArkAccounts-1.0.2",
+                "panel": "ArkPanelBridge-1.0.0", "access": "ArkAccessBridge-1.2.0", "accounts": "ArkAccounts-1.0.2",
                 "wardrobe": "ArkWardrobe-1.0.0", "support": "ArkSupport-1.0.2"}
     packages = {"jurassic": "jurassic", "dino": "dinos", "atlas": "atlas", "panel": "panel", "access": "access",
                 "accounts": "accounts", "wardrobe": "wardrobe", "support": "support"}
